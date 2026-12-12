@@ -1,16 +1,17 @@
 :root {
   --bg: #faf8f5;
-  --bg-alt: #f2eee8;
+  --bg-alt: #f2f4f0;
   --surface: #ffffff;
-  --text: #17191c;
-  --text-muted: #525866;
-  --border: #e4ded5;
-  --accent: #c85a2b;
-  --accent-hover: #a9471e;
-  --accent-soft: rgba(200, 90, 43, 0.11);
-  --teal: #1f6e7a;
-  --teal-soft: rgba(31, 110, 122, 0.1);
-  --shadow: 0 10px 30px rgba(23, 25, 28, 0.06);
+  --text: #161b18;
+  --text-muted: #4f5d55;
+  --border: #dde4de;
+  --accent: #1f7a4c;
+  --accent-hover: #175f3b;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(31, 122, 76, 0.11);
+  --teal: #2b6777;
+  --teal-soft: rgba(43, 103, 119, 0.1);
+  --shadow: 0 10px 30px rgba(22, 27, 24, 0.06);
   --radius: 14px;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -18,15 +19,16 @@
 }
 
 [data-theme="dark"] {
-  --bg: #0f1115;
-  --bg-alt: #151921;
-  --surface: #1b202a;
-  --text: #eceae4;
-  --text-muted: #a2aab8;
-  --border: #2a3140;
-  --accent: #e8834f;
-  --accent-hover: #f29a6b;
-  --accent-soft: rgba(232, 131, 79, 0.14);
+  --bg: #0e1311;
+  --bg-alt: #141b17;
+  --surface: #1a231e;
+  --text: #ebf1ed;
+  --text-muted: #9eb0a6;
+  --border: #28362e;
+  --accent: #4cc38a;
+  --accent-hover: #62d19c;
+  --accent-fg: #0a1710;
+  --accent-soft: rgba(76, 195, 138, 0.14);
   --teal: #5ec2ce;
   --teal-soft: rgba(94, 194, 206, 0.13);
   --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
@@ -87,7 +89,7 @@ code {
   left: -9999px;
   top: 0;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-fg);
   padding: 0.6rem 1rem;
   z-index: 1000;
 }
@@ -229,7 +231,7 @@ code {
 
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-fg);
 }
 
 .btn-primary:hover {
@@ -345,8 +347,8 @@ h3 {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #2eb872;
-  box-shadow: 0 0 0 4px rgba(46, 184, 114, 0.18);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .lab-metrics {
@@ -541,7 +543,7 @@ h3 {
 .filter-chip.is-active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-fg);
 }
 
 .search-wrap input {
