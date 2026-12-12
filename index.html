@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brian Ward (sumoward) — Open Lab for AI, Agents &amp; Code</title>
+  <meta name="description" content="Brian Ward's public software learning lab: exploring how an individual developer interplays with AI agents and code across hardware, Android, Chrome extensions, languages, and AI tools.">
+  <meta name="author" content="Brian Ward">
+
+  <!-- Open Graph / LinkedIn preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sumoward.github.io/">
+  <meta property="og:title" content="Brian Ward (sumoward) — Open Lab for AI, Agents &amp; Code">
+  <meta property="og:description" content="A public play area and learning space exploring human + AI agent interplay across local hardware, Android, the browser, multiple languages, and AI products.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brian Ward (sumoward) — Open Lab for AI, Agents &amp; Code">
+  <meta name="twitter:description" content="Exploration, expansion, and change in the individual developer—learning in public with AI agents and code.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317191C'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%23E8834F'%3Esw%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ learning lab</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#philosophy">Philosophy</a>
+        <a href="#surfaces">Surfaces</a>
+        <a href="#explorations">Explorations</a>
+        <a href="#who-we-are">Who We Are</a>
+        <a href="#connect">Connect</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+        <a class="btn btn-sm btn-ghost" href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Dublin, Ireland · Public Learning Space · Human + Agents</p>
+          <h1>Interplaying with AI agents and code—one experiment at a time.</h1>
+          <p class="lead">
+            Welcome to my GitHub play area. This site isn't a pitch deck for one signature app—it's a living record of
+            <strong>exploration, expansion, and change in an individual software developer</strong> learning how to work
+            alongside AI across hardware, laptop, phone, browser, languages, and AI products.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#explorations">Browse Explorations</a>
+            <a class="btn btn-secondary" href="#philosophy">Why This Exists</a>
+            <a class="btn btn-ghost" href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">View GitHub Profile ↗</a>
+          </div>
+        </div>
+
+        <aside class="lab-card" aria-label="Current lab snapshot">
+          <div class="lab-card-header">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono">LAB_STATUS // ACTIVE</span>
+          </div>
+          <dl class="lab-metrics">
+            <div>
+              <dt>Surfaces explored</dt>
+              <dd>Desktop · Phone · Browser · CLI</dd>
+            </div>
+            <div>
+              <dt>Languages in play</dt>
+              <dd>Kotlin · TypeScript · JS · Rust · C · Elixir · Python · Shell</dd>
+            </div>
+            <div>
+              <dt>AI interplay</dt>
+              <dd>Coding agents · On-device ML · Local Ollama · Cloud LLMs</dd>
+            </div>
+            <div>
+              <dt>Default principles</dt>
+              <dd>Free · Local-first · Zero ads · Zero tracking</dd>
+            </div>
+          </dl>
+          <p class="lab-card-note">
+            Every repo here is a question turned into working software: <em>what happens when one curious developer pairs with modern AI tooling?</em>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section id="philosophy" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What We're Trying to Do</p>
+          <h2>The code is interesting—the transformation of the developer is the point.</h2>
+          <p class="section-intro">
+            Software development is shifting underneath our feet. Instead of reading about that shift from the sidelines,
+            I treat my GitHub account as an open workbench to feel it firsthand.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num mono">01</span>
+            <h3>A Play Area, Not a Unicorn Hunt</h3>
+            <p>
+              I'm not trying to build one monumental flagship product here. Small, focused experiments—an egg timer,
+              a family grocery list, a meeting HUD, a hotkey text fixer—let me ask sharp technical questions and carry
+              ideas from curiosity to working software in days rather than quarters.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num mono">02</span>
+            <h3>Interplay Between Developer &amp; Agents</h3>
+            <p>
+              This is a space to test how human judgment and AI agents complement each other: delegating scaffolding,
+              iterating through pull requests with agents, testing local models via Ollama, comparing cloud providers,
+              and noticing where agents accelerate learning—and where human taste, architecture, and restraint matter most.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num mono">03</span>
+            <h3>Expansion Across Every Boundary</h3>
+            <p>
+              Working with AI lowers the friction of crossing into unfamiliar territory: picking up C or Elixir to
+              understand different mental models, writing Rust + QML plugins for a Linux desktop shell, or pairing
+              CameraX with on-device ML Kit on Android. The goal is becoming a broader, sharper, more adaptable engineer.
+            </p>
+          </article>
+        </div>
+
+        <blockquote class="manifesto-quote">
+          <p>
+            “It’s not that I’m building one very important app. It’s about exploration, expansion, and change in the
+            individual developer—and sharing small, honest, privacy-respecting tools along the way.”
+          </p>
+          <footer>— Brian Ward, Dublin</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Surfaces -->
+    <section id="surfaces" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Five Dimensions</p>
+          <h2>Testing how AI &amp; code fit into everyday computing</h2>
+          <p class="section-intro">
+            Rather than staying inside a single framework, these experiments intentionally cut across the devices,
+            environments, languages, and AI products I actually touch every day.
+          </p>
+        </div>
+
+        <div class="surfaces-grid">
+          <article class="surface-card">
+            <div class="surface-tag mono">01 / HARDWARE &amp; LAPTOP</div>
+            <h3>Desktop &amp; Linux Shell</h3>
+            <p>
+              Exploring local-first plugins for the Omarchy Quattro desktop using Rust, QML, and Shell—mic/camera
+              meeting guards, local transcription, Pomodoro timers, and offline learning apps for kids.
+            </p>
+            <div class="mini-tags">
+              <span>Rust</span><span>QML</span><span>Shell</span><span>Local Audio/Hardware</span>
+            </div>
+          </article>
+
+          <article class="surface-card">
+            <div class="surface-tag mono">02 / ON THE PHONE</div>
+            <h3>Native Android &amp; On-Device ML</h3>
+            <p>
+              Building practical mobile apps in Kotlin + Jetpack Compose with Room, WorkManager, CameraX, and
+              bundled on-device ML Kit OCR—keeping family lists and receipt scans private on the phone.
+            </p>
+            <div class="mini-tags">
+              <span>Kotlin</span><span>Jetpack Compose</span><span>CameraX</span><span>ML Kit</span>
+            </div>
+          </article>
+
+          <article class="surface-card">
+            <div class="surface-tag mono">03 / IN THE BROWSER</div>
+            <h3>Chrome Manifest V3 Extensions</h3>
+            <p>
+              Turning the browser into a programmable surface—hotkey BYOK text editing, AI token-quota dashboards,
+              local image/video compression, shortcut coaching, selection action bars, and zero-dependency utilities.
+            </p>
+            <div class="mini-tags">
+              <span>TypeScript</span><span>JavaScript</span><span>Manifest V3</span><span>Offscreen API</span>
+            </div>
+          </article>
+
+          <article class="surface-card">
+            <div class="surface-tag mono">04 / ACROSS LANGUAGES</div>
+            <h3>Deliberate Language Learning</h3>
+            <p>
+              Using focused repositories to absorb how different ecosystems think—memory and low-level control in C,
+              concurrency and fault tolerance in Elixir, ownership in Rust, plus Python and TypeScript engineering.
+            </p>
+            <div class="mini-tags">
+              <span>C</span><span>Elixir</span><span>Rust</span><span>Python</span><span>TypeScript</span>
+            </div>
+          </article>
+
+          <article class="surface-card surface-card-wide">
+            <div class="surface-tag mono">05 / ACROSS AI PRODUCTS &amp; AGENTS</div>
+            <h3>Multi-Model &amp; Agent Workflows</h3>
+            <p>
+              Comparing how different AI systems actually behave in practice: autonomous coding agents opening PRs
+              (like Devin), Bring-Your-Own-Key integrations across OpenAI, Anthropic, Gemini, and local Ollama, and
+              building tooling to understand token burn rates and model trade-offs firsthand.
+            </p>
+            <div class="mini-tags">
+              <span>Devin</span><span>OpenAI</span><span>Anthropic</span><span>Gemini</span><span>Ollama</span><span>Cursor</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explorations Catalog -->
+    <section id="explorations" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Public Repositories</p>
+          <h2>The Exploration Catalog</h2>
+          <p class="section-intro">
+            Filter by surface or search across projects. The four highlighted apps include full GitHub Wikis,
+            architecture notes, and automated CI checks.
+          </p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-bar" role="tablist" aria-label="Filter explorations by surface">
+            <button class="filter-chip is-active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-chip" type="button" data-filter="featured" role="tab" aria-selected="false">Documented Showcase</button>
+            <button class="filter-chip" type="button" data-filter="browser" role="tab" aria-selected="false">Browser / Chrome</button>
+            <button class="filter-chip" type="button" data-filter="mobile" role="tab" aria-selected="false">Phone / Android</button>
+            <button class="filter-chip" type="button" data-filter="desktop" role="tab" aria-selected="false">Hardware / Desktop</button>
+            <button class="filter-chip" type="button" data-filter="ai" role="tab" aria-selected="false">AI &amp; Agents</button>
+            <button class="filter-chip" type="button" data-filter="languages" role="tab" aria-selected="false">Languages &amp; CS</button>
+          </div>
+
+          <label class="search-wrap" aria-label="Search explorations">
+            <span class="sr-only">Search repositories</span>
+            <input id="project-search" type="search" placeholder="Search by project, tech, or topic..." autocomplete="off">
+          </label>
+        </div>
+
+        <p id="catalog-count" class="catalog-count mono" aria-live="polite"></p>
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Who We Are -->
+    <section id="who-we-are" class="section">
+      <div class="container who-grid">
+        <div>
+          <p class="eyebrow">Who We Are</p>
+          <h2>One curious developer, plus the agents at the bench.</h2>
+          <p>
+            I'm <strong>Brian Ward</strong> (<code>sumoward</code>), a software developer based in Dublin, Ireland
+            (Cazarola Ltd; MSc in Computer Science Conversion). I enjoy making small, free tools that do one job well
+            and leave your data alone—no ads, no tracking, no unnecessary accounts.
+          </p>
+          <p>
+            Why say <em>"we"</em> on a personal site? Because modern software exploration is increasingly a dialogue.
+            Across these repositories, I intentionally collaborate with AI coding agents, local language models, and
+            cloud LLM APIs—testing how far delegation can go, reviewing every pull request, writing tests to keep
+            automation honest, and learning from every surprise along the way.
+          </p>
+          <p>
+            Human direction, taste, privacy boundaries, and curiosity stay in the driver's seat. The agents act as
+            sparring partners, rapid prototypers, and catalysts for stepping into new languages and platforms.
+          </p>
+        </div>
+
+        <div class="principles-box">
+          <h3>Working Agreements of This Lab</h3>
+          <ul class="principles-list">
+            <li>
+              <strong>Privacy by default:</strong> Local storage, on-device ML, optional host permissions, and bring-your-own-key designs instead of surveillance or middleman servers.
+            </li>
+            <li>
+              <strong>Learn in public:</strong> Real prototypes, documented architecture, open Wikis, and honest notes about limitations and trade-offs.
+            </li>
+            <li>
+              <strong>Verify everything:</strong> Unit tests, Android lint, TypeScript strict checks, and GitHub Actions CI—especially when iterating quickly with agents.
+            </li>
+            <li>
+              <strong>Breadth builds intuition:</strong> Moving between C, Elixir, Rust, Kotlin, TypeScript, and Shell sharpens judgment in every single one of them.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section id="connect" class="section section-alt">
+      <div class="container connect-card">
+        <div>
+          <p class="eyebrow">Follow Along</p>
+          <h2>Explore the repos, fork an idea, or say hello.</h2>
+          <p>
+            Everything here is open to read, fork, and learn from. If you're also exploring how AI agents change the
+            craft of individual software development—or if one of these small tools saved you a few minutes—I'd love
+            to connect.
+          </p>
+        </div>
+        <div class="connect-actions">
+          <a class="btn btn-primary" href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub (@sumoward) ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/sumoward?tab=repositories" target="_blank" rel="noopener noreferrer">All Public Repos ↗</a>
+          <a class="btn btn-ghost" href="https://buymeacoffee.com/sumoward" target="_blank" rel="noopener noreferrer">Buy Me a Coffee ☕</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="https://github.com/sumoward/sumoward.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
+        ·
+        <a href="https://github.com/sumoward/.github" target="_blank" rel="noopener noreferrer">Community docs</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
