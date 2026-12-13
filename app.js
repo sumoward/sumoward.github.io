@@ -284,6 +284,141 @@ const PROJECTS = [
       "Core CS foundations—a snapshot of where the journey started compared to where agent-assisted development is taking it.",
     featured: false,
   },
+  {
+    name: "egg-timer-web",
+    title: "Egg, exactly (Web PWA)",
+    repo: "https://github.com/sumoward/egg-timer-web",
+    wiki: "https://github.com/sumoward/egg-timer-web/wiki",
+    aiLessons: "https://github.com/sumoward/egg-timer-web/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Browser · Offline PWA",
+    categories: ["browser"],
+    languages: ["JavaScript", "PWA", "Service Worker"],
+    description:
+      "Installable, offline-capable Progressive Web App for soft, medium, and hard-boiled eggs with a 2-minute ice-bath timer—zero frameworks or build step.",
+    explored:
+      "Separating pure countdown state (timer.js) from DOM handlers and shipping a zero-build offline PWA.",
+    featured: false,
+  },
+  {
+    name: "egg-timer-site",
+    title: "Egg, exactly — The Collection",
+    repo: "https://github.com/sumoward/egg-timer-site",
+    wiki: "https://github.com/sumoward/egg-timer-site/wiki",
+    aiLessons: "https://github.com/sumoward/egg-timer-site/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Browser · Showcase Hub",
+    categories: ["browser"],
+    languages: ["JavaScript", "HTML", "CSS", "JSON"],
+    description:
+      "Responsive static showcase hub for the multi-platform Egg, exactly series driven by a single apps.json manifest with an embedded interactive timer.",
+    explored:
+      "Data-driven static catalogs, automated link/schema checks, and honest release status tracking across platforms.",
+    featured: false,
+  },
+  {
+    name: "ideas",
+    title: "Engineering Ideas & Token Cooperative",
+    repo: "https://github.com/sumoward/ideas",
+    wiki: "https://github.com/sumoward/ideas/wiki",
+    aiLessons: "https://github.com/sumoward/ideas/wiki/AI-Lessons-Learned",
+    surfaceLabel: "AI & Strategy",
+    categories: ["ai"],
+    languages: ["Markdown", "AI Governance"],
+    description:
+      "Engineering proposals and strategy documents featuring the Token Cooperative—pooling approved AI capacity for shared engineering work via document-driven specs.",
+    explored:
+      "Document-driven AI workflows, pre-implementation approval gates, and lightweight team governance for coding agents.",
+    featured: false,
+  },
+  {
+    name: "scrapper_x",
+    title: "X Profile Scraper",
+    repo: "https://github.com/sumoward/scrapper_x",
+    wiki: "https://github.com/sumoward/scrapper_x/wiki",
+    aiLessons: "https://github.com/sumoward/scrapper_x/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Browser · Local Automation",
+    categories: ["browser", "languages"],
+    languages: ["Python", "Chrome CDP"],
+    description:
+      "Local Python tool that attaches over Chrome DevTools Protocol (CDP) to a user-signed-in Chrome profile to export rendered X posts without storing credentials.",
+    explored:
+      "Credential-free CDP browser attachment, deduplicating virtualized SPA feeds, and documenting clear automation boundaries.",
+    featured: false,
+  },
+  {
+    name: "python-takehome-2",
+    title: "Tic-Tac-Toe API (Python Take-Home)",
+    repo: "https://github.com/sumoward/python-takehome-2",
+    wiki: "https://github.com/sumoward/python-takehome-2/wiki",
+    aiLessons: "https://github.com/sumoward/python-takehome-2/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Engineering Challenge · Python",
+    categories: ["languages"],
+    languages: ["Python 3.13", "FastAPI", "Pytest", "Ruff"],
+    description:
+      "FastAPI REST service and browser UI for Tic-Tac-Toe with easy, normal, and optimal minimax opponents, chronological move history, and strict quality gates.",
+    explored:
+      "Minimax game-tree optimality, FastAPI + Jinja2 ergonomics, pytest coverage thresholds, and Ruff/pre-commit automation.",
+    featured: false,
+  },
+  {
+    name: "typescript-takehome",
+    title: "Interactive GDPR Data Map (TypeScript)",
+    repo: "https://github.com/sumoward/typescript-takehome",
+    wiki: "https://github.com/sumoward/typescript-takehome/wiki",
+    aiLessons: "https://github.com/sumoward/typescript-takehome/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Engineering Challenge · TypeScript",
+    categories: ["browser", "languages"],
+    languages: ["TypeScript", "React 19", "Vite"],
+    description:
+      "Interactive browser-based GDPR Article 30 Data Map Visualizer grouping systems, data categories, and privacy uses in a dynamic grid.",
+    explored:
+      "Typed privacy-graph modeling in React 19 + TypeScript and fast interactive filtering over structured compliance metadata.",
+    featured: false,
+  },
+  {
+    name: "frontend-takehome",
+    title: "Privacy Request Dashboard (Frontend)",
+    repo: "https://github.com/sumoward/frontend-takehome",
+    wiki: "https://github.com/sumoward/frontend-takehome/wiki",
+    aiLessons: "https://github.com/sumoward/frontend-takehome/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Engineering Challenge · Frontend",
+    categories: ["browser", "languages"],
+    languages: ["TypeScript", "React", "Vite"],
+    description:
+      "Privacy Request Dashboard for managing user data access, deletion, and export requests built under a strict two-hour engineering challenge constraint.",
+    explored:
+      "Prioritizing working software and clear architectural trade-offs under tight timeboxes.",
+    featured: false,
+  },
+  {
+    name: "SDET-takehome",
+    title: "DSR Workflows Test Suite (SDET)",
+    repo: "https://github.com/sumoward/SDET-takehome",
+    wiki: "https://github.com/sumoward/SDET-takehome/wiki",
+    aiLessons: "https://github.com/sumoward/SDET-takehome/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Engineering Challenge · Testing",
+    categories: ["languages"],
+    languages: ["Python", "Playwright", "Pytest"],
+    description:
+      "Python and Playwright end-to-end test suite covering access and erasure Data Subject Requests across identity submission, Privacy Center, and Fides review.",
+    explored:
+      "Multi-environment Playwright test architecture, offline verification harnesses, and resilient E2E suite design.",
+    featured: false,
+  },
+  {
+    name: "fde-takehome",
+    title: "Fides API Troubleshooting (FDPE)",
+    repo: "https://github.com/sumoward/fde-takehome",
+    wiki: "https://github.com/sumoward/fde-takehome/wiki",
+    aiLessons: "https://github.com/sumoward/fde-takehome/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Engineering Challenge · API",
+    categories: ["languages"],
+    languages: ["Python", "Bash", "REST API"],
+    description:
+      "Forward Deployed Privacy Engineer solution diagnosing Fides POST/PUT system API errors with a zero-dependency Python validator, curl examples, and customer reply.",
+    explored:
+      "Layered payload diagnostics, safe full-replacement PUT workflows, and clear customer-facing technical writing.",
+    featured: false,
+  },
 ];
 
 // Theme management
