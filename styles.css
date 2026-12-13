@@ -1069,8 +1069,16 @@ h3 {
   color: var(--accent);
 }
 
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
+  section[id] {
+    scroll-margin-top: 132px;
+  }
+
   .hero-grid,
   .pillars-grid,
   .who-grid,
