@@ -1,7 +1,12 @@
 // Theme management (shared with index.html)
 (function initTheme() {
   const root = document.documentElement;
-  const saved = localStorage.getItem("sumoward-theme");
+  let saved = null;
+  try {
+    saved = localStorage.getItem("sumoward-theme");
+  } catch {
+    // Ignore storage access errors in restricted browser contexts.
+  }
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   const initial = saved || (prefersDark ? "dark" : "light");
   root.setAttribute("data-theme", initial);
@@ -11,7 +16,11 @@
     toggle.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("sumoward-theme", next);
+      try {
+        localStorage.setItem("sumoward-theme", next);
+      } catch {
+        // Ignore storage write errors in restricted browser contexts.
+      }
     });
   }
 })();
