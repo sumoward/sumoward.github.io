@@ -500,6 +500,7 @@ function safeStorageSet(key, value) {
   if (!grid) return;
 
   let activeFilter = "all";
+  let activeTag = "";
   let query = "";
 
   function escapeHtml(str) {
@@ -514,6 +515,7 @@ function safeStorageSet(key, value) {
     try {
       const params = new URLSearchParams();
       if (activeFilter && activeFilter !== "all") params.set("filter", activeFilter);
+      if (activeTag) params.set("tag", activeTag);
       if (query.trim()) params.set("q", query.trim());
       const qs = params.toString();
       const nextUrl = qs ? `${location.pathname}?${qs}${location.hash}` : `${location.pathname}${location.hash}`;
@@ -545,9 +547,14 @@ function safeStorageSet(key, value) {
 
   function render() {
     const q = query.trim().toLowerCase();
+    const tagLower = activeTag.trim().toLowerCase();
     const filtered = PROJECTS.filter((project) => {
       const matchesFilter = activeFilter === "all" || project.categories.includes(activeFilter);
       if (!matchesFilter) return false;
+      if (tagLower) {
+        const hasExactTag = project.languages.some((l) => l.toLowerCase() === tagLower);
+        if (!hasExactTag) return false;
+      }
       if (!q) return true;
       const haystack = [
         project.title,
@@ -563,13 +570,14 @@ function safeStorageSet(key, value) {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${filtered.length} of ${PROJECTS.length} public explorations`;
+      const tagSuffix = activeTag ? ` · tag: ${activeTag} (click tag to clear)` : "";
+      countEl.textContent = `Showing ${filtered.length} of ${PROJECTS.length} public explorations${tagSuffix}`;
     }
 
     syncClearButton();
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<p class="project-desc">No explorations matched that filter. Try clearing the search or choosing <strong>All</strong>.</p>`;
+      grid.innerHTML = `<p class="project-desc">No explorations matched that filter. Try clearing the search/tag or choosing <strong>All</strong>.</p>`;
       return;
     }
 
@@ -578,7 +586,7 @@ function safeStorageSet(key, value) {
         const badge = p.featured ? `<span class="featured-badge">Wiki + Docs</span>` : "";
         const langs = p.languages
           .map((l) => {
-            const isTagActive = q !== "" && l.toLowerCase() === q;
+            const isTagActive = tagLower !== "" && l.toLowerCase() === tagLower;
             return `<button type="button" class="lang-pill${isTagActive ? " is-tag-active" : ""}" data-tag="${escapeHtml(l)}" aria-pressed="${isTagActive}">${escapeHtml(l)}</button>`;
           })
           .join("");
@@ -646,14 +654,13 @@ function safeStorageSet(key, value) {
     });
   }
 
-  // Clickable tech tags toggle filtering by that tag
+  // Clickable tech tags toggle exact tag filtering
   grid.addEventListener("click", (event) => {
     const pill = event.target.closest(".lang-pill");
-    if (!pill || !searchInput) return;
+    if (!pill) return;
     const tag = pill.dataset.tag || pill.textContent.trim();
-    const isSame = query.trim().toLowerCase() === tag.toLowerCase();
-    query = isSame ? "" : tag;
-    searchInput.value = query;
+    const isSame = activeTag.toLowerCase() === tag.toLowerCase();
+    activeTag = isSame ? "" : tag;
     syncUrl();
     render();
   });
@@ -689,11 +696,15 @@ function safeStorageSet(key, value) {
     });
   }
 
-  // Restore filter/search from URL query params
+  // Restore filter/tag/search from URL query params
   const params = new URLSearchParams(location.search);
   const urlFilter = params.get("filter");
   if (urlFilter && chips.some((c) => c.dataset.filter === urlFilter)) {
     setActiveChip(urlFilter);
+  }
+  const urlTag = params.get("tag");
+  if (urlTag) {
+    activeTag = urlTag;
   }
   const urlQ = params.get("q");
   if (urlQ && searchInput) {
