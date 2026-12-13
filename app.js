@@ -157,7 +157,7 @@ const PROJECTS = [
     aiLessons: "https://github.com/sumoward/key-promoter-web/wiki/AI-Lessons-Learned",
     surfaceLabel: "Browser · Ergonomics",
     categories: ["browser"],
-    languages: ["TypeScript", "Manifest V3", "Shadow DOM"],
+    languages: ["TypeScript", "Manifest V3", "Chrome Extension", "Shadow DOM"],
     description:
       "Detects mouse clicks in Gmail, GitHub, Linear, Notion, and custom sites and surfaces tapering keyboard shortcut reminders.",
     explored:
@@ -172,7 +172,7 @@ const PROJECTS = [
     aiLessons: "https://github.com/sumoward/selpop/wiki/AI-Lessons-Learned",
     surfaceLabel: "Browser · Scriptable UI",
     categories: ["browser", "ai"],
-    languages: ["TypeScript", "Manifest V3", "YAML"],
+    languages: ["TypeScript", "Manifest V3", "Chrome Extension", "YAML"],
     description:
       "User-scriptable text-selection action bar for Chrome (Manifest V3), inspired by PopClip / Omapop.",
     explored:
