@@ -38,6 +38,7 @@
       <nav class="site-nav" aria-label="Primary">
         <a href="#philosophy">Philosophy</a>
         <a href="#surfaces">Surfaces</a>
+        <a href="#build-log">Build Log</a>
         <a href="#explorations">Explorations</a>
         <a href="#who-we-are">Who We Are</a>
         <a href="#connect">Connect</a>
@@ -67,7 +68,7 @@
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#explorations">Browse Explorations</a>
-            <a class="btn btn-secondary" href="#philosophy">Why This Exists</a>
+            <a class="btn btn-secondary" href="blog.html">Read the Build Log</a>
             <a class="btn btn-ghost" href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">View GitHub Profile ↗</a>
           </div>
         </div>
@@ -233,6 +234,23 @@
       </div>
     </section>
 
+    <!-- Latest Build Log -->
+    <section id="build-log" class="section">
+      <div class="container">
+        <div class="latest-log-head">
+          <div class="section-head">
+            <p class="eyebrow">Live Field Notes</p>
+            <h2>Latest from the Build Log</h2>
+            <p class="section-intro">
+              Timestamped updates on what we are shipping, testing, and learning alongside Devin—linking out to per-repo AI Lessons Learned wikis.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="blog.html">View Full Build Log →</a>
+        </div>
+        <div id="latest-posts-grid" class="latest-log-grid"></div>
+      </div>
+    </section>
+
     <!-- Explorations Catalog -->
     <section id="explorations" class="section section-alt">
       <div class="container">
@@ -336,6 +354,8 @@
     <div class="container footer-inner">
       <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
       <p class="mono">
+        <a href="blog.html">Build Log</a>
+        ·
         <a href="https://www.linkedin.com/in/briangward/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         ·
         <a href="https://github.com/sumoward/sumoward.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
@@ -347,6 +367,7 @@
     </div>
   </footer>
 
+  <script src="posts.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

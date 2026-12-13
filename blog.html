@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Log — Brian Ward (sumoward) · Building in Public with Devin</title>
+  <meta name="description" content="Live build log and field notes by Brian Ward (sumoward): what we are building, learning, and discovering while working with Devin and AI agents across desktop, Android, Chrome, and open source.">
+  <meta name="author" content="Brian Ward">
+
+  <!-- Open Graph / LinkedIn preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sumoward.github.io/blog.html">
+  <meta property="og:title" content="Build Log — Brian Ward (sumoward) · Building in Public with Devin">
+  <meta property="og:description" content="A live feed of timestamped field notes, shipped repos, AI lessons learned, and honest product feedback from building alongside Devin.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Build Log — Brian Ward (sumoward)">
+  <meta name="twitter:description" content="Live field notes on human + AI agent interplay, shipped experiments, and honest Devin feedback.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1311'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%234CC38A'%3Esw%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#explorations">Explorations</a>
+        <a href="blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons ↗</a>
+        <a href="index.html#connect">Connect</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+        <a class="btn btn-sm btn-ghost" href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero blog-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Live Field Notes · Human + Devin Interplay</p>
+          <h1>Learning in public, one timestamped entry at a time.</h1>
+          <p class="lead">
+            A running feed of what we are building, testing, and learning across this GitHub lab—updated as new
+            insights, Omarchy plugins, Chrome extensions, upstream PRs, and honest reflections on working with
+            <strong>Devin</strong> happen.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#feed">Read Latest Entries</a>
+            <a class="btn btn-secondary" href="index.html#explorations">Browse Repo Catalog</a>
+            <a class="btn btn-ghost" href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons Wiki ↗</a>
+          </div>
+        </div>
+
+        <aside class="lab-card" aria-label="Build log status">
+          <div class="lab-card-header">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono">BUILD_LOG // LIVE FEED</span>
+          </div>
+          <dl class="lab-metrics">
+            <div>
+              <dt>Entries published</dt>
+              <dd id="stat-post-count">Loading...</dd>
+            </div>
+            <div>
+              <dt>Latest entry</dt>
+              <dd id="stat-last-updated" class="mono">Loading...</dd>
+            </div>
+            <div>
+              <dt>Portfolio snapshot</dt>
+              <dd>109 public repos (141 total) · vast majority built with Devin</dd>
+            </div>
+            <div>
+              <dt>Deep-dive references</dt>
+              <dd>Linked to per-repo GitHub Wikis &amp; AI Lessons Learned pages</dd>
+            </div>
+          </dl>
+          <p class="lab-card-note">
+            Every entry captures both the wins and the rough edges—designed as an honest public notebook and a living feedback log for the Devin team.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="feed" class="section section-alt">
+      <div class="container">
+        <div class="catalog-controls">
+          <div class="filter-bar" role="tablist" aria-label="Filter build log by topic">
+            <button class="filter-chip is-active" type="button" data-blog-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-chip" type="button" data-blog-filter="shipping" role="tab" aria-selected="false">Shipping</button>
+            <button class="filter-chip" type="button" data-blog-filter="workflow" role="tab" aria-selected="false">Workflow &amp; Agents</button>
+            <button class="filter-chip" type="button" data-blog-filter="ux" role="tab" aria-selected="false">UX &amp; Friction</button>
+            <button class="filter-chip" type="button" data-blog-filter="reflections" role="tab" aria-selected="false">Reflections</button>
+          </div>
+
+          <label class="search-wrap" aria-label="Search build log">
+            <span class="sr-only">Search build log entries</span>
+            <input id="blog-search" type="search" placeholder="Search entries, repos, or topics..." autocomplete="off">
+          </label>
+        </div>
+
+        <p id="blog-count" class="catalog-count mono" aria-live="polite"></p>
+        <div id="blog-feed" class="blog-feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="index.html">Home</a>
+        ·
+        <a href="https://github.com/sumoward/sumoward.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
+        ·
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons</a>
+        ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="posts.js" defer></script>
+  <script src="blog.js" defer></script>
+</body>
+</html>
