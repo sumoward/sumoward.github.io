@@ -15,7 +15,9 @@ jobs:
           node-version: "22"
       - name: Verify static site files and JavaScript syntax
         run: |
-          for f in index.html styles.css app.js .nojekyll; do
+          for f in index.html blog.html styles.css app.js posts.js blog.js .nojekyll; do
             test -f "$f"
           done
           node --check app.js
+          node --check posts.js
+          node --check blog.js

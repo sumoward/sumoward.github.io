@@ -450,7 +450,7 @@ const PROJECTS = [
 
 // Scroll-spy active nav indicator
 (function initScrollSpy() {
-  const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
+  const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
   const sections = navLinks
     .map((a) => document.querySelector(a.getAttribute("href")))
     .filter(Boolean);
@@ -686,4 +686,36 @@ const PROJECTS = [
   }
 
   render();
+})();
+
+// Latest Build Log preview on homepage
+(function initLatestPosts() {
+  const container = document.getElementById("latest-posts-grid");
+  if (!container || typeof BUILD_LOG_POSTS === "undefined") return;
+
+  function escapeHtml(str) {
+    return String(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  container.innerHTML = BUILD_LOG_POSTS.slice(0, 3)
+    .map(
+      (post) => `
+        <article class="latest-log-card">
+          <div class="project-top">
+            <time class="post-time mono" datetime="${escapeHtml(post.isoDate)}">${escapeHtml(post.timestamp)}</time>
+            <span class="project-surface">${escapeHtml(post.tagLabel)}</span>
+          </div>
+          <h3><a href="blog.html#${escapeHtml(post.id)}">${escapeHtml(post.title)}</a></h3>
+          <p>${escapeHtml(post.summary)}</p>
+          <div class="latest-log-footer">
+            <a href="blog.html#${escapeHtml(post.id)}">Read entry →</a>
+          </div>
+        </article>
+      `
+    )
+    .join("");
 })();
