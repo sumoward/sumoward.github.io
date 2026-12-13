@@ -1,5 +1,9 @@
 # sumoward.github.io
 
+[![CI](https://github.com/sumoward/sumoward.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/sumoward/sumoward.github.io/actions/workflows/ci.yml)
+[![Live Site](https://img.shields.io/badge/Site-sumoward.github.io-1f7a4c.svg)](https://sumoward.github.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1f7a4c.svg)](LICENSE)
+
 Personal website and open learning lab for **Brian Ward** (`sumoward`), published via GitHub Pages at **https://sumoward.github.io**.
 
 ## What This Site Is
