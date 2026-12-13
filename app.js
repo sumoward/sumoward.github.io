@@ -426,24 +426,61 @@ const PROJECTS = [
   const root = document.documentElement;
   const saved = localStorage.getItem("sumoward-theme");
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initial = saved || (prefersDark ? "dark" : "light");
+  const initial = root.getAttribute("data-theme") || saved || (prefersDark ? "dark" : "light");
   root.setAttribute("data-theme", initial);
 
   const toggle = document.getElementById("theme-toggle");
+  function syncToggleState(theme) {
+    if (!toggle) return;
+    const isDark = theme === "dark";
+    toggle.setAttribute("aria-pressed", String(isDark));
+    toggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+  }
+  syncToggleState(initial);
+
   if (toggle) {
     toggle.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       localStorage.setItem("sumoward-theme", next);
+      syncToggleState(next);
     });
   }
 })();
 
+// Scroll-spy active nav indicator
+(function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  if (!("IntersectionObserver" in window) || sections.length === 0) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((a) => {
+            a.classList.toggle("is-current", a.getAttribute("href") === `#${entry.target.id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: "-30% 0px -60% 0px" }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+})();
+
 // Catalog filtering & rendering
 (function initCatalog() {
+  const root = document.documentElement;
   const grid = document.getElementById("projects-grid");
   const countEl = document.getElementById("catalog-count");
   const searchInput = document.getElementById("project-search");
+  const searchClear = document.getElementById("search-clear");
+  const densityToggle = document.getElementById("density-toggle");
   const chips = Array.from(document.querySelectorAll(".filter-chip"));
 
   if (!grid) return;
@@ -458,6 +495,37 @@ const PROJECTS = [
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
   }
+
+  function syncUrl() {
+    const params = new URLSearchParams();
+    if (activeFilter && activeFilter !== "all") params.set("filter", activeFilter);
+    if (query.trim()) params.set("q", query.trim());
+    const qs = params.toString();
+    const nextUrl = qs ? `${location.pathname}?${qs}${location.hash}` : `${location.pathname}${location.hash}`;
+    history.replaceState(null, "", nextUrl);
+  }
+
+  function syncClearButton() {
+    if (searchClear && searchInput) {
+      searchClear.classList.toggle("is-visible", searchInput.value.length > 0);
+    }
+  }
+
+  function setActiveChip(filter) {
+    activeFilter = filter;
+    chips.forEach((c) => {
+      const active = (c.dataset.filter || "all") === filter;
+      c.classList.toggle("is-active", active);
+      c.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  // Append project counts to each filter chip
+  chips.forEach((chip) => {
+    const f = chip.dataset.filter || "all";
+    const count = f === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.categories.includes(f)).length;
+    chip.textContent = `${chip.textContent} (${count})`;
+  });
 
   function render() {
     const q = query.trim().toLowerCase();
@@ -482,6 +550,8 @@ const PROJECTS = [
       countEl.textContent = `Showing ${filtered.length} of ${PROJECTS.length} public explorations`;
     }
 
+    syncClearButton();
+
     if (filtered.length === 0) {
       grid.innerHTML = `<p class="project-desc">No explorations matched that filter. Try clearing the search or choosing <strong>All</strong>.</p>`;
       return;
@@ -490,7 +560,12 @@ const PROJECTS = [
     grid.innerHTML = filtered
       .map((p) => {
         const badge = p.featured ? `<span class="featured-badge">Wiki + Docs</span>` : "";
-        const langs = p.languages.map((l) => `<span class="lang-pill">${escapeHtml(l)}</span>`).join("");
+        const langs = p.languages
+          .map((l) => {
+            const isTagActive = q !== "" && l.toLowerCase() === q;
+            return `<button type="button" class="lang-pill${isTagActive ? " is-tag-active" : ""}" data-tag="${escapeHtml(l)}" aria-pressed="${isTagActive}">${escapeHtml(l)}</button>`;
+          })
+          .join("");
         const wikiLink = p.wiki
           ? `<a href="${escapeHtml(p.wiki)}" target="_blank" rel="noopener noreferrer">Wiki ↗</a>`
           : "";
@@ -522,12 +597,8 @@ const PROJECTS = [
 
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {
-      activeFilter = chip.dataset.filter || "all";
-      chips.forEach((c) => {
-        const active = c === chip;
-        c.classList.toggle("is-active", active);
-        c.setAttribute("aria-selected", String(active));
-      });
+      setActiveChip(chip.dataset.filter || "all");
+      syncUrl();
       render();
     });
   });
@@ -535,8 +606,83 @@ const PROJECTS = [
   if (searchInput) {
     searchInput.addEventListener("input", (event) => {
       query = event.target.value || "";
+      syncUrl();
       render();
     });
+
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && searchInput.value) {
+        searchInput.value = "";
+        query = "";
+        syncUrl();
+        render();
+      }
+    });
+  }
+
+  if (searchClear && searchInput) {
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      query = "";
+      syncUrl();
+      render();
+      searchInput.focus();
+    });
+  }
+
+  // Clickable tech tags toggle filtering by that tag
+  grid.addEventListener("click", (event) => {
+    const pill = event.target.closest(".lang-pill");
+    if (!pill || !searchInput) return;
+    const tag = pill.dataset.tag || pill.textContent.trim();
+    const isSame = query.trim().toLowerCase() === tag.toLowerCase();
+    query = isSame ? "" : tag;
+    searchInput.value = query;
+    syncUrl();
+    render();
+  });
+
+  // '/' shortcut focuses catalog search
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "/" &&
+      searchInput &&
+      document.activeElement !== searchInput &&
+      !/INPUT|TEXTAREA/.test(document.activeElement.tagName)
+    ) {
+      event.preventDefault();
+      searchInput.focus();
+      searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+
+  // Compact / Detailed density toggle
+  if (densityToggle) {
+    const savedDensity = localStorage.getItem("sumoward-density") || "detailed";
+    function applyDensity(mode) {
+      const compact = mode === "compact";
+      root.setAttribute("data-density", compact ? "compact" : "detailed");
+      densityToggle.setAttribute("aria-pressed", String(compact));
+      densityToggle.textContent = compact ? "Detailed" : "Compact";
+    }
+    applyDensity(savedDensity);
+    densityToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-density") === "compact" ? "detailed" : "compact";
+      localStorage.setItem("sumoward-density", next);
+      applyDensity(next);
+    });
+  }
+
+  // Restore filter/search from URL query params
+  const params = new URLSearchParams(location.search);
+  const urlFilter = params.get("filter");
+  if (urlFilter && chips.some((c) => c.dataset.filter === urlFilter)) {
+    setActiveChip(urlFilter);
+  }
+  const urlQ = params.get("q");
+  if (urlQ && searchInput) {
+    query = urlQ;
+    searchInput.value = urlQ;
   }
 
   render();
