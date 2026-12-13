@@ -37,7 +37,7 @@ const PROJECTS = [
     aiLessons: "https://github.com/sumoward/byok-text-fixer/wiki/AI-Lessons-Learned",
     surfaceLabel: "Browser · AI",
     categories: ["featured", "browser", "ai"],
-    languages: ["TypeScript", "Manifest V3", "Playwright"],
+    languages: ["TypeScript", "Manifest V3", "Chrome Extension", "Playwright"],
     description:
       "Press Alt+Shift+F in any text field to fix spelling, grammar, and punctuation in place using your own API key (OpenAI, Anthropic, Gemini, OpenAI-compatible) or local Ollama.",
     explored:
