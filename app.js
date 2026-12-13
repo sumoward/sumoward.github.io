@@ -421,10 +421,24 @@ const PROJECTS = [
   },
 ];
 
+function safeStorageGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (e) {
+    return null;
+  }
+}
+
+function safeStorageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (e) {}
+}
+
 // Theme management
 (function initTheme() {
   const root = document.documentElement;
-  const saved = localStorage.getItem("sumoward-theme");
+  const saved = safeStorageGet("sumoward-theme");
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   const initial = root.getAttribute("data-theme") || saved || (prefersDark ? "dark" : "light");
   root.setAttribute("data-theme", initial);
@@ -442,7 +456,7 @@ const PROJECTS = [
     toggle.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("sumoward-theme", next);
+      safeStorageSet("sumoward-theme", next);
       syncToggleState(next);
     });
   }
@@ -497,12 +511,14 @@ const PROJECTS = [
   }
 
   function syncUrl() {
-    const params = new URLSearchParams();
-    if (activeFilter && activeFilter !== "all") params.set("filter", activeFilter);
-    if (query.trim()) params.set("q", query.trim());
-    const qs = params.toString();
-    const nextUrl = qs ? `${location.pathname}?${qs}${location.hash}` : `${location.pathname}${location.hash}`;
-    history.replaceState(null, "", nextUrl);
+    try {
+      const params = new URLSearchParams();
+      if (activeFilter && activeFilter !== "all") params.set("filter", activeFilter);
+      if (query.trim()) params.set("q", query.trim());
+      const qs = params.toString();
+      const nextUrl = qs ? `${location.pathname}?${qs}${location.hash}` : `${location.pathname}${location.hash}`;
+      history.replaceState(null, "", nextUrl);
+    } catch (e) {}
   }
 
   function syncClearButton() {
@@ -658,7 +674,7 @@ const PROJECTS = [
 
   // Compact / Detailed density toggle
   if (densityToggle) {
-    const savedDensity = localStorage.getItem("sumoward-density") || "detailed";
+    const savedDensity = safeStorageGet("sumoward-density") || "detailed";
     function applyDensity(mode) {
       const compact = mode === "compact";
       root.setAttribute("data-density", compact ? "compact" : "detailed");
@@ -668,7 +684,7 @@ const PROJECTS = [
     applyDensity(savedDensity);
     densityToggle.addEventListener("click", () => {
       const next = root.getAttribute("data-density") === "compact" ? "detailed" : "compact";
-      localStorage.setItem("sumoward-density", next);
+      safeStorageSet("sumoward-density", next);
       applyDensity(next);
     });
   }
