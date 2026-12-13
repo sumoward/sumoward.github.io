@@ -68,6 +68,7 @@
         ...post.body,
         ...post.highlights,
         ...post.links.map((l) => l.label),
+        ...post.links.map((l) => l.url),
       ]
         .join(" ")
         .toLowerCase();
