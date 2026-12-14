@@ -12,10 +12,19 @@
   root.setAttribute("data-theme", initial);
 
   const toggle = document.getElementById("theme-toggle");
+  function syncToggleState(theme) {
+    if (!toggle) return;
+    const isDark = theme === "dark";
+    toggle.setAttribute("aria-pressed", String(isDark));
+    toggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+  }
+  syncToggleState(initial);
+
   if (toggle) {
     toggle.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
+      syncToggleState(next);
       try {
         localStorage.setItem("sumoward-theme", next);
       } catch {
