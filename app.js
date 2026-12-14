@@ -1,5 +1,200 @@
 const PROJECTS = [
   {
+    name: "dublin-ghost-buses",
+    title: "Dublin Ghost Buses — Route 14 FOI Archive",
+    repo: "https://github.com/sumoward/dublin-ghost-buses",
+    wiki: "https://github.com/sumoward/dublin-ghost-buses/wiki",
+    aiLessons: "https://github.com/sumoward/dublin-ghost-buses/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Open Data · FOI Archive",
+    categories: ["featured", "languages"],
+    languages: ["Markdown", "FOI", "Open Data", "RTPI"],
+    description:
+      "Dublin Bus ghost buses: public FOI archive on Route 14 — 6,656 ghost-bus complaints, 6.49% of km cancelled in 2025 vs a 2% cap, 11 RTPI audits, runtime creep. Searchable, cloneable, citable.",
+    explored:
+      "Publishing a year of FOI material as a citable public archive, with key findings, a timeline, a data guide and honest reporting of what the records do and do not show.",
+    featured: true,
+  },
+  {
+    name: "cloud-consolidator",
+    title: "Cloud Consolidator",
+    repo: "https://github.com/sumoward/cloud-consolidator",
+    wiki: "https://github.com/sumoward/cloud-consolidator/wiki",
+    aiLessons: "https://github.com/sumoward/cloud-consolidator/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Web UI · Cloud Migration",
+    categories: ["browser", "languages"],
+    languages: ["Python", "OneDrive", "Google Drive", "Dropbox"],
+    description:
+      "Open-source cloud-to-cloud migration and consolidation tool (OneDrive, Google Drive, Dropbox, and more) with safe deduplication and a local web UI.",
+    explored:
+      "Safe deduplication and verified transfers when consolidating scattered cloud photo and file archives into one place.",
+    featured: false,
+  },
+  {
+    name: "cloud-space",
+    title: "Cloud Space",
+    repo: "https://github.com/sumoward/cloud-space",
+    wiki: "https://github.com/sumoward/cloud-space/wiki",
+    aiLessons: "https://github.com/sumoward/cloud-space/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Browser · Cloud Workspace",
+    categories: ["browser", "languages"],
+    languages: ["Python", "FastAPI", "Google Drive", "Dropbox"],
+    description:
+      "Cloud Space: one view and control panel across Google Drive, Google Photos and Dropbox — plus a local folder, an offline demo, verified copy/move transfers, exact-duplicate detection and read-only share links.",
+    explored:
+      "Unifying several provider APIs behind one workspace, with moves that delete the source only after the destination is read back and verified.",
+    featured: false,
+  },
+  {
+    name: "cheap-books-ie",
+    title: "Cheap Books IE",
+    repo: "https://github.com/sumoward/cheap-books-ie",
+    wiki: "https://github.com/sumoward/cheap-books-ie/wiki",
+    aiLessons: "https://github.com/sumoward/cheap-books-ie/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Browser · Book Deals",
+    categories: ["browser"],
+    languages: ["JavaScript", "Node.js", "Amazon Creators API"],
+    description:
+      "Cheap Books IE: Amazon Ireland books under one euro, no self-published — browse, sort by price, or search by title, author, publisher or format, with a labelled fictional sample shelf when no API credentials are configured.",
+    explored:
+      "Explicit eligibility predicates (strictly under €1, identifiable publisher, self-publishing heuristics labelled as guesses) and URL-persisted search/sort state.",
+    featured: false,
+  },
+  {
+    name: "omarchy-profile-lock-guard",
+    title: "Omarchy Profile Lock Guard",
+    repo: "https://github.com/sumoward/omarchy-profile-lock-guard",
+    wiki: "https://github.com/sumoward/omarchy-profile-lock-guard/wiki",
+    aiLessons: "https://github.com/sumoward/omarchy-profile-lock-guard/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Hardware · Desktop · Browser",
+    categories: ["desktop", "browser"],
+    languages: ["Python", "Omarchy", "Chromium"],
+    description:
+      "Omarchy service plugin that detects stale Chromium SingletonLock profile locks after hostname changes or VM clones, notifies which host holds the lock, and offers one-click unlock.",
+    explored:
+      "Diagnosing why a cloned VM's browser profile refuses to start, and making the stale-lock fix a safe one-click action.",
+    featured: false,
+  },
+  {
+    name: "omarchy-clipboard-guard",
+    title: "Omarchy Clipboard Guard",
+    repo: "https://github.com/sumoward/omarchy-clipboard-guard",
+    wiki: "https://github.com/sumoward/omarchy-clipboard-guard/wiki",
+    aiLessons: "https://github.com/sumoward/omarchy-clipboard-guard/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Hardware · Desktop · Privacy",
+    categories: ["desktop"],
+    languages: ["Python", "Omarchy", "Wayland"],
+    description:
+      "Ephemeral session-only clipboard privacy guard for Omarchy with lock/logout wipe, secret-pattern scrubbing, and purge CLI.",
+    explored:
+      "Treating the clipboard as a secrets leak: session-only history, scrubbing secret patterns, and wiping on lock or logout.",
+    featured: false,
+  },
+  {
+    name: "omarchy-primary-mirror",
+    title: "Omarchy Primary Mirror",
+    repo: "https://github.com/sumoward/omarchy-primary-mirror",
+    wiki: "https://github.com/sumoward/omarchy-primary-mirror/wiki",
+    aiLessons: "https://github.com/sumoward/omarchy-primary-mirror/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Hardware · Desktop",
+    categories: ["desktop"],
+    languages: ["Python", "Omarchy", "Wayland"],
+    description:
+      "Lightweight Wayland clipboard-to-primary selection mirror daemon for Omarchy so middle-click paste works from Electron and clipboard-only apps.",
+    explored:
+      "Bridging Wayland's clipboard and primary selections so middle-click paste behaves the way desktop users expect.",
+    featured: false,
+  },
+  {
+    name: "omarchy-auto-update",
+    title: "Omarchy Auto Update",
+    repo: "https://github.com/sumoward/omarchy-auto-update",
+    wiki: "https://github.com/sumoward/omarchy-auto-update/wiki",
+    aiLessons: "https://github.com/sumoward/omarchy-auto-update/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Hardware · Desktop",
+    categories: ["desktop"],
+    languages: ["Python", "Omarchy", "btrfs"],
+    description:
+      "Opt-in scheduled and safe unattended omarchy-update plugin with battery/metered guards, pre-update btrfs snapshots, and bar status widget.",
+    explored:
+      "Making unattended system updates safe: opt-in scheduling, battery and metered-connection guards, and a snapshot before anything changes.",
+    featured: false,
+  },
+  {
+    name: "omarchy-idle-timeouts",
+    title: "Omarchy Idle Timeouts",
+    repo: "https://github.com/sumoward/omarchy-idle-timeouts",
+    wiki: "https://github.com/sumoward/omarchy-idle-timeouts/wiki",
+    aiLessons: "https://github.com/sumoward/omarchy-idle-timeouts/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Hardware · Desktop",
+    categories: ["desktop"],
+    languages: ["Python", "Omarchy", "Quickshell", "Hyprland"],
+    description:
+      "Omarchy bar-widget and panel plugin for configuring idle.screensaver and idle.lock timeouts in shell.json without manual JSON edits.",
+    explored:
+      "Replacing hand-edited JSON config with a small panel widget that writes shell.json safely.",
+    featured: false,
+  },
+  {
+    name: "omarchy-display-modes",
+    title: "Omarchy Display Modes",
+    repo: "https://github.com/sumoward/omarchy-display-modes",
+    wiki: "https://github.com/sumoward/omarchy-display-modes/wiki",
+    aiLessons: "https://github.com/sumoward/omarchy-display-modes/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Hardware · Desktop",
+    categories: ["desktop"],
+    languages: ["Python", "Omarchy", "Hyprland"],
+    description:
+      "SUPER+P display mode switcher overlay (Mirror, Extend, External-only, Built-in-only) and one-key monitor workspace swap for Omarchy.",
+    explored:
+      "Bringing the laptop SUPER+P display-mode habit to a tiling Wayland desktop, including swapping workspaces between monitors.",
+    featured: false,
+  },
+  {
+    name: "omarchy-wifi-passwords",
+    title: "Omarchy Wi-Fi Passwords",
+    repo: "https://github.com/sumoward/omarchy-wifi-passwords",
+    wiki: "https://github.com/sumoward/omarchy-wifi-passwords/wiki",
+    aiLessons: "https://github.com/sumoward/omarchy-wifi-passwords/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Hardware · Desktop",
+    categories: ["desktop"],
+    languages: ["Python", "Omarchy", "NetworkManager", "Quickshell"],
+    description:
+      "Omarchy bar-widget and panel plugin for editing saved Wi-Fi passwords (NetworkManager profiles) without forgetting and rejoining networks.",
+    explored:
+      "Editing NetworkManager profiles in place so a changed Wi-Fi password does not mean forgetting and rejoining the network.",
+    featured: false,
+  },
+  {
+    name: "omarchy-devin-hud",
+    title: "Omarchy Devin HUD",
+    repo: "https://github.com/sumoward/omarchy-devin-hud",
+    wiki: "https://github.com/sumoward/omarchy-devin-hud/wiki",
+    aiLessons: "https://github.com/sumoward/omarchy-devin-hud/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Hardware · Desktop · AI",
+    categories: ["desktop", "ai"],
+    languages: ["Python", "Omarchy", "Quickshell", "tmux"],
+    description:
+      "Persistent Omarchy Waybar/Quickshell and tmux HUD showing live Devin CLI context window usage and quota (CognitionAI/devin-cli#60).",
+    explored:
+      "Keeping AI-agent context-window and quota usage visible in the desktop bar and tmux instead of buried in a CLI.",
+    featured: false,
+  },
+  {
+    name: "omarchy-release-notes",
+    title: "Omarchy Release Notes",
+    repo: "https://github.com/sumoward/omarchy-release-notes",
+    wiki: "https://github.com/sumoward/omarchy-release-notes/wiki",
+    aiLessons: "https://github.com/sumoward/omarchy-release-notes/wiki/AI-Lessons-Learned",
+    surfaceLabel: "Hardware · Desktop",
+    categories: ["desktop"],
+    languages: ["Python", "Omarchy", "Quickshell", "Hyprland"],
+    description:
+      "Omarchy bar-widget and panel plugin showing pre-update Omarchy release notes and user-facing/breaking change summaries before running omarchy-update.",
+    explored:
+      "Reading the release notes before updating, with breaking changes surfaced in the bar rather than discovered afterwards.",
+    featured: false,
+  },
+  {
     name: "omarchy-dev-vm",
     title: "Omarchy Dev VM",
     repo: "https://github.com/sumoward/omarchy-dev-vm",
