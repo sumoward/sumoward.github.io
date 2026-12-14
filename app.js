@@ -446,9 +446,7 @@ function safeStorageSet(key, value) {
   const toggle = document.getElementById("theme-toggle");
   function syncToggleState(theme) {
     if (!toggle) return;
-    const isDark = theme === "dark";
-    toggle.setAttribute("aria-pressed", String(isDark));
-    toggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    toggle.setAttribute("aria-pressed", String(theme === "dark"));
   }
   syncToggleState(initial);
 
