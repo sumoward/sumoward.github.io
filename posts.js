@@ -26,6 +26,33 @@ const BUILD_LOG_POSTS = [
     ]
   },
   {
+    id: "upstream-omarchy-plugin-fixes-plume-calendar-nexthop",
+    timestamp: "2026-12-14 10:08 GMT",
+    isoDate: "2026-12-14T10:08:00Z",
+    title: "Upstream Omarchy Plugin PRs: OmaPlume, Calendar for Omarchy, and NextHop",
+    tagLabel: "Open Source · Omarchy Plugins",
+    categories: ["shipping"],
+    summary:
+      "Opened three upstream PRs across Omarchy shell plugins to stop OmaPlume's idle full-screen canvas repaint loop, make Calendar for Omarchy's centerOnBar popup anchoring configurable, and recover hung zombie-leader NextHop daemons.",
+    body: [
+      "I audited four open Omarchy plugin issues and shipped targeted upstream pull requests for every unfixed bug. In qempexe/omarchy-plume (#5, fixing #4), I gated pointer tracking and overlay loading on active effects, added Paint.needsDraw and static-halo skipping so idle screens stop repainting full-screen software canvases, and hid empty PanelWindows from the compositor.",
+      "In crmne/omarchy-calendar (#38, fixing #31), I replaced the hardcoded centerOnBar: true on KeyboardPanel with a configurable boolean setting (default true) across manifest.json, Panel.qml, SettingsView.qml, and README.md so off-center bar placements can anchor under the icon.",
+      "Checking SirJul1337/omarchy-lock-explorer (#100) and x3me/omarchy-nexthop (#17) showed both had already been fixed upstream on main (in v2.1.0 and v0.2.72 respectively) with their issues left open. In x3me/omarchy-nexthop (#23, fixing #22), I addressed the unfixed zombie-leader daemon hang by adding a monotonic MainLoopWatchdog, teaching authorized_to_retire to identify zombie python leaders via exact pid_start matching, and escalating once per pid from SIGTERM to SIGKILL."
+    ],
+    highlights: [
+      "Opened qempexe/omarchy-plume#5 to stop idle full-screen canvas repaints and unload unused overlays (all 5 test suites passing).",
+      "Opened crmne/omarchy-calendar#38 to expose configurable centerOnBar popup anchoring (verified across 5 timezones).",
+      "Opened x3me/omarchy-nexthop#23 to recover hung/zombie-leader daemons via MainLoopWatchdog and SIGKILL escalation (591 tests passing).",
+      "Verified SirJul1337/omarchy-lock-explorer#100 and x3me/omarchy-nexthop#17 are already fixed on upstream main."
+    ],
+    links: [
+      { label: "omarchy-plume PR #5", url: "https://github.com/qempexe/omarchy-plume/pull/5", kind: "repo" },
+      { label: "omarchy-calendar PR #38", url: "https://github.com/crmne/omarchy-calendar/pull/38", kind: "repo" },
+      { label: "omarchy-nexthop PR #23", url: "https://github.com/x3me/omarchy-nexthop/pull/23", kind: "repo" },
+      { label: "Site AI Lessons Learned", url: "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned", kind: "wiki" }
+    ]
+  },
+  {
     id: "nordic-slate-redesign-and-upstream-oss-prs",
     timestamp: "2026-12-14 00:24 GMT",
     isoDate: "2026-12-14T00:24:00Z",
