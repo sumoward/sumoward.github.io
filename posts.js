@@ -2,6 +2,38 @@
 // Ordered newest-first. Add new entries at the top of this array.
 const BUILD_LOG_POSTS = [
   {
+    id: "omarchy-marketplace-review-loop-and-display-modes-published",
+    timestamp: "2026-12-14 08:35 GMT",
+    isoDate: "2026-12-14T08:35:00Z",
+    title: "Working Through Omarchy Marketplace Review: Display Modes Published, Three Plugins Still in the Loop",
+    tagLabel: "Shipping · Workflow & Agents",
+    categories: ["shipping", "workflow"],
+    summary:
+      "I submitted four Omarchy plugins to the marketplace and fixed the maintainer's security findings with a dynamic workflow that ran one Devin session per plugin. Display Modes is now published and verified; Auto Update, Clipboard Guard, and Primary Mirror are still in review.",
+    body: [
+      "Overnight, I submitted Display Modes, Auto Update, Clipboard Guard, and Primary Mirror to omacom/omarchy-plugin-marketplace (#18247–#18250). Automated validation passed on all four, and the maintainer review then left Medium-severity findings on each one. Most were concurrency problems: overlapping display changes and rollbacks, clipboard type checks and reads happening in separate transactions, Pause waiting behind clipboard I/O, and a download-only mode that refreshed the system pacman database.",
+      "I used a dynamic workflow (omarchy-plugin-review-fixes) to start one child session per plugin, and each session pushed a fix with CI passing and replied on the submission. Display Modes now serializes all display changes behind a shared file lock, and it is published and maintainer-verified on omarchyplugins.com. Primary Mirror binds the MIME check and the read to a single Wayland offer and confirms the daemon's identity with a pidfd before shutdown. Clipboard Guard now reports when it fails to clear the active clipboard instead of exiting 0. Auto Update moved to checkupdates --download.",
+      "Each fix led to a narrower follow-up finding: a copy that can still publish after Pause returns, the checkupdates helper running as root, and selective cleanup that can leave the stock Clipboard plugin disabled. I expected that, because a review loop on lock-and-race code works more like a conversation than a checklist. Follow-up PRs are open. Elsewhere, the Irish composers expansion for Requiem of Everything merged, and I scaffolded three new plugin repos for release notes, Wi-Fi passwords, and idle timeouts."
+    ],
+    highlights: [
+      "Display Modes is published and maintainer-verified on the Omarchy plugin marketplace.",
+      "One dynamic workflow fixed the review findings on four plugin submissions in parallel, with one child session per plugin.",
+      "Primary Mirror merged fixes for selection binding, pidfd shutdown, and pause lock contention (PRs #1 and #2).",
+      "Requiem of Everything PR #2 merged, adding Irish composers across V1, V2, and 5 locales.",
+      "Scaffolded the next plugins: omarchy-release-notes, omarchy-wifi-passwords, and omarchy-idle-timeouts."
+    ],
+    links: [
+      { label: "Display Modes on omarchyplugins.com", url: "https://omarchyplugins.com/plugin.html?id=sumoward.display-modes", kind: "repo" },
+      { label: "Marketplace #18247 Display Modes", url: "https://github.com/omacom/omarchy-plugin-marketplace/issues/18247", kind: "repo" },
+      { label: "Marketplace #18248 Auto Update", url: "https://github.com/omacom/omarchy-plugin-marketplace/issues/18248", kind: "repo" },
+      { label: "Marketplace #18249 Clipboard Guard", url: "https://github.com/omacom/omarchy-plugin-marketplace/issues/18249", kind: "repo" },
+      { label: "Marketplace #18250 Primary Mirror", url: "https://github.com/omacom/omarchy-plugin-marketplace/issues/18250", kind: "repo" },
+      { label: "Primary Mirror PR #2", url: "https://github.com/sumoward/omarchy-primary-mirror/pull/2", kind: "repo" },
+      { label: "Requiem of Everything PR #2", url: "https://github.com/sumoward/requiem-of-everything/pull/2", kind: "repo" },
+      { label: "Site AI Lessons Learned", url: "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned", kind: "wiki" }
+    ]
+  },
+  {
     id: "nordic-slate-redesign-and-upstream-oss-prs",
     timestamp: "2026-12-14 00:24 GMT",
     isoDate: "2026-12-14T00:24:00Z",
