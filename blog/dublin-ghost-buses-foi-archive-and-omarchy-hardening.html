@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publishing the Dublin Ghost Buses FOI Archive, Omarchy Hardening Merges, and Billing Self-Service Friction — Brian Ward (sumoward)</title>
+  <meta name="description" content="I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/dublin-ghost-buses-foi-archive-and-omarchy-hardening.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/dublin-ghost-buses-foi-archive-and-omarchy-hardening.html">
+  <meta property="og:title" content="Publishing the Dublin Ghost Buses FOI Archive, Omarchy Hardening Merges, and Billing Self-Service Friction">
+  <meta property="og:description" content="I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-14T12:24:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Publishing the Dublin Ghost Buses FOI Archive, Omarchy Hardening Merges, and Billing Self-Service Friction">
+  <meta name="twitter:description" content="I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Publishing the Dublin Ghost Buses FOI Archive, Omarchy Hardening Merges, and Billing Self-Service Friction",
+  "description": "I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.",
+  "datePublished": "2026-12-14T12:24:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/dublin-ghost-buses-foi-archive-and-omarchy-hardening.html",
+  "url": "https://sumoward.github.io/blog/dublin-ghost-buses-foi-archive-and-omarchy-hardening.html"
+}
+  </script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sumoward-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-14T12:24:00Z">2026-12-14 12:24 GMT</time>
+              <span class="project-surface">Shipping · Civic Data &amp; UX</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/dublin-ghost-buses-foi-archive-and-omarchy-hardening.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Publishing the Dublin Ghost Buses FOI Archive, Omarchy Hardening Merges, and Billing Self-Service Friction</h1>
+          <p class="post-summary">I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.</p>
+          <div class="post-body">
+            <p>My biggest non-software release yet went live in sumoward/dublin-ghost-buses: a searchable, citable archive of five Freedom of Information requests to Ireland&#x27;s National Transport Authority (NTA) covering Dublin Bus Route 14 &quot;ghost buses.&quot; The repo bundles decision letters, schedules of records, performance workbooks, 11 quarterly RTPI accuracy audits (Q1 2023–Q4 2025), 32 email threads, and a Master Collated Dossier flagging 15 inconsistencies across released records so journalists, TDs, and researchers can recompute every headline figure directly from the raw data.</p>
+            <p>In the repo&#x27;s AI-Lessons-Learned.md, I documented where agents genuinely helped versus where human judgment had to stay in charge. AI excelled at collating scattered folders, spotting contradictions across decision letters and workbooks, deduplicating packs, and running pre-publication PII scans—but strategy, primary verification, redaction calls, and every external letter remained strictly human-owned: use AI for collation and inconsistency-spotting, not for truth.</p>
+            <p>On the desktop side, I merged three Omarchy Marketplace review-response PRs—removing a broad sudoers rule in omarchy-auto-update (#2), coordinating final primary writes under state_lock in omarchy-primary-mirror (#4), and persisting recovery records after interrupted syncs in omarchy-clipboard-guard (#4)—alongside merging omarchy-profile-lock-guard (#1). I also logged a fresh Devin UX friction point: Devin still cannot interact with its own billing mechanism for routine self-service like cancelling, changing plans or profiles, or updating payment methods.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Published sumoward/dublin-ghost-buses with 5 NTA FOI case files, 11 quarterly RTPI audits, 32 email threads, raw performance workbooks, and a 15-point inconsistency dossier.</li>
+                <li>Documented civic-campaign AI guardrails in AI-Lessons-Learned.md: agents handle collation, cross-referencing, and PII scanning while humans own verification, redaction, and external claims.</li>
+                <li>Merged Omarchy Marketplace hardening PRs across omarchy-auto-update#2, omarchy-primary-mirror#4, omarchy-clipboard-guard#4, and omarchy-profile-lock-guard#1.</li>
+                <li>Logged a Devin self-service friction gap: account billing changes (cancellation, plan/profile updates, payment methods) still cannot be handled through Devin itself.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/dublin-ghost-buses" target="_blank" rel="noopener noreferrer">Dublin Ghost Buses Archive &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://github.com/sumoward/dublin-ghost-buses/blob/main/AI-Lessons-Learned.md" target="_blank" rel="noopener noreferrer">FOI AI Lessons Learned &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-auto-update/pull/2" target="_blank" rel="noopener noreferrer">omarchy-auto-update PR #2 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-primary-mirror/pull/4" target="_blank" rel="noopener noreferrer">omarchy-primary-mirror PR #4 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-clipboard-guard/pull/4" target="_blank" rel="noopener noreferrer">omarchy-clipboard-guard PR #4 &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">Site AI Lessons Learned &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="omarchy-profile-lock-guard-plugin.html">Older: Shipping Omarchy Profile Lock Guard for Stale Chromium SingletonLock Recovery &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

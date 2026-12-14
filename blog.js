@@ -123,7 +123,7 @@
                 <span class="project-surface">${escapeHtml(post.tagLabel)}</span>
                 ${latestBadge}
               </div>
-              <a class="post-permalink mono" href="#${escapeHtml(post.id)}" title="Permalink to this entry">#link</a>
+              <a class="post-permalink mono" href="blog/${escapeHtml(post.id)}.html" title="Permalink to this entry">#link</a>
             </div>
             <h2 class="post-title">${escapeHtml(post.title)}</h2>
             <p class="post-summary">${escapeHtml(post.summary)}</p>
@@ -153,6 +153,13 @@
       query = event.target.value || "";
       render();
     });
+  }
+
+  // Old hash permalinks (blog.html#<slug>) redirect to the static article page.
+  const hashId = window.location.hash.replace(/^#/, "");
+  if (hashId && BUILD_LOG_POSTS.some((post) => post.id === hashId)) {
+    window.location.replace(`blog/${hashId}.html`);
+    return;
   }
 
   render();

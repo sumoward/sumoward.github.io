@@ -1,5 +1,10 @@
 // Live Build Log entries for https://sumoward.github.io/blog.html
 // Ordered newest-first. Add new entries at the top of this array.
+// Voice: first person singular ("I"/"my") by default; keep "we" only for
+// direct quotes, family/household, reader-inclusive phrasing, or genuine
+// co-authorship.
+// After editing, run: python3 scripts/generate_blog.py
+// (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
     id: "dublin-ghost-buses-foi-archive-and-omarchy-hardening",
@@ -9,11 +14,11 @@ const BUILD_LOG_POSTS = [
     tagLabel: "Shipping · Civic Data & UX",
     categories: ["shipping", "ux", "reflections"],
     summary:
-      "We published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.",
+      "I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.",
     body: [
-      "Our biggest non-software release yet went live in sumoward/dublin-ghost-buses: a searchable, citable archive of five Freedom of Information requests to Ireland's National Transport Authority (NTA) covering Dublin Bus Route 14 \"ghost buses.\" The repo bundles decision letters, schedules of records, performance workbooks, 11 quarterly RTPI accuracy audits (Q1 2023–Q4 2025), 32 email threads, and a Master Collated Dossier flagging 15 inconsistencies across released records so journalists, TDs, and researchers can recompute every headline figure directly from the raw data.",
-      "In the repo's AI-Lessons-Learned.md, we documented where agents genuinely helped versus where human judgment had to stay in charge. AI excelled at collating scattered folders, spotting contradictions across decision letters and workbooks, deduplicating packs, and running pre-publication PII scans—but strategy, primary verification, redaction calls, and every external letter remained strictly human-owned: use AI for collation and inconsistency-spotting, not for truth.",
-      "On the desktop side, we merged three Omarchy Marketplace review-response PRs—removing a broad sudoers rule in omarchy-auto-update (#2), coordinating final primary writes under state_lock in omarchy-primary-mirror (#4), and persisting recovery records after interrupted syncs in omarchy-clipboard-guard (#4)—alongside merging omarchy-profile-lock-guard (#1). We also logged a fresh Devin UX friction point: Devin still cannot interact with its own billing mechanism for routine self-service like cancelling, changing plans or profiles, or updating payment methods."
+      "My biggest non-software release yet went live in sumoward/dublin-ghost-buses: a searchable, citable archive of five Freedom of Information requests to Ireland's National Transport Authority (NTA) covering Dublin Bus Route 14 \"ghost buses.\" The repo bundles decision letters, schedules of records, performance workbooks, 11 quarterly RTPI accuracy audits (Q1 2023–Q4 2025), 32 email threads, and a Master Collated Dossier flagging 15 inconsistencies across released records so journalists, TDs, and researchers can recompute every headline figure directly from the raw data.",
+      "In the repo's AI-Lessons-Learned.md, I documented where agents genuinely helped versus where human judgment had to stay in charge. AI excelled at collating scattered folders, spotting contradictions across decision letters and workbooks, deduplicating packs, and running pre-publication PII scans—but strategy, primary verification, redaction calls, and every external letter remained strictly human-owned: use AI for collation and inconsistency-spotting, not for truth.",
+      "On the desktop side, I merged three Omarchy Marketplace review-response PRs—removing a broad sudoers rule in omarchy-auto-update (#2), coordinating final primary writes under state_lock in omarchy-primary-mirror (#4), and persisting recovery records after interrupted syncs in omarchy-clipboard-guard (#4)—alongside merging omarchy-profile-lock-guard (#1). I also logged a fresh Devin UX friction point: Devin still cannot interact with its own billing mechanism for routine self-service like cancelling, changing plans or profiles, or updating payment methods."
     ],
     highlights: [
       "Published sumoward/dublin-ghost-buses with 5 NTA FOI case files, 11 quarterly RTPI audits, 32 email threads, raw performance workbooks, and a 15-point inconsistency dossier.",

@@ -32,3 +32,18 @@ Open `index.html` directly in a browser, or run any lightweight static server:
 ```sh
 python3 -m http.server 8000
 ```
+
+## Build Log
+
+Articles are authored in `posts.js` (newest first, first-person singular
+voice). Each article also gets a static, shareable page at
+`blog/<slug>.html` with its own canonical/Open Graph metadata. After
+editing `posts.js`, regenerate the static pages, RSS feed, sitemap and
+robots.txt with:
+
+```sh
+python3 scripts/generate_blog.py
+```
+
+Commit the generated files alongside `posts.js`. Old `blog.html#<slug>`
+links redirect to the static article pages.

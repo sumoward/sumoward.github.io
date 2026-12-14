@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nordic Slate Site Redesign, Accessibility Audit, and Upstream PRs to Spoor &amp; dgm-eval — Brian Ward (sumoward)</title>
+  <meta name="description" content="Shipped a full Nordic Slate light/dark redesign with WCAG AA/AAA accessibility and catalog UX upgrades on sumoward.github.io, while opening targeted upstream PRs to seb-fousse/spoor and layer6ai-labs/dgm-eval.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/nordic-slate-redesign-and-upstream-oss-prs.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/nordic-slate-redesign-and-upstream-oss-prs.html">
+  <meta property="og:title" content="Nordic Slate Site Redesign, Accessibility Audit, and Upstream PRs to Spoor &amp; dgm-eval">
+  <meta property="og:description" content="Shipped a full Nordic Slate light/dark redesign with WCAG AA/AAA accessibility and catalog UX upgrades on sumoward.github.io, while opening targeted upstream PRs to seb-fousse/spoor and layer6ai-labs/dgm-eval.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-14T00:24:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Nordic Slate Site Redesign, Accessibility Audit, and Upstream PRs to Spoor &amp; dgm-eval">
+  <meta name="twitter:description" content="Shipped a full Nordic Slate light/dark redesign with WCAG AA/AAA accessibility and catalog UX upgrades on sumoward.github.io, while opening targeted upstream PRs to seb-fousse/spoor and layer6ai-labs/dgm-eval.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Nordic Slate Site Redesign, Accessibility Audit, and Upstream PRs to Spoor & dgm-eval",
+  "description": "Shipped a full Nordic Slate light/dark redesign with WCAG AA/AAA accessibility and catalog UX upgrades on sumoward.github.io, while opening targeted upstream PRs to seb-fousse/spoor and layer6ai-labs/dgm-eval.",
+  "datePublished": "2026-12-14T00:24:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/nordic-slate-redesign-and-upstream-oss-prs.html",
+  "url": "https://sumoward.github.io/blog/nordic-slate-redesign-and-upstream-oss-prs.html"
+}
+  </script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sumoward-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-14T00:24:00Z">2026-12-14 00:24 GMT</time>
+              <span class="project-surface">Shipping · UX &amp; Open Source</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/nordic-slate-redesign-and-upstream-oss-prs.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Nordic Slate Site Redesign, Accessibility Audit, and Upstream PRs to Spoor &amp; dgm-eval</h1>
+          <p class="post-summary">Shipped a full Nordic Slate light/dark redesign with WCAG AA/AAA accessibility and catalog UX upgrades on sumoward.github.io, while opening targeted upstream PRs to seb-fousse/spoor and layer6ai-labs/dgm-eval.</p>
+          <div class="post-body">
+            <p>I gave sumoward.github.io a visual and usability overhaul in PR #13, moving to a WCAG AA/AAA-verified Nordic Slate palette across light and dark modes while keeping the Newsreader, Inter, and JetBrains Mono typography intact. Alongside the palette, I fixed brand-mark contrast in dark mode (up from 1.93:1 to 7.4:1), added non-text control borders, global :focus-visible rings, reduced-motion support, a pre-paint theme script to eliminate dark-mode flash, and proper aria-pressed toggle semantics.</p>
+            <p>The exploration catalog also gained practical quality-of-life upgrades: project counts on filter chips, exact-match clickable tech tags synced to the URL query string (?filter, ?tag, ?q), a / search shortcut with Esc/clear controls, a persisted Compact/Detailed density toggle, scroll-spy nav underlines, and a restored scrollable mobile nav bar. I also aligned the site and Build Log on a consistent first-person singular voice.</p>
+            <p>Outside the site, I opened two focused upstream open-source PRs: batching SQLite field-value reads in seb-fousse/spoor (#182) to cut per-record N+1 queries down to two constant queries in listThings and listLogEntries, and fixing non-square image resize crashes in SwAV, SimCLR, and MAE transforms in layer6ai-labs/dgm-eval (#17). On the Omarchy side, I also continued iterating on FMI single-station polar weather radar support in wesleygrimes/omastorm (#217).</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Merged Nordic Slate theme, WCAG AA/AAA contrast/focus fixes, and catalog UX upgrades (clickable tags, URL sync, density toggle, / search) in sumoward.github.io#13.</li>
+                <li>Opened seb-fousse/spoor#182 to batch SQLite field-value reads into 2 constant queries (verified across 524 core + 344 desktop tests).</li>
+                <li>Opened layer6ai-labs/dgm-eval#17 to fix non-square image DataLoader collate errors in SwAV, SimCLR, and MAE transforms.</li>
+                <li>Iterated on FMI single-station C-band polar radar support and CI fixes in wesleygrimes/omastorm#217.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/sumoward.github.io/pull/13" target="_blank" rel="noopener noreferrer">Site Redesign PR #13 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/seb-fousse/spoor/pull/182" target="_blank" rel="noopener noreferrer">spoor PR #182 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/layer6ai-labs/dgm-eval/pull/17" target="_blank" rel="noopener noreferrer">dgm-eval PR #17 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/wesleygrimes/omastorm/pull/217" target="_blank" rel="noopener noreferrer">omastorm PR #217 &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">Site AI Lessons Learned &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="upstream-omarchy-plugin-fixes-plume-calendar-nexthop.html">&#8592; Newer: Upstream Omarchy Plugin PRs: OmaPlume, Calendar for Omarchy, and NextHop</a>
+              <a href="requiem-of-everything-expanded-requiems-and-proposal.html">Older: Contributing to Requiem of Everything: Expanded Requiem Repertoire &amp; Liturgy/Theology Proposal &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
