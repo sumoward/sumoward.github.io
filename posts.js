@@ -2,6 +2,34 @@
 // Ordered newest-first. Add new entries at the top of this array.
 const BUILD_LOG_POSTS = [
   {
+    id: "nordic-slate-redesign-and-upstream-oss-prs",
+    timestamp: "2026-12-14 00:24 GMT",
+    isoDate: "2026-12-14T00:24:00Z",
+    title: "Nordic Slate Site Redesign, Accessibility Audit, and Upstream PRs to Spoor & dgm-eval",
+    tagLabel: "Shipping · UX & Open Source",
+    categories: ["shipping", "ux"],
+    summary:
+      "Shipped a full Nordic Slate light/dark redesign with WCAG AA/AAA accessibility and catalog UX upgrades on sumoward.github.io, while opening targeted upstream PRs to seb-fousse/spoor and layer6ai-labs/dgm-eval.",
+    body: [
+      "I gave sumoward.github.io a visual and usability overhaul in PR #13, moving to a WCAG AA/AAA-verified Nordic Slate palette across light and dark modes while keeping the Newsreader, Inter, and JetBrains Mono typography intact. Alongside the palette, I fixed brand-mark contrast in dark mode (up from 1.93:1 to 7.4:1), added non-text control borders, global :focus-visible rings, reduced-motion support, a pre-paint theme script to eliminate dark-mode flash, and proper aria-pressed toggle semantics.",
+      "The exploration catalog also gained practical quality-of-life upgrades: project counts on filter chips, exact-match clickable tech tags synced to the URL query string (?filter, ?tag, ?q), a / search shortcut with Esc/clear controls, a persisted Compact/Detailed density toggle, scroll-spy nav underlines, and a restored scrollable mobile nav bar. I also aligned the site and Build Log on a consistent first-person singular voice.",
+      "Outside the site, I opened two focused upstream open-source PRs: batching SQLite field-value reads in seb-fousse/spoor (#182) to cut per-record N+1 queries down to two constant queries in listThings and listLogEntries, and fixing non-square image resize crashes in SwAV, SimCLR, and MAE transforms in layer6ai-labs/dgm-eval (#17). On the Omarchy side, I also continued iterating on FMI single-station polar weather radar support in wesleygrimes/omastorm (#217)."
+    ],
+    highlights: [
+      "Merged Nordic Slate theme, WCAG AA/AAA contrast/focus fixes, and catalog UX upgrades (clickable tags, URL sync, density toggle, / search) in sumoward.github.io#13.",
+      "Opened seb-fousse/spoor#182 to batch SQLite field-value reads into 2 constant queries (verified across 524 core + 344 desktop tests).",
+      "Opened layer6ai-labs/dgm-eval#17 to fix non-square image DataLoader collate errors in SwAV, SimCLR, and MAE transforms.",
+      "Iterated on FMI single-station C-band polar radar support and CI fixes in wesleygrimes/omastorm#217."
+    ],
+    links: [
+      { label: "Site Redesign PR #13", url: "https://github.com/sumoward/sumoward.github.io/pull/13", kind: "repo" },
+      { label: "spoor PR #182", url: "https://github.com/seb-fousse/spoor/pull/182", kind: "repo" },
+      { label: "dgm-eval PR #17", url: "https://github.com/layer6ai-labs/dgm-eval/pull/17", kind: "repo" },
+      { label: "omastorm PR #217", url: "https://github.com/wesleygrimes/omastorm/pull/217", kind: "repo" },
+      { label: "Site AI Lessons Learned", url: "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned", kind: "wiki" }
+    ]
+  },
+  {
     id: "requiem-of-everything-expanded-requiems-and-proposal",
     timestamp: "2026-12-14 00:01 GMT",
     isoDate: "2026-12-14T00:01:00Z",
