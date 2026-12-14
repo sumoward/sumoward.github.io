@@ -577,7 +577,10 @@ function safeStorageSet(key, value) {
     syncClearButton();
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<p class="project-desc">No explorations matched that filter. Try clearing the search/tag or choosing <strong>All</strong>.</p>`;
+      const clearTagBtn = activeTag
+        ? ` <button type="button" class="lang-pill is-tag-active" data-tag="${escapeHtml(activeTag)}" aria-pressed="true">Clear tag: ${escapeHtml(activeTag)} ×</button>`
+        : "";
+      grid.innerHTML = `<p class="project-desc">No explorations matched that filter. Try clearing the search/tag or choosing <strong>All</strong>.${clearTagBtn}</p>`;
       return;
     }
 
