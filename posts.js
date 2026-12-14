@@ -2,6 +2,30 @@
 // Ordered newest-first. Add new entries at the top of this array.
 const BUILD_LOG_POSTS = [
   {
+    id: "requiem-of-everything-expanded-requiems-and-proposal",
+    timestamp: "2026-12-14 00:01 GMT",
+    isoDate: "2026-12-14T00:01:00Z",
+    title: "Contributing to Requiem of Everything: Expanded Requiem Repertoire & Liturgy/Theology Proposal",
+    tagLabel: "Open Source · Classical Music",
+    categories: ["shipping"],
+    summary:
+      "Audited thisnamewasnottaken/requiem-of-everything, expanded its Requiem repertoire with 4 composers and 9 works across V1, V2, and 5 locales, and opened an upstream proposal for Requiem liturgy, Catholic theology, Mozart's Confutatis, Irish composers, and Latin/Irish Gaelic locales.",
+    body: [
+      "Despite its title, Requiem of Everything is a broad interactive guide to Western classical music with only 6 Requiems and a brief glossary entry. We forked the repo and staged a clean data PR adding four major Requiem composers (Michael Haydn, Luigi Cherubini, Gabriel Fauré, Maurice Duruflé) with V2 life arcs and nine canonical Requiems across both the React app and the static V2 rebuild in all five locales.",
+      "Because upstream returned HTTP 404 on cross-fork PR creation, we staged the PR on sumoward/requiem-of-everything#1 and linked it directly from upstream Issue #97 alongside proposals for a Latin Requiem liturgy & Catholic theology guide, a Mozart Confutatis deep dive, missing Irish composers (Field, Stanford, O'Carolan, Boyle), and Latin/Irish Gaelic locales."
+    ],
+    highlights: [
+      "Added 4 Requiem composers (M. Haydn, Cherubini, Fauré, Duruflé) and 9 canonical Requiems across V1, V2, and 5 locales (55 composers, 205 works).",
+      "All lint, type-check, 213 Vitest unit tests, strict i18n, and V2 life/nationality validators passed.",
+      "Opened upstream proposal Issue #97 for Requiem liturgy/theology, Mozart Confutatis deep dive, Irish composers, and Latin/Irish Gaelic locales."
+    ],
+    links: [
+      { label: "Fork PR #1", url: "https://github.com/sumoward/requiem-of-everything/pull/1", kind: "repo" },
+      { label: "Upstream Issue #97", url: "https://github.com/thisnamewasnottaken/requiem-of-everything/issues/97", kind: "repo" },
+      { label: "Site AI Lessons Learned", url: "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned", kind: "wiki" }
+    ]
+  },
+  {
     id: "automations-dynamic-workflows-and-devin-tooling",
     timestamp: "2026-12-13 23:15 GMT",
     isoDate: "2026-12-13T23:15:00Z",
