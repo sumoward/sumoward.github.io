@@ -2,6 +2,30 @@
 // Ordered newest-first. Add new entries at the top of this array.
 const BUILD_LOG_POSTS = [
   {
+    id: "omarchy-profile-lock-guard-plugin",
+    timestamp: "2026-12-14 10:10 GMT",
+    isoDate: "2026-12-14T10:10:00Z",
+    title: "Shipping Omarchy Profile Lock Guard for Stale Chromium SingletonLock Recovery",
+    tagLabel: "Shipping · Omarchy Plugin",
+    categories: ["shipping"],
+    summary:
+      "Built sumoward/omarchy-profile-lock-guard, an Omarchy Quattro bar-widget and background watcher plugin that catches stale Chromium/Electron SingletonLock files after hostname changes or VM clones and offers one-click unlock.",
+    body: [
+      "After triaging Omarchy plugin opportunities and confirming that omarchy-meeting-hud's bar.shell.serviceFor() usage is unaffected on Omarchy 4.5 and 4.6, I built omarchy-profile-lock-guard to solve the silent exit-21 Chromium launch failure described in omacom/omarchy#22352.",
+      "The plugin scans Chromium, Electron, and Flatpak profile directories without following symlinks, verifies SingletonSocket liveness via non-blocking AF_UNIX connect, blocks accidental unlocks on NFS/CIFS/SSHFS mounts, sends interactive notify-send notifications with an Unlock action, and resets failed omarchy-browser-prewarm.service units after recovery."
+    ],
+    highlights: [
+      "Built stdlib-only Python 3 CLI + watcher daemon with remove and atomic repoint unlock modes, AF_UNIX socket liveness checks, and /proc/mounts network-FS guards.",
+      "Built Qt 6.12-safe ProfileLockGuard.qml bar widget with per-profile Unlock, Unlock All, Scan, watcher/Flatpak/auto-unlock toggles, and managed systemd user service install.",
+      "Added 17 unit and static-validation tests covering hyphenated hostnames, live sockets, network filesystems, notification action callbacks, and systemd unit ownership."
+    ],
+    links: [
+      { label: "Profile Lock Guard PR #1", url: "https://github.com/sumoward/omarchy-profile-lock-guard/pull/1", kind: "repo" },
+      { label: "Upstream Discussion #22352", url: "https://github.com/omacom/omarchy/discussions/22352", kind: "repo" },
+      { label: "Site AI Lessons Learned", url: "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned", kind: "wiki" }
+    ]
+  },
+  {
     id: "upstream-omarchy-plugin-fixes-plume-calendar-nexthop",
     timestamp: "2026-12-14 10:08 GMT",
     isoDate: "2026-12-14T10:08:00Z",
