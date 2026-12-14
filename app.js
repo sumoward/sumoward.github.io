@@ -90,6 +90,54 @@ const PROJECTS = [
     featured: true,
   },
   {
+    name: "omarchy-plume-pr-5",
+    title: "OmaPlume — Stop Idle Full-Screen Canvas Repaints (PR #5)",
+    repo: "https://github.com/qempexe/omarchy-plume",
+    pr: "https://github.com/qempexe/omarchy-plume/pull/5",
+    issue: "https://github.com/qempexe/omarchy-plume/issues/4",
+    surfaceLabel: "Upstream PR · Omarchy Plugin",
+    categories: ["desktop", "upstream"],
+    languages: ["QML", "JavaScript", "Omarchy Quattro"],
+    description:
+      "Upstream fix for qempexe/omarchy-plume#4 gating pointer tracking and overlay loading on active effects, skipping idle and static-halo software canvas repaints, and hiding empty PanelWindows from the compositor.",
+    explored:
+      "Eliminating 42–78% idle CPU burn in Quickshell full-screen overlays without regressing visible trail, halo, or find-cursor animations.",
+    featured: false,
+    upstream: true,
+  },
+  {
+    name: "omarchy-calendar-pr-38",
+    title: "Calendar for Omarchy — Configurable centerOnBar Anchoring (PR #38)",
+    repo: "https://github.com/crmne/omarchy-calendar",
+    pr: "https://github.com/crmne/omarchy-calendar/pull/38",
+    issue: "https://github.com/crmne/omarchy-calendar/issues/31",
+    surfaceLabel: "Upstream PR · Omarchy Plugin",
+    categories: ["desktop", "upstream"],
+    languages: ["QML", "JavaScript", "Omarchy Quattro"],
+    description:
+      "Upstream enhancement for crmne/omarchy-calendar#31 replacing hardcoded centerOnBar: true with a configurable boolean setting (default true) across manifest.json, Panel.qml, SettingsView.qml, and README.md.",
+    explored:
+      "Exposing backwards-compatible widget settings in Omarchy Quattro plugins while keeping existing bar-centering behavior intact.",
+    featured: false,
+    upstream: true,
+  },
+  {
+    name: "omarchy-nexthop-pr-23",
+    title: "NextHop — Hung & Zombie-Leader Daemon Recovery (PR #23)",
+    repo: "https://github.com/x3me/omarchy-nexthop",
+    pr: "https://github.com/x3me/omarchy-nexthop/pull/23",
+    issue: "https://github.com/x3me/omarchy-nexthop/issues/22",
+    surfaceLabel: "Upstream PR · Omarchy Plugin",
+    categories: ["desktop", "upstream"],
+    languages: ["Python", "QML", "Omarchy Quattro"],
+    description:
+      "Upstream fix for x3me/omarchy-nexthop#22 adding a monotonic MainLoopWatchdog, zombie-leader detection in authorized_to_retire via exact pid_start matching, and one-shot SIGKILL escalation (--force) in Service.qml.",
+    explored:
+      "Safe Linux /proc process-identity checks, deadlock watchdogs, and escalating stale daemon retirement without risking PID reuse.",
+    featured: false,
+    upstream: true,
+  },
+  {
     name: "ai-quota-dashboard",
     title: "AI Quota Dashboard",
     repo: "https://github.com/sumoward/ai-quota-dashboard",
@@ -584,13 +632,25 @@ function safeStorageSet(key, value) {
 
     grid.innerHTML = filtered
       .map((p) => {
-        const badge = p.featured ? `<span class="featured-badge">Wiki + Docs</span>` : "";
+        const badge = p.featured
+          ? `<span class="featured-badge">Wiki + Docs</span>`
+          : p.upstream
+            ? `<span class="featured-badge">Upstream PR</span>`
+            : "";
+        const titleHref = p.pr || p.repo;
         const langs = p.languages
           .map((l) => {
             const isTagActive = tagLower !== "" && l.toLowerCase() === tagLower;
             return `<button type="button" class="lang-pill${isTagActive ? " is-tag-active" : ""}" data-tag="${escapeHtml(l)}" aria-pressed="${isTagActive}">${escapeHtml(l)}</button>`;
           })
           .join("");
+        const prLink = p.pr
+          ? `<a href="${escapeHtml(p.pr)}" target="_blank" rel="noopener noreferrer">Pull Request ↗</a>`
+          : "";
+        const issueLink = p.issue
+          ? `<a href="${escapeHtml(p.issue)}" target="_blank" rel="noopener noreferrer">Issue ↗</a>`
+          : "";
+        const repoLabel = p.upstream ? "Upstream Repo ↗" : "Repository ↗";
         const wikiLink = p.wiki
           ? `<a href="${escapeHtml(p.wiki)}" target="_blank" rel="noopener noreferrer">Wiki ↗</a>`
           : "";
@@ -604,13 +664,15 @@ function safeStorageSet(key, value) {
               ${badge}
             </div>
             <h3 class="project-title">
-              <a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)}</a>
+              <a href="${escapeHtml(titleHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)}</a>
             </h3>
             <p class="project-desc">${escapeHtml(p.description)}</p>
             <p class="project-explored"><strong>What I explored:</strong> ${escapeHtml(p.explored)}</p>
             <div class="project-meta">${langs}</div>
             <div class="project-links">
-              <a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+              ${prLink}
+              ${issueLink}
+              <a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer">${repoLabel}</a>
               ${wikiLink}
               ${aiLessonsLink}
             </div>
