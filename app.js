@@ -683,24 +683,23 @@ function safeStorageSet(key, value) {
   const root = document.documentElement;
   const saved = safeStorageGet("sumoward-theme");
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initial = root.getAttribute("data-theme") || saved || (prefersDark ? "dark" : "light");
+  let initial = root.getAttribute("data-theme") || saved || "classic";
+  if (initial === "light") initial = "classic";
+  if (initial === "dark") initial = "slate";
+  if (!["classic", "weekend", "slate"].includes(initial)) initial = "classic";
   root.setAttribute("data-theme", initial);
 
-  const toggle = document.getElementById("theme-toggle");
+  const buttons = document.querySelectorAll("[data-theme-choice]");
   function syncToggleState(theme) {
-    if (!toggle) return;
-    toggle.setAttribute("aria-pressed", String(theme === "dark"));
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme)));
   }
   syncToggleState(initial);
-
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      safeStorageSet("sumoward-theme", next);
-      syncToggleState(next);
-    });
-  }
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    const next = b.dataset.themeChoice;
+    root.setAttribute("data-theme", next);
+    syncToggleState(next);
+    try { localStorage.setItem("sumoward-theme", next); } catch {}
+  }));
 })();
 
 // Scroll-spy active nav indicator

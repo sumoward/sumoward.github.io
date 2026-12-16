@@ -23,8 +23,10 @@
     (function () {
       try {
         var saved = localStorage.getItem("sumoward-theme");
-        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+        if (saved === "light") saved = "classic";
+        if (saved === "dark") saved = "slate";
+        if (["classic", "weekend", "slate"].indexOf(saved) === -1) saved = "classic";
+        document.documentElement.setAttribute("data-theme", saved);
       } catch (e) {}
     })();
   </script>
@@ -55,9 +57,11 @@
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle light/dark theme">
-          <span class="theme-icon" aria-hidden="true">◐</span>
-        </button>
+        <div class="theme-switch" role="group" aria-label="Page style">
+          <button type="button" data-theme-choice="classic" aria-pressed="true">Classic</button>
+          <button type="button" data-theme-choice="weekend" aria-pressed="false">Weekend</button>
+          <button type="button" data-theme-choice="slate" aria-pressed="false">Slate</button>
+        </div>
         <a class="btn btn-sm btn-ghost" href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>

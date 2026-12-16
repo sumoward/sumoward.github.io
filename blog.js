@@ -8,28 +8,23 @@
     // Ignore storage access errors in restricted browser contexts.
   }
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initial = saved || (prefersDark ? "dark" : "light");
+  let initial = saved || "classic";
+  if (initial === "light") initial = "classic";
+  if (initial === "dark") initial = "slate";
+  if (!["classic", "weekend", "slate"].includes(initial)) initial = "classic";
   root.setAttribute("data-theme", initial);
 
-  const toggle = document.getElementById("theme-toggle");
+  const buttons = document.querySelectorAll("[data-theme-choice]");
   function syncToggleState(theme) {
-    if (!toggle) return;
-    toggle.setAttribute("aria-pressed", String(theme === "dark"));
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme)));
   }
   syncToggleState(initial);
-
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      syncToggleState(next);
-      try {
-        localStorage.setItem("sumoward-theme", next);
-      } catch {
-        // Ignore storage write errors in restricted browser contexts.
-      }
-    });
-  }
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    const next = b.dataset.themeChoice;
+    root.setAttribute("data-theme", next);
+    syncToggleState(next);
+    try { localStorage.setItem("sumoward-theme", next); } catch {}
+  }));
 })();
 
 // Live Build Log filtering, search, and rendering

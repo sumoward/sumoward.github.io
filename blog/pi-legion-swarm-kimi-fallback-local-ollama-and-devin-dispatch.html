@@ -40,8 +40,10 @@
     (function () {
       try {
         var saved = localStorage.getItem("sumoward-theme");
-        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+        if (saved === "light") saved = "classic";
+        if (saved === "dark") saved = "slate";
+        if (["classic", "weekend", "slate"].indexOf(saved) === -1) saved = "classic";
+        document.documentElement.setAttribute("data-theme", saved);
       } catch (e) {}
     })();
   </script>
@@ -68,6 +70,11 @@
         <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
         <a href="../index.html#connect">Connect</a>
       </nav>
+      <div class="theme-switch" role="group" aria-label="Page style">
+          <button type="button" data-theme-choice="classic" aria-pressed="true">Classic</button>
+          <button type="button" data-theme-choice="weekend" aria-pressed="false">Weekend</button>
+          <button type="button" data-theme-choice="slate" aria-pressed="false">Slate</button>
+        </div>
     </div>
   </header>
 
@@ -126,5 +133,14 @@
       </p>
     </div>
   </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll("[data-theme-choice]");
+      function sync(theme) { buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-choice") === theme)); }); }
+      sync(root.getAttribute("data-theme") || "classic");
+      buttons.forEach(function (b) { b.addEventListener("click", function () { var t = b.getAttribute("data-theme-choice"); root.setAttribute("data-theme", t); sync(t); try { localStorage.setItem("sumoward-theme", t); } catch (e) {} }); });
+    })();
+  </script>
 </body>
 </html>
