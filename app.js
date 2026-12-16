@@ -24,7 +24,7 @@ const PROJECTS = [
     categories: ["featured", "desktop", "ai"],
     languages: ["Pi", "WSL2", "tmux", "Ollama", "Kimi"],
     description:
-      "I run a local multi-agent coding swarm on my Legion: a lead Pi agent plans and reviews, workers build in isolated git worktrees, and a shell pane verifies \u2014 Kimi-first with local Qwen/Ollama fallback and a free local-only mode.",
+      "I run a local multi-agent coding swarm on my gaming laptop: a lead Pi agent plans and reviews, workers build in isolated git worktrees, and a shell pane verifies \u2014 Kimi-first with local Qwen/Ollama fallback and a free local-only mode.",
     explored:
       "Orchestrating several coding agents on one machine without losing control: engine-enforced delegation, real worktrees, test-gated merges, and a voice/control dashboard for the tmux wall.",
     featured: true,
@@ -261,13 +261,13 @@ const PROJECTS = [
     wiki: "https://github.com/sumoward/bill-splitter/wiki",
     aiLessons: "https://github.com/sumoward/bill-splitter/wiki/AI-Lessons-Learned",
     surfaceLabel: "Android · On-Device ML",
-    categories: ["featured", "mobile", "ai"],
+    categories: ["mobile", "ai"],
     languages: ["Kotlin", "Jetpack Compose", "CameraX", "ML Kit"],
     description:
       "Photograph or import a restaurant receipt, run on-device ML Kit OCR with zero API keys, assign items to diners, and export text or PNG settlement summaries.",
     explored:
       "On-device OCR pipelines, integer-cent split math for tax/tip/discounts, temporary camera capture privacy, and Android CI checks.",
-    featured: true,
+    featured: false,
   },
   {
     name: "grocery-list-android",
