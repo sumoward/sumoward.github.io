@@ -15,6 +15,21 @@ const PROJECTS = [
     featured: true,
   },
   {
+    name: "pi-legion-setup",
+    title: "Pi Legion Swarm",
+    repo: "https://github.com/sumoward/pi-legion-setup",
+    wiki: "https://github.com/sumoward/pi-legion-setup/wiki",
+    aiLessons: "https://github.com/sumoward/pi-legion-setup/wiki/AI-Lessons-Learned",
+    surfaceLabel: "AI Agents \u00b7 WSL2 \u00b7 tmux Swarm",
+    categories: ["featured", "desktop", "ai"],
+    languages: ["Pi", "WSL2", "tmux", "Ollama", "Kimi"],
+    description:
+      "I run a local multi-agent coding swarm on my Legion: a lead Pi agent plans and reviews, workers build in isolated git worktrees, and a shell pane verifies \u2014 Kimi-first with local Qwen/Ollama fallback and a free local-only mode.",
+    explored:
+      "Orchestrating several coding agents on one machine without losing control: engine-enforced delegation, real worktrees, test-gated merges, and a voice/control dashboard for the tmux wall.",
+    featured: true,
+  },
+  {
     name: "cloud-consolidator",
     title: "Cloud Consolidator",
     repo: "https://github.com/sumoward/cloud-consolidator",
@@ -231,13 +246,13 @@ const PROJECTS = [
     wiki: "https://github.com/sumoward/byok-text-fixer/wiki",
     aiLessons: "https://github.com/sumoward/byok-text-fixer/wiki/AI-Lessons-Learned",
     surfaceLabel: "Browser · AI",
-    categories: ["featured", "browser", "ai"],
+    categories: ["browser", "ai"],
     languages: ["TypeScript", "Manifest V3", "Chrome Extension", "Playwright"],
     description:
       "Press Alt+Shift+F in any text field to fix spelling, grammar, and punctuation in place using your own API key (OpenAI, Anthropic, Gemini, OpenAI-compatible) or local Ollama.",
     explored:
       "On-demand MV3 scripting, formatting-preserving word diffs in contenteditable editors, and unifying cloud + local Ollama providers.",
-    featured: true,
+    featured: false,
   },
   {
     name: "bill-splitter",
