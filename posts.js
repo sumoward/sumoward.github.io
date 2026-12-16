@@ -7,6 +7,42 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
 {
+  "id": "ai-tools-league-table-best-best-value-and-super-budget",
+  "timestamp": "2026-12-16 09:18 GMT",
+  "isoDate": "2026-12-16T09:18:44Z",
+  "title": "The AI Tools League Table: Best, Best Value, and Super-Budget",
+  "tagLabel": "AI Tools · League Table",
+  "categories": [
+    "workflow",
+    "reflections"
+  ],
+  "summary": "My league table of AI coding agents and harnesses: the best, the best value, and the super-budget path I can actually access, with entry prices and gating for each.",
+  "body": [
+    "Prices and benchmarks move fast; check before paying.",
+    "I do not need the top tier of everything. I need a suite I can actually access, a path of good value through useful tooling, and the odd interesting different thing — Pi is a good example.",
+    "Coding agents and harnesses, ranked:",
+    "1. GitHub Copilot Fusion (max) — top Artificial Analysis Coding Agent Index, 60.1, $4.13/task. Entry / gating: Free/Pro $10; Fusion max on Pro+ $39 / Max $100.",
+    "2. Antigravity CLI, Gemini 4 Neon/Carbon — 58.6 index; strong Google ecosystem. Entry / gating: free Hydrogen quota; Carbon/Neon with Google AI Pro/Ultra.",
+    "3. Claude Code, Fable 5.2 / Opus 5.5 — best hard multi-file work, 58.5 index. Entry / gating: Pro $20, Max $100, Ultra $200; no free Claude Code.",
+    "4. Devin Fusion / Devin Max — whole tasks back as PRs, parallel managed Devins. Entry / gating: Pro $20, Max $200.",
+    "5. Codex, GPT-6.2 Sol — best value: about $0.90/task in one index. Entry / gating: included in ChatGPT plans, Plus $20.",
+    "6. Pi — minimal MIT harness, four tools, bring any model. Entry / gating: free; I pay for the model/API or run it locally.",
+    "7. Muse — personal agent, automations, trackers, memory. Entry / gating: free tier; Power/Maximum paid.",
+    "8. Grok Build, OpenCode, Cline, Aider — editor / open-source alternatives. Entry / gating: free tiers; paid from $8-10.",
+    "New computer-use agents",
+    "OpenAI Skydive is the boxed-off example: macOS ChatGPT, Pro/Business Premium, initially not EEA/UK/Switzerland for Pro, metered hours per week, Fastest only on the dearest tier. Google Gemini Agent is the counterpoint: background delegation, initially limited countries. In Ireland, I will watch both; I do not need to buy a Mac or a top tier just for Skydive yet.",
+    "Super-budget, still easy",
+    "Muse free, Pi + a cheap/local model, Antigravity free quota, Copilot Free, Codex in a plan I already have, OpenCode free models. The trick is routing: cheap model for routine work, frontier model only when the task earns it.",
+    "Sources: Artificial Analysis via AI Agents Info, 6 Dec 2026; Terminal-Bench 4.1 summaries, 1 Dec 2026; vendor pricing checked in December 2026 round-ups. Benchmark cost per task is API cost, not subscription cost."
+  ],
+  "highlights": [
+    "GitHub Copilot Fusion (max) tops my table on the Artificial Analysis Coding Agent Index at 60.1.",
+    "Codex, GPT-6.2 Sol, is my best-value pick at about $0.90/task in one index.",
+    "Pi is the interesting different thing: a minimal MIT harness where I bring any model.",
+    "My super-budget path: Muse free, Pi with a cheap/local model, Antigravity free quota, Copilot Free, and Codex in a plan I already have."
+  ]
+},
+{
   "id": "a-letter-to-ahmed-three-tunings",
   "timestamp": "2026-12-15 19:21 GMT",
   "isoDate": "2026-12-15T19:21:00Z",
