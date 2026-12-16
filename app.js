@@ -689,17 +689,8 @@ function safeStorageSet(key, value) {
   if (!["classic", "weekend", "slate"].includes(initial)) initial = "classic";
   root.setAttribute("data-theme", initial);
 
-  const buttons = document.querySelectorAll("[data-theme-choice]");
-  function syncToggleState(theme) {
-    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme)));
-  }
-  syncToggleState(initial);
-  buttons.forEach((b) => b.addEventListener("click", () => {
-    const next = b.dataset.themeChoice;
-    root.setAttribute("data-theme", next);
-    syncToggleState(next);
-    try { localStorage.setItem("sumoward-theme", next); } catch {}
-  }));
+  // The inline <head> script owns theme switching (cache-proof); just sync the picker.
+  document.querySelectorAll("[data-theme-select]").forEach((s) => { s.value = initial; });
 })();
 
 // Scroll-spy active nav indicator

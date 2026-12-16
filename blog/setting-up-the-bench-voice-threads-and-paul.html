@@ -38,19 +38,34 @@
   </script>
   <script>
     (function () {
-      try {
-        var saved = localStorage.getItem("sumoward-theme");
-        if (saved === "light") saved = "classic";
-        if (saved === "dark") saved = "slate";
-        if (["classic", "weekend", "slate"].indexOf(saved) === -1) saved = "classic";
-        document.documentElement.setAttribute("data-theme", saved);
-      } catch (e) {}
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -70,11 +85,7 @@
         <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
         <a href="../index.html#connect">Connect</a>
       </nav>
-      <div class="theme-switch" role="group" aria-label="Page style">
-          <button type="button" data-theme-choice="classic" aria-pressed="true">Classic</button>
-          <button type="button" data-theme-choice="weekend" aria-pressed="false">Weekend</button>
-          <button type="button" data-theme-choice="slate" aria-pressed="false">Slate</button>
-        </div>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
     </div>
   </header>
 
@@ -130,14 +141,5 @@
       </p>
     </div>
   </footer>
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var buttons = document.querySelectorAll("[data-theme-choice]");
-      function sync(theme) { buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-choice") === theme)); }); }
-      sync(root.getAttribute("data-theme") || "classic");
-      buttons.forEach(function (b) { b.addEventListener("click", function () { var t = b.getAttribute("data-theme-choice"); root.setAttribute("data-theme", t); sync(t); try { localStorage.setItem("sumoward-theme", t); } catch (e) {} }); });
-    })();
-  </script>
 </body>
 </html>
