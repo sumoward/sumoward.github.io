@@ -7,6 +7,33 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
 {
+  "id": "a-value-path-through-ai-tooling-without-paying-top-tier-everywhere",
+  "timestamp": "2026-12-17 09:18 GMT",
+  "isoDate": "2026-12-17T09:18:44Z",
+  "title": "A Value Path Through AI Tooling (Without Paying Top Tier Everywhere)",
+  "tagLabel": "AI Tools · Value Path",
+  "categories": [
+    "workflow",
+    "reflections"
+  ],
+  "summary": "My rule for AI tooling spend: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time — with budget tiers from €0 to €200.",
+  "body": [
+    "My rule: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time.",
+    "Keep: Muse for automations, memory, trackers and follow-through. Google AI Pro / Antigravity, because I already pay for storage and Gemini access. Devin for whole tasks and PRs — but I review whether Max earns $200 every month, or whether Pro plus bursts is enough.",
+    "Try free/cheap: Pi on a real repo with a cheap model; Copilot Free/Pro for editor help and Fusion; Codex if a ChatGPT plan is already in the house; OpenCode free models.",
+    "Pay extra only for: a frontier model month when I have a hard multi-file job — Claude Code Max or Copilot Pro+ for Fusion max — then drop back down.",
+    "Do not buy yet: a Mac for Skydive (EEA gating, metered hours), every vendor's $100-200 tier at once, or annual plans in a market changing monthly.",
+    "Budget tiers: €0 Muse free + Pi + Antigravity free + Copilot Free. ~€20 add one of Copilot Pro / Claude Pro / ChatGPT Plus. ~€50 add Copilot Pro+ or a second €20 tool. €200 only Devin Max or Claude Ultra, not both by default.",
+    "Decision test each month: what did it ship, what did it save, would I notice if it vanished?"
+  ],
+  "highlights": [
+    "My rule: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time.",
+    "Keep Muse, Google AI Pro / Antigravity, and Devin — but I review whether Devin Max earns $200 every month.",
+    "Budget tiers from €0 (Muse free + Pi + Antigravity free + Copilot Free) to €200 for Devin Max or Claude Ultra, not both by default.",
+    "My monthly decision test: what did it ship, what did it save, would I notice if it vanished?"
+  ]
+},
+{
   "id": "pi-legion-swarm-kimi-fallback-local-ollama-and-devin-dispatch",
   "timestamp": "2026-12-16 12:15 GMT",
   "isoDate": "2026-12-16T12:15:00Z",

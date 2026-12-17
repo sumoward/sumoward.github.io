@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Value Path Through AI Tooling (Without Paying Top Tier Everywhere) — Brian Ward (sumoward)</title>
+  <meta name="description" content="My rule for AI tooling spend: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time — with budget tiers from €0 to €200.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/a-value-path-through-ai-tooling-without-paying-top-tier-everywhere.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/a-value-path-through-ai-tooling-without-paying-top-tier-everywhere.html">
+  <meta property="og:title" content="A Value Path Through AI Tooling (Without Paying Top Tier Everywhere)">
+  <meta property="og:description" content="My rule for AI tooling spend: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time — with budget tiers from €0 to €200.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-17T09:18:44Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="A Value Path Through AI Tooling (Without Paying Top Tier Everywhere)">
+  <meta name="twitter:description" content="My rule for AI tooling spend: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time — with budget tiers from €0 to €200.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A Value Path Through AI Tooling (Without Paying Top Tier Everywhere)",
+  "description": "My rule for AI tooling spend: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time — with budget tiers from €0 to €200.",
+  "datePublished": "2026-12-17T09:18:44Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/a-value-path-through-ai-tooling-without-paying-top-tier-everywhere.html",
+  "url": "https://sumoward.github.io/blog/a-value-path-through-ai-tooling-without-paying-top-tier-everywhere.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-17T09:18:44Z">2026-12-17 09:18 GMT</time>
+              <span class="project-surface">AI Tools · Value Path</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/a-value-path-through-ai-tooling-without-paying-top-tier-everywhere.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">A Value Path Through AI Tooling (Without Paying Top Tier Everywhere)</h1>
+          <p class="post-summary">My rule for AI tooling spend: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time — with budget tiers from €0 to €200.</p>
+          <div class="post-body">
+            <p>My rule: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time.</p>
+            <p>Keep: Muse for automations, memory, trackers and follow-through. Google AI Pro / Antigravity, because I already pay for storage and Gemini access. Devin for whole tasks and PRs — but I review whether Max earns $200 every month, or whether Pro plus bursts is enough.</p>
+            <p>Try free/cheap: Pi on a real repo with a cheap model; Copilot Free/Pro for editor help and Fusion; Codex if a ChatGPT plan is already in the house; OpenCode free models.</p>
+            <p>Pay extra only for: a frontier model month when I have a hard multi-file job — Claude Code Max or Copilot Pro+ for Fusion max — then drop back down.</p>
+            <p>Do not buy yet: a Mac for Skydive (EEA gating, metered hours), every vendor&#x27;s $100-200 tier at once, or annual plans in a market changing monthly.</p>
+            <p>Budget tiers: €0 Muse free + Pi + Antigravity free + Copilot Free. ~€20 add one of Copilot Pro / Claude Pro / ChatGPT Plus. ~€50 add Copilot Pro+ or a second €20 tool. €200 only Devin Max or Claude Ultra, not both by default.</p>
+            <p>Decision test each month: what did it ship, what did it save, would I notice if it vanished?</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>My rule: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time.</li>
+                <li>Keep Muse, Google AI Pro / Antigravity, and Devin — but I review whether Devin Max earns $200 every month.</li>
+                <li>Budget tiers from €0 (Muse free + Pi + Antigravity free + Copilot Free) to €200 for Devin Max or Claude Ultra, not both by default.</li>
+                <li>My monthly decision test: what did it ship, what did it save, would I notice if it vanished?</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://sumoward.github.io/blog.html" target="_blank" rel="noopener noreferrer">Build Log &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="pi-legion-swarm-kimi-fallback-local-ollama-and-devin-dispatch.html">Older: Building My Pi Legion Swarm: Kimi-First Failover, Local Qwen Workers, and Devin Dispatch &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

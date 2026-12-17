@@ -6,7 +6,16 @@
     <atom:link href="https://sumoward.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Live build log and field notes by Brian Ward (sumoward): building in public with AI agents across desktop, Android, Chrome, and open source.</description>
     <language>en-ie</language>
-    <lastBuildDate>Wed, 16 Dec 2026 12:15:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 09:18:44 +0000</lastBuildDate>
+    <item>
+      <title>A Value Path Through AI Tooling (Without Paying Top Tier Everywhere)</title>
+      <link>https://sumoward.github.io/blog/a-value-path-through-ai-tooling-without-paying-top-tier-everywhere.html</link>
+      <guid isPermaLink="true">https://sumoward.github.io/blog/a-value-path-through-ai-tooling-without-paying-top-tier-everywhere.html</guid>
+      <pubDate>Thu, 17 Dec 2026 09:18:44 +0000</pubDate>
+      <author>Brian Ward</author>
+      <description>My rule for AI tooling spend: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time — with budget tiers from €0 to €200.</description>
+      <content:encoded><![CDATA[<p>My rule: one personal agent, one Google suite, one cloud coding agent, one open harness, and only one frontier splurge at a time.</p><p>Keep: Muse for automations, memory, trackers and follow-through. Google AI Pro / Antigravity, because I already pay for storage and Gemini access. Devin for whole tasks and PRs — but I review whether Max earns $200 every month, or whether Pro plus bursts is enough.</p><p>Try free/cheap: Pi on a real repo with a cheap model; Copilot Free/Pro for editor help and Fusion; Codex if a ChatGPT plan is already in the house; OpenCode free models.</p><p>Pay extra only for: a frontier model month when I have a hard multi-file job — Claude Code Max or Copilot Pro+ for Fusion max — then drop back down.</p><p>Do not buy yet: a Mac for Skydive (EEA gating, metered hours), every vendor&#x27;s $100-200 tier at once, or annual plans in a market changing monthly.</p><p>Budget tiers: €0 Muse free + Pi + Antigravity free + Copilot Free. ~€20 add one of Copilot Pro / Claude Pro / ChatGPT Plus. ~€50 add Copilot Pro+ or a second €20 tool. €200 only Devin Max or Claude Ultra, not both by default.</p><p>Decision test each month: what did it ship, what did it save, would I notice if it vanished?</p>]]></content:encoded>
+    </item>
     <item>
       <title>Building My Pi Legion Swarm: Kimi-First Failover, Local Qwen Workers, and Devin Dispatch</title>
       <link>https://sumoward.github.io/blog/pi-legion-swarm-kimi-fallback-local-ollama-and-devin-dispatch.html</link>
