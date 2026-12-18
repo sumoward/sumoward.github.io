@@ -7,6 +7,36 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
 {
+  "id": "january-february-2027-testing-ai-tooling-properly",
+  "timestamp": "2026-12-18 09:18 GMT",
+  "isoDate": "2026-12-18T09:18:44Z",
+  "title": "January-February 2027: Testing AI Tooling Properly",
+  "tagLabel": "AI Tools · Testing Plan",
+  "categories": [
+    "workflow",
+    "reflections"
+  ],
+  "summary": "My January-February 2027 plan for testing AI tooling properly: one tool per week, the same benchmark task each time — a real repo issue, tests, and a written keep/drop note — from Pi and Copilot through Codex, Antigravity, Claude Code, Devin and Muse.",
+  "body": [
+    "My plan: one tool per week, same benchmark task each time: a real repo issue, tests, and a written keep/drop note.",
+    "Week 1 Jan: Pi. I will install it, use a cheap model, and fix one Omarchy plugin. Success for me: an understandable harness, no permission surprises.",
+    "Week 2 Jan: Copilot Free/Pro + Fusion. I will do an editor task in PyCharm/VS Code. Success: faster than Antigravity for small edits?",
+    "Week 3 Jan: Codex. I will take a cloud task from an issue to a PR. Success: a reviewable diff, with cost in plan limits.",
+    "Week 4 Jan: Antigravity advanced: skills, /learn, SSH gates, automation. Success: I come away with one reusable skill.",
+    "Week 1 Feb: Claude Code Pro month. I will throw a hard multi-file refactor at it. Success: clearly better than my €0-20 stack?",
+    "Week 2 Feb: Devin audit. I will run parallel managed Devins on repo standardisation leftovers. Success: I can tell whether Max usage is justified, or I downgrade.",
+    "Week 3 Feb: Muse deepening: tracker sync, credits, automations. Success: one less manual list for me.",
+    "Week 4 Feb: Review. I will do league table v2, cancel or downgrade the losers, and publish my results.",
+    "For the rest of the year: quarterly re-test, monthly subscription audit, no annual lock-ins. I will only look at Skydive/Gemini Agent when EEA access and pricing are clear."
+  ],
+  "highlights": [
+    "My plan: one tool per week, same benchmark task each time — a real repo issue, tests, and a written keep/drop note.",
+    "January for me: Pi, Copilot Free/Pro + Fusion, Codex, then Antigravity advanced.",
+    "February for me: a Claude Code Pro month, a Devin audit, Muse deepening, then my review and league table v2.",
+    "For the rest of the year I will re-test quarterly, audit subscriptions monthly, and take no annual lock-ins."
+  ]
+},
+{
   "id": "a-beginners-guide-for-the-middle-aged-family-man",
   "timestamp": "2026-12-17 21:31 GMT",
   "isoDate": "2026-12-17T21:31:02Z",
