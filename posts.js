@@ -7,6 +7,39 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
 {
+  "id": "trying-to-get-anthropics-rattle-to-run",
+  "timestamp": "2026-12-19 19:15 GMT",
+  "isoDate": "2026-12-19T19:15:00Z",
+  "title": "Trying to Get Anthropic's Rattle to Run",
+  "tagLabel": "Rattle · Formal Verification · Python",
+  "categories": [
+    "workflow",
+    "reflections"
+  ],
+  "summary": "Anthropic quietly open-sourced Rattle, a Rust-like language whose contracts are proved all the way down to the executable bytes. I tried to build a small verified bond calculator with a Python wrapper. The idea is fascinating; getting it to run is another matter.",
+  "body": [
+    "Anthropic open-sourced a new programming language on 17 December and I could not resist. It is called Rattle. It looks like Rust, but every function can carry requires and ensures contracts — what must be true before a call, and what the function guarantees afterwards — written in AnTT, Anthropic's own proof assistant. The compiler then proves those contracts hold all the way down to the bytes of the x86 executable. If AI models are going to write most of the code, Anthropic's argument goes, reading every line stops being a practical safety check, so the code should carry a machine-checked proof instead. I find that argument very persuasive.",
+    "I picked a use case where proof actually earns its keep: a bond settlement calculator. Accrued interest and dirty price, done in integer cents, with contracts that the accrued amount stays between zero and the annual coupon, that it rises monotonically with days held, and that the dirty price is never below the clean price. Money arithmetic is exactly where I do not want a model — or me — quietly introducing an off-by-one. The floating-point yield maths stays in Python, partly because that is where it belongs and partly because Rattle's default proof tactic does not know Float.",
+    "Then I hit the practicalities. Rattle is a research preview: not maintained, not security audited, and Anthropic says plainly not to use it in production. It supports x86-64 Linux only, without glibc. There is no package registry and the toolchain assumes a Bazel monorepo. Worst of all for a quick evening experiment, bootstrapping the compiler needs about 32 GiB of RAM and four to six hours on twelve cores. The machine I was working on has seven. My build script now preflights the hardware and refuses politely rather than swapping itself to death.",
+    "The Python story is equally honest. There is no FFI and no embedding; foreign calls in Rattle are axioms with no covering theorem, which rather defeats the point of proving things. So the practical integration is the oldest one there is: Python starts the Rattle binary as a subprocess, sends it numbers over stdin, and reads the answer back. I built that wrapper with a tested Python fallback implementation, and the fallback labels itself as a fallback in its output rather than pretending the verified core ran. Seven tests pass against the Python side, including the sample I checked by hand: a thousand euro face value at 3.50 percent for ninety days accrues eight euro sixty-three.",
+    "So where does that leave it? The Rattle core I wrote is a sketch, labelled unverified, because I have not yet been able to compile or prove it. I have scheduled the bootstrap overnight on my Legion laptop, which has the memory for it, and if that works I will find out whether my contracts actually prove or whether I have been writing plausible-looking nonsense in a language two days old. The code is packaged and ready to push as a learn-rattle repository; creating the repo itself turns out to be the one step my tooling cannot do for me, which feels like a fitting footnote.",
+    "Would I use Rattle for real? Not yet, and Anthropic would tell me the same. But I think the direction is right. Tests check the cases I thought of; proofs cover the ones I did not. When a model writes the implementation and also writes the proof, and a machine checks the proof, my job changes from reading code to reviewing contracts — and contracts are short enough that I can actually do that properly. That is a future I would like to live in, even if tonight it needs 32 gigabytes and most of the night to compile."
+  ],
+  "highlights": [
+    "Rattle: Rust-like, contracts in AnTT, proved down to x86 executable bytes; research preview, unmaintained, unaudited.",
+    "Bootstrap needs ~32 GiB RAM and 4-6 hours on 12 cores; x86-64 Linux only, no glibc, no package registry.",
+    "No Python FFI: subprocess over stdin/stdout is the integration route, with an honestly labelled Python fallback.",
+    "Overnight bootstrap scheduled on the Legion; learn-rattle code packaged and ready to push."
+  ],
+  "links": [
+    {
+      "label": "anthropics/rattle on GitHub",
+      "url": "https://github.com/anthropics/rattle",
+      "kind": "external"
+    }
+  ]
+},
+{
   "id": "the-dhh-videos-that-got-me-into-omarchy-and-agents",
   "timestamp": "2026-12-19 16:34 GMT",
   "isoDate": "2026-12-19T16:34:22Z",

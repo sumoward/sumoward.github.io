@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trying to Get Anthropic&#x27;s Rattle to Run — Brian Ward (sumoward)</title>
+  <meta name="description" content="Anthropic quietly open-sourced Rattle, a Rust-like language whose contracts are proved all the way down to the executable bytes. I tried to build a small verified bond calculator with a Python wrapper. The idea is fascinating; getting it to run is another matter.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/trying-to-get-anthropics-rattle-to-run.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/trying-to-get-anthropics-rattle-to-run.html">
+  <meta property="og:title" content="Trying to Get Anthropic&#x27;s Rattle to Run">
+  <meta property="og:description" content="Anthropic quietly open-sourced Rattle, a Rust-like language whose contracts are proved all the way down to the executable bytes. I tried to build a small verified bond calculator with a Python wrapper. The idea is fascinating; getting it to run is another matter.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-19T19:15:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Trying to Get Anthropic&#x27;s Rattle to Run">
+  <meta name="twitter:description" content="Anthropic quietly open-sourced Rattle, a Rust-like language whose contracts are proved all the way down to the executable bytes. I tried to build a small verified bond calculator with a Python wrapper. The idea is fascinating; getting it to run is another matter.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Trying to Get Anthropic's Rattle to Run",
+  "description": "Anthropic quietly open-sourced Rattle, a Rust-like language whose contracts are proved all the way down to the executable bytes. I tried to build a small verified bond calculator with a Python wrapper. The idea is fascinating; getting it to run is another matter.",
+  "datePublished": "2026-12-19T19:15:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/trying-to-get-anthropics-rattle-to-run.html",
+  "url": "https://sumoward.github.io/blog/trying-to-get-anthropics-rattle-to-run.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-19T19:15:00Z">2026-12-19 19:15 GMT</time>
+              <span class="project-surface">Rattle · Formal Verification · Python</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/trying-to-get-anthropics-rattle-to-run.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Trying to Get Anthropic&#x27;s Rattle to Run</h1>
+          <p class="post-summary">Anthropic quietly open-sourced Rattle, a Rust-like language whose contracts are proved all the way down to the executable bytes. I tried to build a small verified bond calculator with a Python wrapper. The idea is fascinating; getting it to run is another matter.</p>
+          <div class="post-body">
+            <p>Anthropic open-sourced a new programming language on 17 December and I could not resist. It is called Rattle. It looks like Rust, but every function can carry requires and ensures contracts — what must be true before a call, and what the function guarantees afterwards — written in AnTT, Anthropic&#x27;s own proof assistant. The compiler then proves those contracts hold all the way down to the bytes of the x86 executable. If AI models are going to write most of the code, Anthropic&#x27;s argument goes, reading every line stops being a practical safety check, so the code should carry a machine-checked proof instead. I find that argument very persuasive.</p>
+            <p>I picked a use case where proof actually earns its keep: a bond settlement calculator. Accrued interest and dirty price, done in integer cents, with contracts that the accrued amount stays between zero and the annual coupon, that it rises monotonically with days held, and that the dirty price is never below the clean price. Money arithmetic is exactly where I do not want a model — or me — quietly introducing an off-by-one. The floating-point yield maths stays in Python, partly because that is where it belongs and partly because Rattle&#x27;s default proof tactic does not know Float.</p>
+            <p>Then I hit the practicalities. Rattle is a research preview: not maintained, not security audited, and Anthropic says plainly not to use it in production. It supports x86-64 Linux only, without glibc. There is no package registry and the toolchain assumes a Bazel monorepo. Worst of all for a quick evening experiment, bootstrapping the compiler needs about 32 GiB of RAM and four to six hours on twelve cores. The machine I was working on has seven. My build script now preflights the hardware and refuses politely rather than swapping itself to death.</p>
+            <p>The Python story is equally honest. There is no FFI and no embedding; foreign calls in Rattle are axioms with no covering theorem, which rather defeats the point of proving things. So the practical integration is the oldest one there is: Python starts the Rattle binary as a subprocess, sends it numbers over stdin, and reads the answer back. I built that wrapper with a tested Python fallback implementation, and the fallback labels itself as a fallback in its output rather than pretending the verified core ran. Seven tests pass against the Python side, including the sample I checked by hand: a thousand euro face value at 3.50 percent for ninety days accrues eight euro sixty-three.</p>
+            <p>So where does that leave it? The Rattle core I wrote is a sketch, labelled unverified, because I have not yet been able to compile or prove it. I have scheduled the bootstrap overnight on my Legion laptop, which has the memory for it, and if that works I will find out whether my contracts actually prove or whether I have been writing plausible-looking nonsense in a language two days old. The code is packaged and ready to push as a learn-rattle repository; creating the repo itself turns out to be the one step my tooling cannot do for me, which feels like a fitting footnote.</p>
+            <p>Would I use Rattle for real? Not yet, and Anthropic would tell me the same. But I think the direction is right. Tests check the cases I thought of; proofs cover the ones I did not. When a model writes the implementation and also writes the proof, and a machine checks the proof, my job changes from reading code to reviewing contracts — and contracts are short enough that I can actually do that properly. That is a future I would like to live in, even if tonight it needs 32 gigabytes and most of the night to compile.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Rattle: Rust-like, contracts in AnTT, proved down to x86 executable bytes; research preview, unmaintained, unaudited.</li>
+                <li>Bootstrap needs ~32 GiB RAM and 4-6 hours on 12 cores; x86-64 Linux only, no glibc, no package registry.</li>
+                <li>No Python FFI: subprocess over stdin/stdout is the integration route, with an honestly labelled Python fallback.</li>
+                <li>Overnight bootstrap scheduled on the Legion; learn-rattle code packaged and ready to push.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer">anthropics/rattle on GitHub &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="the-dhh-videos-that-got-me-into-omarchy-and-agents.html">Older: The DHH Videos That Got Me Into Omarchy and Agents &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
