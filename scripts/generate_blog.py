@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sumoward.github.io"
 AUTHOR = "Brian Ward"
 KEYS = ("id|timestamp|isoDate|title|tagLabel|categories|summary|body|"
-        "highlights|links|label|url|kind")
+        "highlights|links|label|url|kind|videos|youtubeId|caption")
 
 
 def load_posts(path: Path):
@@ -71,6 +71,18 @@ def render_article(post, prev_post, next_post):
             <div class="post-links">
 {pills}
             </div>"""
+    videos = ""
+    if post.get("videos"):
+        blocks = []
+        for v in post["videos"]:
+            vid = esc(v["youtubeId"])
+            blocks.append(f"""            <figure class="post-video" style="margin:1.5rem 0">
+              <div style="position:relative;padding-top:56.25%">
+                <iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{esc(v['label'])}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </div>
+              <figcaption><strong>{esc(v['label'])}</strong> — {esc(v.get('caption',''))} <a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a></figcaption>
+            </figure>""")
+        videos = "\n" + "\n".join(blocks)
     nav = []
     if next_post:
         nav.append(f'<a href="{esc(next_post["id"])}.html">&#8592; Newer: {esc(next_post["title"])}</a>')
@@ -181,7 +193,7 @@ def render_article(post, prev_post, next_post):
           <p class="post-summary">{esc(post['summary'])}</p>
           <div class="post-body">
 {paragraphs}
-          </div>{highlights}{links}
+          </div>{videos}{highlights}{links}
         </article>
         <nav class="post-links" aria-label="More entries">
               {nav_html}

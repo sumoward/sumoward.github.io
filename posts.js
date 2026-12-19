@@ -7,6 +7,65 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
 {
+  "id": "the-dhh-videos-that-got-me-into-omarchy-and-agents",
+  "timestamp": "2026-12-19 16:34 GMT",
+  "isoDate": "2026-12-19T16:34:22Z",
+  "title": "The DHH Videos That Got Me Into Omarchy and Agents",
+  "tagLabel": "Omarchy · Agents · Inspiration",
+  "categories": [
+    "workflow",
+    "reflections"
+  ],
+  "summary": "Three recent David Heinemeier Hansson videos — the Omarchy Quattro preview, the racetrack conversation with Tobi Lütke, and the five-hour Lex Fridman interview — are basically what inspired me to play around with Omarchy and agents in such a prominent way. All three embedded here.",
+  "body": [
+    "There are a number of recent videos with David Heinemeier Hansson — DHH — and three of them in particular are basically the videos that inspired me to play around with both Omarchy and agents in such a prominent way. I am embedding all three here so I have them in one place, and so anyone wondering why I suddenly have opinions about terminal agents and tiling window managers can see where it came from.",
+    "First, the Omarchy Quattro preview. Omarchy is DHH's opinionated Arch Linux setup, and watching him walk through it did something no amount of reading about Linux desktops had done: it made me want to install it that evening. A spare Dell laptop later, I have Omarchy running, my own plugins installed on it, and a growing list of small tools I have built for it. The appeal is not nostalgia and it is not minimalism for its own sake. It is a machine set up the way one person actually works, with the defaults chosen deliberately and the whole thing open to being changed.",
+    "Second, the racetrack interview: David Senra talking to DHH and Shopify's Tobi Lütke, recorded while the pair were racing cars. It is about the future of software and the power of one person — what a single determined person with good tools can now build, and why the Web 2.0 era was the bootloader for the AI era. That framing landed with me. I have spent years inside large organisations where software moves at the speed of committees. Hearing two people who built enormous things argue that the leverage has shifted back towards the individual made my own evenings-and-weekends experiments feel less like a hobby and more like the main event.",
+    "Third, the five-hour Lex Fridman interview. Yes, five hours. It covers the future of programming, AI, agentic engineering, vibe coding and Linux, and it is the one I keep coming back to in pieces. The parts about how DHH actually works with agents — terminal panes, child-like prompts, asking whether something is as simple as it can be, having another agent review the work — are now quite literally how my own Pi swarm on my Legion laptop is organised. I adopted his paradigms in phases: slim agent instructions, an agents panel, a Herdr trial queued up, and a standing rule that a claimed completion is not a completion until I have verified it in the files and tests myself.",
+    "That last point matters to me. None of this has made me trust agents more; it has made me structure the distrust better. My swarm runs local models where it can, spends pennies where it must, and every prompt has an acceptance gate. When the workers claimed a Whisper setup was done, the verification found type errors, a public bind address and cloud dependencies that were supposed to be gone — so it went back for fixing, which is exactly the loop these videos describe.",
+    "I do not agree with DHH about everything, and I am not trying to become a smaller copy of him. But credit where it is due: these three videos rearranged how I spend my time. Omarchy on the desk, agents in the terminal, and a much higher ambition for what one person in Ballinteer with a laptop and a free evening can ship. Watch them in any order. Start with Quattro if you want the spark, the racetrack if you want the argument, and Lex if you have five hours and a long drive."
+  ],
+  "videos": [
+    {
+      "label": "Omarchy Quattro — DHH",
+      "youtubeId": "F7fe9pa8OeE",
+      "caption": "DHH previews Omarchy Quattro, his opinionated Arch Linux setup. The video that made me install it."
+    },
+    {
+      "label": "The Future of Software & The Power Of One Person — DHH & Tobi Lütke with David Senra",
+      "youtubeId": "AabK-NTWK5s",
+      "caption": "Recorded at a racetrack while DHH and Tobi Lütke were racing cars: Web 2.0 as the bootloader for AI, and what one person can now build."
+    },
+    {
+      "label": "DHH: Future of Programming, AI, Agentic Engineering, Vibe Coding & Linux — Lex Fridman Podcast #501",
+      "youtubeId": "NYFGCESmikA",
+      "caption": "The five-hour interview. How DHH actually works with agents, and the paradigms I have since adopted for my own swarm."
+    }
+  ],
+  "highlights": [
+    "Three DHH videos inspired my Omarchy and agent work: the Omarchy Quattro preview, the racetrack conversation with Tobi Lütke, and the five-hour Lex Fridman interview.",
+    "Omarchy went from a video to a spare Dell on my desk, with my own plugins installed and validated on it.",
+    "DHH's agent paradigms — slim instructions, terminal panes, simplicity follow-ups, cross-review — now structure my local Pi swarm, with verification gates on every claimed completion."
+  ],
+  "links": [
+    {
+      "label": "Omarchy Quattro on YouTube",
+      "url": "https://www.youtube.com/watch?v=F7fe9pa8OeE",
+      "kind": "link"
+    },
+    {
+      "label": "DHH & Tobi Lütke at the racetrack",
+      "url": "https://www.youtube.com/watch?v=AabK-NTWK5s",
+      "kind": "link"
+    },
+    {
+      "label": "DHH on Lex Fridman #501",
+      "url": "https://www.youtube.com/watch?v=NYFGCESmikA",
+      "kind": "link"
+    }
+  ]
+},
+{
   "id": "january-february-2027-testing-ai-tooling-properly",
   "timestamp": "2026-12-18 09:18 GMT",
   "isoDate": "2026-12-18T09:18:44Z",
