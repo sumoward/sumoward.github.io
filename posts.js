@@ -7,6 +7,61 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
 {
+  "id": "omarchy-marketplace-verifications-and-pi-swarm-handoffs",
+  "timestamp": "2026-12-20 16:25 GMT",
+  "isoDate": "2026-12-20T16:25:00Z",
+  "title": "Omarchy Marketplace Verifications and Pi Swarm Structured Handoffs",
+  "tagLabel": "Shipping",
+  "categories": [
+    "shipping",
+    "workflow"
+  ],
+  "summary": "Four Omarchy plugins passed maintainer verification on the plugin marketplace after a round of manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs adding structured handoffs, supervisor leases, and a full retrospective.",
+  "body": [
+    "The afternoon went into getting my Omarchy plugins through the real marketplace verification queue. Before submitting, I tightened three edge cases: omarchy-profile-lock-guard switched to report-only stale lock detection with manual cleanup guidance rather than mutating lock files automatically, omarchy-idle-timeouts moved to atomic renameat2(RENAME_EXCHANGE) writes so concurrent shell.json edits stay intact, and omarchy-release-notes gained a whole-request wall-clock deadline in its CLI.",
+    "After standardising manifests and versions across eight plugin repos, I opened nine verification submissions on omacom/omarchy-plugin-marketplace. Four — Release Notes, Profile Lock Guard, Display Modes, and Pomodoro — are already maintainer-reviewed and live as verified plugins on omarchyplugins.com, with five more (Auto Update, Kids Spelling Bee, Wi-Fi Passwords, Clipboard Guard, and Primary Mirror) queued behind them.",
+    "On the agent-ops side, pi-legion-setup landed six more merged PRs (#15–#20): verified profile routing with supervisor leases and retry classification, structured handoffs with role limits, frozen candidates and review/test receipts, Whisper launcher token and bind-host validation, updated wiki pages, and a retrospective covering PRs #2–#18. Two follow-up PRs are already open for Herdr/Basalt defaults and a free-first provider registry. Elsewhere, egg-timer-rust and egg-timer-ruby rounded out their repository standards docs, and I have started running Devin directly as an AI agent inside Omarchy."
+  ],
+  "highlights": [
+    "Omarchy Plugin Marketplace: 4 plugins verified live (Release Notes, Profile Lock Guard, Display Modes, Pomodoro) and 5 more submitted for verification after manifest standardisation across 8 repos.",
+    "Plugin hardening: report-only stale lock detection in omarchy-profile-lock-guard, atomic renameat2(RENAME_EXCHANGE) in omarchy-idle-timeouts, and whole-request deadlines in omarchy-release-notes.",
+    "pi-legion-setup: 6 merged PRs (#15–#20) adding supervisor leases, structured handoffs, frozen candidates, review/test receipts, Whisper launcher validation, wiki updates, and a full retrospective.",
+    "egg-timer-rust & egg-timer-ruby: merged repository standards docs (#3 each); also now running Devin directly as an AI agent inside Omarchy."
+  ],
+  "links": [
+    {
+      "label": "omacom/omarchy-plugin-marketplace",
+      "url": "https://github.com/omacom/omarchy-plugin-marketplace/issues?q=is%3Aissue+author%3Asumoward",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #17",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/17",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #19",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/19",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/omarchy-profile-lock-guard",
+      "url": "https://github.com/sumoward/omarchy-profile-lock-guard",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/omarchy-idle-timeouts",
+      "url": "https://github.com/sumoward/omarchy-idle-timeouts",
+      "kind": "external"
+    },
+    {
+      "label": "Site AI Lessons Learned",
+      "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+      "kind": "wiki"
+    }
+  ]
+},
+{
   "id": "pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools",
   "timestamp": "2026-12-20 12:24 GMT",
   "isoDate": "2026-12-20T12:24:00Z",

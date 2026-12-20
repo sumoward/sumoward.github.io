@@ -6,7 +6,16 @@
     <atom:link href="https://sumoward.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Live build log and field notes by Brian Ward (sumoward): building in public with AI agents across desktop, Android, Chrome, and open source.</description>
     <language>en-ie</language>
-    <lastBuildDate>Sun, 20 Dec 2026 12:24:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 16:25:00 +0000</lastBuildDate>
+    <item>
+      <title>Omarchy Marketplace Verifications and Pi Swarm Structured Handoffs</title>
+      <link>https://sumoward.github.io/blog/omarchy-marketplace-verifications-and-pi-swarm-handoffs.html</link>
+      <guid isPermaLink="true">https://sumoward.github.io/blog/omarchy-marketplace-verifications-and-pi-swarm-handoffs.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:25:00 +0000</pubDate>
+      <author>Brian Ward</author>
+      <description>Four Omarchy plugins passed maintainer verification on the plugin marketplace after a round of manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs adding structured handoffs, supervisor leases, and a full retrospective.</description>
+      <content:encoded><![CDATA[<p>The afternoon went into getting my Omarchy plugins through the real marketplace verification queue. Before submitting, I tightened three edge cases: omarchy-profile-lock-guard switched to report-only stale lock detection with manual cleanup guidance rather than mutating lock files automatically, omarchy-idle-timeouts moved to atomic renameat2(RENAME_EXCHANGE) writes so concurrent shell.json edits stay intact, and omarchy-release-notes gained a whole-request wall-clock deadline in its CLI.</p><p>After standardising manifests and versions across eight plugin repos, I opened nine verification submissions on omacom/omarchy-plugin-marketplace. Four — Release Notes, Profile Lock Guard, Display Modes, and Pomodoro — are already maintainer-reviewed and live as verified plugins on omarchyplugins.com, with five more (Auto Update, Kids Spelling Bee, Wi-Fi Passwords, Clipboard Guard, and Primary Mirror) queued behind them.</p><p>On the agent-ops side, pi-legion-setup landed six more merged PRs (#15–#20): verified profile routing with supervisor leases and retry classification, structured handoffs with role limits, frozen candidates and review/test receipts, Whisper launcher token and bind-host validation, updated wiki pages, and a retrospective covering PRs #2–#18. Two follow-up PRs are already open for Herdr/Basalt defaults and a free-first provider registry. Elsewhere, egg-timer-rust and egg-timer-ruby rounded out their repository standards docs, and I have started running Devin directly as an AI agent inside Omarchy.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities</title>
       <link>https://sumoward.github.io/blog/pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools.html</link>
