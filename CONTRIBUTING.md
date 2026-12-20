@@ -10,6 +10,10 @@ Thanks for your interest in contributing to **sumoward.github.io**!
 
 ```bash
 node --check app.js
+node --check posts.js
+node --check blog.js
+python3 scripts/generate_blog.py
+git diff --check
 ```
 
 ## Reporting issues

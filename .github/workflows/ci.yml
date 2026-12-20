@@ -21,3 +21,10 @@ jobs:
           node --check app.js
           node --check posts.js
           node --check blog.js
+          cp -R blog /tmp/blog-before
+          cp feed.xml sitemap.xml robots.txt /tmp/
+          python3 scripts/generate_blog.py
+          diff -ru /tmp/blog-before blog
+          diff -u /tmp/feed.xml feed.xml
+          diff -u /tmp/sitemap.xml sitemap.xml
+          diff -u /tmp/robots.txt robots.txt

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Publishing the Dublin Ghost Buses FOI Archive, Omarchy Hardening Merges, and Billing Self-Service Friction — Brian Ward (sumoward)</title>
-  <meta name="description" content="I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.">
+  <meta name="description" content="I published sumoward/dublin-ghost-buses, a public, cloneable archive of my Freedom of Information requests to the NTA about Dublin Bus Route 14. I also merged four Omarchy plugin PRs and logged a billing gap in Devin.">
   <meta name="author" content="Brian Ward">
   <link rel="canonical" href="https://sumoward.github.io/blog/dublin-ghost-buses-foi-archive-and-omarchy-hardening.html">
   <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
@@ -12,20 +12,20 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sumoward.github.io/blog/dublin-ghost-buses-foi-archive-and-omarchy-hardening.html">
   <meta property="og:title" content="Publishing the Dublin Ghost Buses FOI Archive, Omarchy Hardening Merges, and Billing Self-Service Friction">
-  <meta property="og:description" content="I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.">
+  <meta property="og:description" content="I published sumoward/dublin-ghost-buses, a public, cloneable archive of my Freedom of Information requests to the NTA about Dublin Bus Route 14. I also merged four Omarchy plugin PRs and logged a billing gap in Devin.">
   <meta property="og:site_name" content="sumoward.github.io">
   <meta property="article:published_time" content="2026-12-14T12:24:00Z">
   <meta property="article:author" content="Brian Ward">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Publishing the Dublin Ghost Buses FOI Archive, Omarchy Hardening Merges, and Billing Self-Service Friction">
-  <meta name="twitter:description" content="I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.">
+  <meta name="twitter:description" content="I published sumoward/dublin-ghost-buses, a public, cloneable archive of my Freedom of Information requests to the NTA about Dublin Bus Route 14. I also merged four Omarchy plugin PRs and logged a billing gap in Devin.">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Publishing the Dublin Ghost Buses FOI Archive, Omarchy Hardening Merges, and Billing Self-Service Friction",
-  "description": "I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.",
+  "description": "I published sumoward/dublin-ghost-buses, a public, cloneable archive of my Freedom of Information requests to the NTA about Dublin Bus Route 14. I also merged four Omarchy plugin PRs and logged a billing gap in Devin.",
   "datePublished": "2026-12-14T12:24:00Z",
   "author": {
     "@type": "Person",
@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,19 +102,20 @@
             <a class="post-permalink mono" href="https://sumoward.github.io/blog/dublin-ghost-buses-foi-archive-and-omarchy-hardening.html" title="Permalink to this entry">#link</a>
           </div>
           <h1 class="post-title">Publishing the Dublin Ghost Buses FOI Archive, Omarchy Hardening Merges, and Billing Self-Service Friction</h1>
-          <p class="post-summary">I published sumoward/dublin-ghost-buses—a public, cloneable NTA Freedom of Information archive on Dublin Bus Route 14—merged three Omarchy Marketplace security hardening PRs, and logged a billing self-service gap in Devin.</p>
+          <p class="post-summary">I published sumoward/dublin-ghost-buses, a public, cloneable archive of my Freedom of Information requests to the NTA about Dublin Bus Route 14. I also merged four Omarchy plugin PRs and logged a billing gap in Devin.</p>
           <div class="post-body">
-            <p>My biggest non-software release yet went live in sumoward/dublin-ghost-buses: a searchable, citable archive of five Freedom of Information requests to Ireland&#x27;s National Transport Authority (NTA) covering Dublin Bus Route 14 &quot;ghost buses.&quot; The repo bundles decision letters, schedules of records, performance workbooks, 11 quarterly RTPI accuracy audits (Q1 2023–Q4 2025), 32 email threads, and a Master Collated Dossier flagging 15 inconsistencies across released records so journalists, TDs, and researchers can recompute every headline figure directly from the raw data.</p>
-            <p>In the repo&#x27;s AI-Lessons-Learned.md, I documented where agents genuinely helped versus where human judgment had to stay in charge. AI excelled at collating scattered folders, spotting contradictions across decision letters and workbooks, deduplicating packs, and running pre-publication PII scans—but strategy, primary verification, redaction calls, and every external letter remained strictly human-owned: use AI for collation and inconsistency-spotting, not for truth.</p>
-            <p>On the desktop side, I merged three Omarchy Marketplace review-response PRs—removing a broad sudoers rule in omarchy-auto-update (#2), coordinating final primary writes under state_lock in omarchy-primary-mirror (#4), and persisting recovery records after interrupted syncs in omarchy-clipboard-guard (#4)—alongside merging omarchy-profile-lock-guard (#1). I also logged a fresh Devin UX friction point: Devin still cannot interact with its own billing mechanism for routine self-service like cancelling, changing plans or profiles, or updating payment methods.</p>
+            <p>My biggest non-software release so far is live. sumoward/dublin-ghost-buses is a searchable, citable archive of five Freedom of Information requests to Ireland&#x27;s National Transport Authority (NTA) about &quot;ghost buses&quot; on Dublin Bus Route 14.</p>
+            <p>The repo holds the decision letters, schedules of records, performance workbooks, 11 quarterly RTPI accuracy audits (Q1 2023 to Q4 2025) and 32 email threads. It also has a Master Collated Dossier that flags 15 inconsistencies across the released records. The aim is that journalists, TDs and researchers can recompute every headline figure directly from the raw data.</p>
+            <p>In the repo&#x27;s AI-Lessons-Learned.md I wrote down where the agents helped and where my own judgement had to stay in charge. They were good at collating scattered folders, deduplicating packs, spotting contradictions between decision letters and workbooks, and scanning for personal data before publication. Strategy, primary verification, redaction calls and every external letter stayed with me. The rule is to use AI for collation and inconsistency-spotting, not for truth.</p>
+            <p>Two smaller items. On the desktop side I merged four Omarchy plugin PRs. Three responded to Omarchy Marketplace review: removing a broad sudoers rule in omarchy-auto-update (#2), coordinating final primary writes under state_lock in omarchy-primary-mirror (#4), and persisting recovery records after interrupted syncs in omarchy-clipboard-guard (#4). The fourth was the new omarchy-profile-lock-guard (#1).</p>
+            <p>I also logged a fresh piece of Devin friction. Devin still cannot handle its own billing: cancelling, changing plans or profiles, and updating payment methods cannot be done through Devin itself.</p>
           </div>
             <div class="post-highlights">
               <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
               <ul>
-                <li>Published sumoward/dublin-ghost-buses with 5 NTA FOI case files, 11 quarterly RTPI audits, 32 email threads, raw performance workbooks, and a 15-point inconsistency dossier.</li>
-                <li>Documented civic-campaign AI guardrails in AI-Lessons-Learned.md: agents handle collation, cross-referencing, and PII scanning while humans own verification, redaction, and external claims.</li>
-                <li>Merged Omarchy Marketplace hardening PRs across omarchy-auto-update#2, omarchy-primary-mirror#4, omarchy-clipboard-guard#4, and omarchy-profile-lock-guard#1.</li>
-                <li>Logged a Devin self-service friction gap: account billing changes (cancellation, plan/profile updates, payment methods) still cannot be handled through Devin itself.</li>
+                <li>sumoward/dublin-ghost-buses is public: 5 FOI case files, 11 quarterly audits, 32 email threads and a 15-point inconsistency dossier.</li>
+                <li>Agents collate, cross-reference and scan for personal data; verification, redaction and external claims stay with me.</li>
+                <li>Four Omarchy plugin PRs merged, and one Devin billing gap logged.</li>
               </ul>
             </div>
             <div class="post-links">

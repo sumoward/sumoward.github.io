@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Building My Pi Legion Swarm: Kimi-First Failover, Local Qwen Workers, and Devin Dispatch — Brian Ward (sumoward)</title>
-  <meta name="description" content="How I wired Pi across Windows and WSL2 Ubuntu on my Legion laptop with Kimi-first automatic failover to free local Ollama, a 4-pane tmux worktree wall, audit-first safety gates, and a GitHub Actions runner so Devin can dispatch tasks from the cloud.">
+  <meta name="description" content="I turned my Legion laptop into a multi-agent coding bench: Pi on Windows and WSL2, Kimi first with automatic failover to free local models, four tmux panes on isolated worktrees, audited safety gates, and a runner so Devin can dispatch tasks from the cloud.">
   <meta name="author" content="Brian Ward">
   <link rel="canonical" href="https://sumoward.github.io/blog/pi-legion-swarm-kimi-fallback-local-ollama-and-devin-dispatch.html">
   <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
@@ -12,20 +12,20 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sumoward.github.io/blog/pi-legion-swarm-kimi-fallback-local-ollama-and-devin-dispatch.html">
   <meta property="og:title" content="Building My Pi Legion Swarm: Kimi-First Failover, Local Qwen Workers, and Devin Dispatch">
-  <meta property="og:description" content="How I wired Pi across Windows and WSL2 Ubuntu on my Legion laptop with Kimi-first automatic failover to free local Ollama, a 4-pane tmux worktree wall, audit-first safety gates, and a GitHub Actions runner so Devin can dispatch tasks from the cloud.">
+  <meta property="og:description" content="I turned my Legion laptop into a multi-agent coding bench: Pi on Windows and WSL2, Kimi first with automatic failover to free local models, four tmux panes on isolated worktrees, audited safety gates, and a runner so Devin can dispatch tasks from the cloud.">
   <meta property="og:site_name" content="sumoward.github.io">
   <meta property="article:published_time" content="2026-12-16T12:15:00Z">
   <meta property="article:author" content="Brian Ward">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Building My Pi Legion Swarm: Kimi-First Failover, Local Qwen Workers, and Devin Dispatch">
-  <meta name="twitter:description" content="How I wired Pi across Windows and WSL2 Ubuntu on my Legion laptop with Kimi-first automatic failover to free local Ollama, a 4-pane tmux worktree wall, audit-first safety gates, and a GitHub Actions runner so Devin can dispatch tasks from the cloud.">
+  <meta name="twitter:description" content="I turned my Legion laptop into a multi-agent coding bench: Pi on Windows and WSL2, Kimi first with automatic failover to free local models, four tmux panes on isolated worktrees, audited safety gates, and a runner so Devin can dispatch tasks from the cloud.">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Building My Pi Legion Swarm: Kimi-First Failover, Local Qwen Workers, and Devin Dispatch",
-  "description": "How I wired Pi across Windows and WSL2 Ubuntu on my Legion laptop with Kimi-first automatic failover to free local Ollama, a 4-pane tmux worktree wall, audit-first safety gates, and a GitHub Actions runner so Devin can dispatch tasks from the cloud.",
+  "description": "I turned my Legion laptop into a multi-agent coding bench: Pi on Windows and WSL2, Kimi first with automatic failover to free local models, four tmux panes on isolated worktrees, audited safety gates, and a runner so Devin can dispatch tasks from the cloud.",
   "datePublished": "2026-12-16T12:15:00Z",
   "author": {
     "@type": "Person",
@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,24 +102,34 @@
             <a class="post-permalink mono" href="https://sumoward.github.io/blog/pi-legion-swarm-kimi-fallback-local-ollama-and-devin-dispatch.html" title="Permalink to this entry">#link</a>
           </div>
           <h1 class="post-title">Building My Pi Legion Swarm: Kimi-First Failover, Local Qwen Workers, and Devin Dispatch</h1>
-          <p class="post-summary">How I wired Pi across Windows and WSL2 Ubuntu on my Legion laptop with Kimi-first automatic failover to free local Ollama, a 4-pane tmux worktree wall, audit-first safety gates, and a GitHub Actions runner so Devin can dispatch tasks from the cloud.</p>
+          <p class="post-summary">I turned my Legion laptop into a multi-agent coding bench: Pi on Windows and WSL2, Kimi first with automatic failover to free local models, four tmux panes on isolated worktrees, audited safety gates, and a runner so Devin can dispatch tasks from the cloud.</p>
           <div class="post-body">
-            <p>Earlier today I ranked Pi as the interesting different entry on my AI tools league table: a minimal MIT harness where I bring whatever model or local server I want. Tonight I stopped treating it as a curiosity and turned my Lenovo Legion laptop into a self-owned, multi-agent coding bench.</p>
-            <p>The architecture splits cleanly across two surfaces sharing one GPU. On Windows, I run native Pi as my desktop chat interface (with Win+H voice typing) and a single Windows Ollama server holding Qwen 3.5 9B warm in VRAM with a 30-minute keep-alive. Inside WSL2 Ubuntu, mirrored networking lets Linux Pi talk straight to that same Windows Ollama at localhost:11434 — no duplicate 17 GB model downloads, no second server fighting over my RTX 5070 Ti.</p>
-            <p>The first problem I wanted to solve was cost without babysitting. I set up @erikenz/pi-model-fallback (after auditing its entire 10-file source tree first) with a virtual default model called fallback/builder: Moonshot Kimi K3.1 Pro first, falling back to local Qwen 3.8 27B and then Qwen 3.5 9B with a 30-minute cooldown on 429, quota, balance, or overload errors. I also added Antigravity ACP as an optional provider so I can pull in Gemini 4 models whenever a task warrants them, while keeping my Moonshot key strictly in a Windows user environment variable forwarded via WSLENV and never written to disk in Linux.</p>
-            <p>Next, I rebuilt the WSL tmux launcher into a real 4-pane terminal wall inside one session: lead (Kimi, read-mostly planner and final reviewer), worker1 (free local Qwen 3.5 9B builder), worker2 (diff reviewer and docs writer), and shell (tests and lint). Dispatching a task creates a pre-dispatch git checkpoint tag, spins up real isolated git worktrees under ~/code/.worktrees on fast Linux ext4 (refusing /mnt/c), and writes a readable .swarm/&lt;task&gt;.json state file tracking branch, model, $0.50 Kimi budget cap, status, and cumulative cost.</p>
-            <p>Before running any unattended agents, I audited and installed @gotgenes/pi-permission-system and pi-advisor-flow alongside my own local damage-control, purpose-gate, and tilldone extensions. Secrets (.env, ~/.ssh, auth.json, private keys), destructive shell commands, force-pushes, and any auto-merge or auto-push are hard-denied at the tool layer. Agents commit to isolated pi/&lt;task&gt; branches; I approve every merge.</p>
-            <p>The real test was a sample swarm task: build a Python stdlib-only git repository summary CLI with unit tests and README examples. Lead planned it on Kimi for $0.0038. Worker1 generated the CLI and unittest suite on local Qwen 3.5 9B for $0.00 across 28,769 tokens. Shell ran unittest and caught two classic small-model bugs (swapped shortlog columns and a relative script path). Then the fail-gate gave me the best unscripted validation of the night: mid-fix, Moonshot returned a real provider error, pi-model-fallback automatically put Kimi into a 30-minute cooldown, silently routed the remaining six turns to local Qwen 3.8 27B at $0.00, uncovered a third bug in hot-file parsing, and brought all three tests to green in 0.11 seconds. Worker2 reviewed the diff and wrote README examples, and Lead produced a merge recommendation with concrete pre-release catches — total spend $0.0348 against a $0.50 cap, saving roughly 41% compared to running Kimi end-to-end.</p>
-            <p>Finally, I bridged my other agents into the same execution engine. Any AI on Windows can orchestrate the WSL swarm through a single PowerShell wrapper (scripts/swarm.ps1), and a private GitHub Actions self-hosted runner running under WSL systemd lets Devin trigger the Legion swarm from the cloud by labeling a GitHub issue run-pi-swarm — zero open inbound firewall ports, returning work cleanly as draft PRs.</p>
-            <p>The lesson matches what I have been learning all week: models are interchangeable; the harness, state files, worktree isolation, failover rules, and hard safety boundaries are what turn a chat box into a system I can actually trust.</p>
+            <p>On my AI tools league table I ranked Pi as the one that does things differently: a minimal MIT-licensed harness where I bring whatever model or local server I want. I have now stopped treating it as a curiosity and turned my Lenovo Legion laptop into a multi-agent coding bench that I own.</p>
+            <h2 class="post-subhead">Two environments, one GPU</h2>
+            <p>On Windows I run native Pi as my desktop chat interface, with Win+H voice typing, and a single Ollama server that keeps Qwen 3.5 9B, a small local model, warm in VRAM with a 30-minute keep-alive. Inside WSL2 Ubuntu, mirrored networking lets the Linux copy of Pi talk to that same Ollama server at localhost:11434. There is no duplicate 17 GB model download and no second server fighting over my RTX 5070 Ti.</p>
+            <h2 class="post-subhead">Failover before cost</h2>
+            <p>The first problem I wanted to solve was cost without babysitting. I installed @erikenz/pi-model-fallback, after auditing all ten files of its source, and gave it a virtual default model called fallback/builder. It tries Moonshot&#x27;s Kimi K3.1 Pro first. On a 429, quota, balance or overload error it puts Kimi on a 30-minute cooldown and falls back to local Qwen 3.8 27B, and then to Qwen 3.5 9B.</p>
+            <p>I also added Antigravity ACP as an optional provider, so I can pull in Gemini 4 models when a task warrants them. My Moonshot key stays in a Windows user environment variable, forwarded through WSLENV and never written to disk in Linux.</p>
+            <h2 class="post-subhead">Four panes and real worktrees</h2>
+            <p>Next I rebuilt the WSL tmux launcher as four panes in one session. Lead runs Kimi as a read-mostly planner and final reviewer. Worker1 builds on free local Qwen 3.5 9B. Worker2 reviews diffs and writes docs. Shell runs tests and lint.</p>
+            <p>Dispatching a task creates a git checkpoint tag first. It then sets up isolated git worktrees under ~/code/.worktrees on fast Linux ext4, refusing /mnt/c. It also writes a readable .swarm/&lt;task&gt;.json state file that tracks the branch, the model, the status, the cumulative cost and a $0.50 Kimi budget cap.</p>
+            <h2 class="post-subhead">Safety gates</h2>
+            <p>Before running any unattended agents I audited and installed @gotgenes/pi-permission-system and pi-advisor-flow, alongside my own damage-control, purpose-gate and tilldone extensions. Secrets (.env, ~/.ssh, auth.json, private keys), destructive shell commands, force-pushes, and any auto-merge or auto-push are hard-denied at the tool layer. Agents commit to isolated pi/&lt;task&gt; branches, and I approve every merge.</p>
+            <h2 class="post-subhead">The test run</h2>
+            <p>The real test was a sample task: build a git repository summary CLI using only the Python standard library, with unit tests and README examples. Lead planned it on Kimi for $0.0038. Worker1 generated the CLI and the unittest suite on local Qwen 3.5 9B, using 28,769 tokens at no cost. Shell ran the tests and caught two classic small-model bugs: swapped shortlog columns and a relative script path.</p>
+            <p>Then the failover gave me the best unscripted validation of the session. Mid-fix, Moonshot returned a real provider error. pi-model-fallback put Kimi into its 30-minute cooldown and routed the remaining six turns to local Qwen 3.8 27B, again at no cost. That run uncovered a third bug, in hot-file parsing, and brought all three tests to green in 0.11 seconds.</p>
+            <p>Worker2 reviewed the diff and wrote the README examples, and Lead produced a merge recommendation with concrete catches to fix before release. Total spend was $0.0348 against the $0.50 cap, which I estimate at roughly 41% less than running Kimi end to end. It is one sample task, not a benchmark.</p>
+            <h2 class="post-subhead">Letting other agents in</h2>
+            <p>Finally I bridged my other agents into the same engine. Any AI on Windows can drive the WSL swarm through one PowerShell wrapper, scripts/swarm.ps1. A private self-hosted GitHub Actions runner, running under WSL systemd, lets Devin trigger the swarm from the cloud by labelling a GitHub issue run-pi-swarm. No inbound firewall ports are open, and the work comes back as draft PRs.</p>
+            <p>The lesson matches what I have been learning all week. Models are interchangeable. The harness, the state files, worktree isolation, failover rules and hard safety boundaries are what turn a chat box into a system I can trust.</p>
           </div>
             <div class="post-highlights">
               <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
               <ul>
-                <li>Configured Kimi-first automatic failover (fallback/builder: Kimi K3.1 Pro -&gt; local Qwen 3.8 27B -&gt; Qwen 3.5 9B, 30m cooldown) plus Antigravity ACP across both Windows and WSL2 Pi.</li>
-                <li>Built a 4-pane WSL2 tmux terminal wall (lead, worker1, worker2, shell) with real git worktrees on ext4, pre-dispatch checkpoint tags, and .swarm/&lt;task&gt;.json state tracking.</li>
-                <li>Audited and enabled @gotgenes/pi-permission-system, pi-advisor-flow, and local damage-control/purpose/tilldone hooks: .env/.ssh denied, $0.50 Kimi task cap, zero auto-merge or auto-push.</li>
-                <li>Proved live mid-task failover during a real sample build ($0.0348 total spend vs $0.50 cap, ~41% estimated savings vs Kimi-only) and connected Devin via a private WSL2 GitHub Actions self-hosted runner.</li>
+                <li>Kimi first, with automatic failover to free local Qwen models after a 30-minute cooldown.</li>
+                <li>Four tmux panes on isolated git worktrees, with checkpoint tags and a state file per task.</li>
+                <li>A live mid-task failover on a real sample build: $0.0348 spent against a $0.50 cap.</li>
+                <li>Secrets, destructive commands, auto-merge and auto-push are denied; I approve every merge.</li>
               </ul>
             </div>
             <div class="post-links">
