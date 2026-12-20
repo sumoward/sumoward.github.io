@@ -6,7 +6,16 @@
     <atom:link href="https://sumoward.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Live build log and field notes by Brian Ward (sumoward): building in public with AI agents across desktop, Android, Chrome, and open source.</description>
     <language>en-ie</language>
-    <lastBuildDate>Sun, 20 Dec 2026 12:24:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 20:56:00 +0000</lastBuildDate>
+    <item>
+      <title>Building with AI Tooling</title>
+      <link>https://sumoward.github.io/blog/building-with-ai-tooling.html</link>
+      <guid isPermaLink="true">https://sumoward.github.io/blog/building-with-ai-tooling.html</guid>
+      <pubDate>Sun, 20 Dec 2026 20:56:00 +0000</pubDate>
+      <author>Brian Ward</author>
+      <description>I&#x27;ve spent the last few weeks building in public with AI tooling: a free local model in a small agent swarm on my own machines, cloud agents for the heavier lifting, a shared handover folder, and dashboards to watch them work. The lesson keeps repeating — the value is the routing, the review, and keeping a human in the loop.</description>
+      <content:encoded><![CDATA[<p>I&#x27;ve spent the last few weeks building in public with AI tooling, and the lesson keeps repeating: the value isn&#x27;t one model, it&#x27;s the routing, the review, and keeping a human in the loop.</p><p>On my own machines I now run a small swarm of coding agents — a free local model on my laptop GPU (benchmarked this weekend at 2.64× the speed of my previous setup, with every tool call valid), cloud agents for the heavier lifting, and a shared handover folder so each one can pick up where another left off. Around that I&#x27;ve built dashboards to watch them work, a set of Omarchy desktop plugins, and a growing collection of small projects on my GitHub Pages site: https://sumoward.github.io/</p><p>What I&#x27;m learning is less about prompting and more about engineering: benchmarks before defaults, tests before merges, and honest labels on anything unverified.</p><p>More soon — and I&#x27;m always glad to compare notes with others building this way.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities</title>
       <link>https://sumoward.github.io/blog/pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools.html</link>

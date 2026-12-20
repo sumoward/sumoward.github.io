@@ -6,6 +6,43 @@
 // After editing, run: python3 scripts/generate_blog.py
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
+
+{
+  "id": "building-with-ai-tooling",
+  "timestamp": "2026-12-20 20:56 GMT",
+  "isoDate": "2026-12-20T20:56:00Z",
+  "title": "Building with AI Tooling",
+  "tagLabel": "AI Tooling · Agents · Reflections",
+  "categories": [
+    "workflow",
+    "reflections"
+  ],
+  "summary": "I've spent the last few weeks building in public with AI tooling: a free local model in a small agent swarm on my own machines, cloud agents for the heavier lifting, a shared handover folder, and dashboards to watch them work. The lesson keeps repeating — the value is the routing, the review, and keeping a human in the loop.",
+  "body": [
+    "I've spent the last few weeks building in public with AI tooling, and the lesson keeps repeating: the value isn't one model, it's the routing, the review, and keeping a human in the loop.",
+    "On my own machines I now run a small swarm of coding agents — a free local model on my laptop GPU (benchmarked this weekend at 2.64× the speed of my previous setup, with every tool call valid), cloud agents for the heavier lifting, and a shared handover folder so each one can pick up where another left off. Around that I've built dashboards to watch them work, a set of Omarchy desktop plugins, and a growing collection of small projects on my GitHub Pages site: https://sumoward.github.io/",
+    "What I'm learning is less about prompting and more about engineering: benchmarks before defaults, tests before merges, and honest labels on anything unverified.",
+    "More soon — and I'm always glad to compare notes with others building this way."
+  ],
+  "highlights": [
+    "A free local model on my laptop GPU, benchmarked this weekend at 2.64× the speed of my previous setup, with every tool call valid.",
+    "Cloud agents for the heavier lifting, plus a shared handover folder so each agent can pick up where another left off.",
+    "Benchmarks before defaults, tests before merges, and honest labels on anything unverified."
+  ],
+  "links": [
+    {
+      "label": "sumoward/pi-legion-setup",
+      "url": "https://github.com/sumoward/pi-legion-setup",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward.github.io",
+      "url": "https://sumoward.github.io/",
+      "kind": "external"
+    }
+  ]
+},
+
 {
   "id": "pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools",
   "timestamp": "2026-12-20 12:24 GMT",
