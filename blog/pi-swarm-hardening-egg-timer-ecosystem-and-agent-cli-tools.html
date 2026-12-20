@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities — Brian Ward (sumoward)</title>
+  <meta name="description" content="A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools.html">
+  <meta property="og:title" content="Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities">
+  <meta property="og:description" content="A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-20T12:24:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities">
+  <meta name="twitter:description" content="A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities",
+  "description": "A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new 'egg, exactly.' targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.",
+  "datePublished": "2026-12-20T12:24:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools.html",
+  "url": "https://sumoward.github.io/blog/pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-20T12:24:00Z">2026-12-20 12:24 GMT</time>
+              <span class="project-surface">Shipping</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities</h1>
+          <p class="post-summary">A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.</p>
+          <div class="post-body">
+            <p>Most of the last day went into turning pi-legion-setup from an experiment into something I can actually operate without babysitting. Across fourteen merged PRs, the Legion swarm gained a Basalt benchmark harness, a fail-closed local-only mode with backend profile switching, a VRAM scheduler with an observability dashboard, pinned versions with backup/restore scripts, opt-in Mistral API tiers with a daily spend cap, per-task timing and replay, and a CLI command router with a doctor check. Every piece was driven by real friction — cutting backend churn and startup waste mattered more than adding another model.</p>
+            <p>In parallel, the &#x27;egg, exactly.&#x27; side project expanded into a full cross-platform set. New builds landed for VS Code, iOS, Wear OS, hands-free voice, a Slack/Discord chat bot, Raspberry Pi GPIO hardware, a Ruby gem, and a Rust crate, all linked from egg-timer-site alongside shared privacy and support pages. Rather than stopping at prototypes, I also pushed through the unglamorous release prep: Play Store assets and SDK 36 builds for Android and Wear OS (fixing a Wear launch crash along the way), App Store metadata and privacy manifests, deliberate tagged publishing for PyPI, and standard wiki pages across ten repos.</p>
+            <p>Two small agent-ops tools also came out of day-to-day annoyances: agent-transcripts searches Devin CLI and Claude Code transcripts and safely prunes sessions.db, while devin-mcp-doctor checks local MCP OAuth state and plugin secrets before a broken integration wastes an evening. On the learning side, learn-ocaml shipped a MiniML interpreter with tests and CI, and learn-rust and learn-go picked up review fixes and real CI workflows.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>pi-legion-setup: 14 merged PRs covering Basalt benchmarks, VRAM scheduling, fail-closed local mode, opt-in Mistral tiers with daily spend caps, CLI routing, and doctor checks.</li>
+                <li>egg, exactly.: shipped VS Code, iOS, Wear OS, voice, chat bot, Raspberry Pi hardware, Ruby gem, and Rust crate builds, plus Play Store, App Store, and PyPI release prep.</li>
+                <li>New agent utilities: agent-transcripts (search Devin CLI + Claude Code transcripts, prune sessions.db) and devin-mcp-doctor (local MCP OAuth and plugin secret checks).</li>
+                <li>Language learning repos: added learn-ocaml (MiniML interpreter with CI) and merged review hardening and CI updates for learn-rust and learn-go.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/egg-timer-site" target="_blank" rel="noopener noreferrer">sumoward/egg-timer-site &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/agent-transcripts" target="_blank" rel="noopener noreferrer">sumoward/agent-transcripts &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/devin-mcp-doctor" target="_blank" rel="noopener noreferrer">sumoward/devin-mcp-doctor &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/learn-ocaml" target="_blank" rel="noopener noreferrer">sumoward/learn-ocaml &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">Site AI Lessons Learned &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="trying-to-get-anthropics-rattle-to-run.html">Older: Trying to Get Anthropic&#x27;s Rattle to Run &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

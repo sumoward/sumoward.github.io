@@ -7,6 +7,61 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
 {
+  "id": "pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools",
+  "timestamp": "2026-12-20 12:24 GMT",
+  "isoDate": "2026-12-20T12:24:00Z",
+  "title": "Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities",
+  "tagLabel": "Shipping",
+  "categories": [
+    "shipping",
+    "workflow"
+  ],
+  "summary": "A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new 'egg, exactly.' targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.",
+  "body": [
+    "Most of the last day went into turning pi-legion-setup from an experiment into something I can actually operate without babysitting. Across fourteen merged PRs, the Legion swarm gained a Basalt benchmark harness, a fail-closed local-only mode with backend profile switching, a VRAM scheduler with an observability dashboard, pinned versions with backup/restore scripts, opt-in Mistral API tiers with a daily spend cap, per-task timing and replay, and a CLI command router with a doctor check. Every piece was driven by real friction — cutting backend churn and startup waste mattered more than adding another model.",
+    "In parallel, the 'egg, exactly.' side project expanded into a full cross-platform set. New builds landed for VS Code, iOS, Wear OS, hands-free voice, a Slack/Discord chat bot, Raspberry Pi GPIO hardware, a Ruby gem, and a Rust crate, all linked from egg-timer-site alongside shared privacy and support pages. Rather than stopping at prototypes, I also pushed through the unglamorous release prep: Play Store assets and SDK 36 builds for Android and Wear OS (fixing a Wear launch crash along the way), App Store metadata and privacy manifests, deliberate tagged publishing for PyPI, and standard wiki pages across ten repos.",
+    "Two small agent-ops tools also came out of day-to-day annoyances: agent-transcripts searches Devin CLI and Claude Code transcripts and safely prunes sessions.db, while devin-mcp-doctor checks local MCP OAuth state and plugin secrets before a broken integration wastes an evening. On the learning side, learn-ocaml shipped a MiniML interpreter with tests and CI, and learn-rust and learn-go picked up review fixes and real CI workflows."
+  ],
+  "highlights": [
+    "pi-legion-setup: 14 merged PRs covering Basalt benchmarks, VRAM scheduling, fail-closed local mode, opt-in Mistral tiers with daily spend caps, CLI routing, and doctor checks.",
+    "egg, exactly.: shipped VS Code, iOS, Wear OS, voice, chat bot, Raspberry Pi hardware, Ruby gem, and Rust crate builds, plus Play Store, App Store, and PyPI release prep.",
+    "New agent utilities: agent-transcripts (search Devin CLI + Claude Code transcripts, prune sessions.db) and devin-mcp-doctor (local MCP OAuth and plugin secret checks).",
+    "Language learning repos: added learn-ocaml (MiniML interpreter with CI) and merged review hardening and CI updates for learn-rust and learn-go."
+  ],
+  "links": [
+    {
+      "label": "sumoward/pi-legion-setup",
+      "url": "https://github.com/sumoward/pi-legion-setup",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/egg-timer-site",
+      "url": "https://github.com/sumoward/egg-timer-site",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/agent-transcripts",
+      "url": "https://github.com/sumoward/agent-transcripts",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/devin-mcp-doctor",
+      "url": "https://github.com/sumoward/devin-mcp-doctor",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/learn-ocaml",
+      "url": "https://github.com/sumoward/learn-ocaml",
+      "kind": "external"
+    },
+    {
+      "label": "Site AI Lessons Learned",
+      "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+      "kind": "wiki"
+    }
+  ]
+},
+{
   "id": "trying-to-get-anthropics-rattle-to-run",
   "timestamp": "2026-12-19 19:15 GMT",
   "isoDate": "2026-12-19T19:15:00Z",
