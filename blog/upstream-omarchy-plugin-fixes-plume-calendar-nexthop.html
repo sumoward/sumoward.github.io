@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Upstream Omarchy Plugin PRs: OmaPlume, Calendar for Omarchy, and NextHop — Brian Ward (sumoward)</title>
-  <meta name="description" content="Opened three upstream PRs across Omarchy shell plugins to stop OmaPlume&#x27;s idle full-screen canvas repaint loop, make Calendar for Omarchy&#x27;s centerOnBar popup anchoring configurable, and recover hung zombie-leader NextHop daemons.">
+  <meta name="description" content="I opened three upstream PRs for Omarchy shell plugins: one stops OmaPlume repainting the whole screen while idle, one makes Calendar for Omarchy&#x27;s popup anchoring configurable, and one recovers hung NextHop daemons.">
   <meta name="author" content="Brian Ward">
   <link rel="canonical" href="https://sumoward.github.io/blog/upstream-omarchy-plugin-fixes-plume-calendar-nexthop.html">
   <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
@@ -12,20 +12,20 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sumoward.github.io/blog/upstream-omarchy-plugin-fixes-plume-calendar-nexthop.html">
   <meta property="og:title" content="Upstream Omarchy Plugin PRs: OmaPlume, Calendar for Omarchy, and NextHop">
-  <meta property="og:description" content="Opened three upstream PRs across Omarchy shell plugins to stop OmaPlume&#x27;s idle full-screen canvas repaint loop, make Calendar for Omarchy&#x27;s centerOnBar popup anchoring configurable, and recover hung zombie-leader NextHop daemons.">
+  <meta property="og:description" content="I opened three upstream PRs for Omarchy shell plugins: one stops OmaPlume repainting the whole screen while idle, one makes Calendar for Omarchy&#x27;s popup anchoring configurable, and one recovers hung NextHop daemons.">
   <meta property="og:site_name" content="sumoward.github.io">
   <meta property="article:published_time" content="2026-12-14T10:08:00Z">
   <meta property="article:author" content="Brian Ward">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Upstream Omarchy Plugin PRs: OmaPlume, Calendar for Omarchy, and NextHop">
-  <meta name="twitter:description" content="Opened three upstream PRs across Omarchy shell plugins to stop OmaPlume&#x27;s idle full-screen canvas repaint loop, make Calendar for Omarchy&#x27;s centerOnBar popup anchoring configurable, and recover hung zombie-leader NextHop daemons.">
+  <meta name="twitter:description" content="I opened three upstream PRs for Omarchy shell plugins: one stops OmaPlume repainting the whole screen while idle, one makes Calendar for Omarchy&#x27;s popup anchoring configurable, and one recovers hung NextHop daemons.">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Upstream Omarchy Plugin PRs: OmaPlume, Calendar for Omarchy, and NextHop",
-  "description": "Opened three upstream PRs across Omarchy shell plugins to stop OmaPlume's idle full-screen canvas repaint loop, make Calendar for Omarchy's centerOnBar popup anchoring configurable, and recover hung zombie-leader NextHop daemons.",
+  "description": "I opened three upstream PRs for Omarchy shell plugins: one stops OmaPlume repainting the whole screen while idle, one makes Calendar for Omarchy's popup anchoring configurable, and one recovers hung NextHop daemons.",
   "datePublished": "2026-12-14T10:08:00Z",
   "author": {
     "@type": "Person",
@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,19 +102,21 @@
             <a class="post-permalink mono" href="https://sumoward.github.io/blog/upstream-omarchy-plugin-fixes-plume-calendar-nexthop.html" title="Permalink to this entry">#link</a>
           </div>
           <h1 class="post-title">Upstream Omarchy Plugin PRs: OmaPlume, Calendar for Omarchy, and NextHop</h1>
-          <p class="post-summary">Opened three upstream PRs across Omarchy shell plugins to stop OmaPlume&#x27;s idle full-screen canvas repaint loop, make Calendar for Omarchy&#x27;s centerOnBar popup anchoring configurable, and recover hung zombie-leader NextHop daemons.</p>
+          <p class="post-summary">I opened three upstream PRs for Omarchy shell plugins: one stops OmaPlume repainting the whole screen while idle, one makes Calendar for Omarchy&#x27;s popup anchoring configurable, and one recovers hung NextHop daemons.</p>
           <div class="post-body">
-            <p>I audited four open Omarchy plugin issues and shipped targeted upstream pull requests for every unfixed bug. In qempexe/omarchy-plume (#5, fixing #4), I gated pointer tracking and overlay loading on active effects, added Paint.needsDraw and static-halo skipping so idle screens stop repainting full-screen software canvases, and hid empty PanelWindows from the compositor.</p>
-            <p>In crmne/omarchy-calendar (#38, fixing #31), I replaced the hardcoded centerOnBar: true on KeyboardPanel with a configurable boolean setting (default true) across manifest.json, Panel.qml, SettingsView.qml, and README.md so off-center bar placements can anchor under the icon.</p>
-            <p>Checking SirJul1337/omarchy-lock-explorer (#100) and x3me/omarchy-nexthop (#17) showed both had already been fixed upstream on main (in v2.1.0 and v0.2.72 respectively) with their issues left open. In x3me/omarchy-nexthop (#23, fixing #22), I addressed the unfixed zombie-leader daemon hang by adding a monotonic MainLoopWatchdog, teaching authorized_to_retire to identify zombie python leaders via exact pid_start matching, and escalating once per pid from SIGTERM to SIGKILL.</p>
+            <p>I audited four open issues on other people&#x27;s Omarchy plugins. Two were already fixed upstream with the issue left open. Two were not, and NextHop had a further unfixed issue. Each of the three unfixed bugs now has a pull request.</p>
+            <p>OmaPlume (qempexe/omarchy-plume #5, fixing #4) was repainting full-screen software canvases while the screen was idle. I gated pointer tracking and overlay loading on whether an effect is active, added Paint.needsDraw and static-halo skipping so an idle screen stops repainting, and hid empty PanelWindows from the compositor. All five test suites pass.</p>
+            <p>Calendar for Omarchy (crmne/omarchy-calendar #38, fixing #31) had centerOnBar: true hardcoded on its KeyboardPanel, so the popup could not anchor under the icon when the bar is placed off-centre. I replaced it with a boolean setting, default true, across manifest.json, Panel.qml, SettingsView.qml and the README, and verified it across five time zones.</p>
+            <p>NextHop (x3me/omarchy-nexthop #23, fixing #22) could hang with its leader process left as a zombie. I added a monotonic MainLoopWatchdog, taught authorized_to_retire to identify a zombie Python leader by exact pid_start match, and made it escalate from SIGTERM to SIGKILL once per pid. All 591 tests pass.</p>
+            <p>The two issues that needed nothing from me were SirJul1337/omarchy-lock-explorer #100, fixed in v2.1.0, and x3me/omarchy-nexthop #17, fixed in v0.2.72. Both fixes are on upstream main.</p>
           </div>
             <div class="post-highlights">
               <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
               <ul>
-                <li>Opened qempexe/omarchy-plume#5 to stop idle full-screen canvas repaints and unload unused overlays (all 5 test suites passing).</li>
-                <li>Opened crmne/omarchy-calendar#38 to expose configurable centerOnBar popup anchoring (verified across 5 timezones).</li>
-                <li>Opened x3me/omarchy-nexthop#23 to recover hung/zombie-leader daemons via MainLoopWatchdog and SIGKILL escalation (591 tests passing).</li>
-                <li>Verified SirJul1337/omarchy-lock-explorer#100 and x3me/omarchy-nexthop#17 are already fixed on upstream main.</li>
+                <li>qempexe/omarchy-plume#5: no more idle full-screen repaints.</li>
+                <li>crmne/omarchy-calendar#38: configurable popup anchoring.</li>
+                <li>x3me/omarchy-nexthop#23: hung zombie-leader daemons recover.</li>
+                <li>Two other issues were already fixed on upstream main.</li>
               </ul>
             </div>
             <div class="post-links">

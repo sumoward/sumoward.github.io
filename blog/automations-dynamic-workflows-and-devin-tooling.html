@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Automations Take Over: 109 Public Repos, Dynamic Workflows, and Building Devin Tooling — Brian Ward (sumoward)</title>
-  <meta name="description" content="In a six-hour evening sprint, the lab jumped from 98 to 109 public repositories—driven less by one-off prompts and more by Devin Automations and Dynamic Workflows running in parallel.">
+  <meta name="description" content="In one evening my lab went from 98 to 109 public repositories. Most of that came from Devin Automations and Dynamic Workflows running in parallel, and very little from me prompting one thread at a time.">
   <meta name="author" content="Brian Ward">
   <link rel="canonical" href="https://sumoward.github.io/blog/automations-dynamic-workflows-and-devin-tooling.html">
   <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
@@ -12,20 +12,20 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sumoward.github.io/blog/automations-dynamic-workflows-and-devin-tooling.html">
   <meta property="og:title" content="Automations Take Over: 109 Public Repos, Dynamic Workflows, and Building Devin Tooling">
-  <meta property="og:description" content="In a six-hour evening sprint, the lab jumped from 98 to 109 public repositories—driven less by one-off prompts and more by Devin Automations and Dynamic Workflows running in parallel.">
+  <meta property="og:description" content="In one evening my lab went from 98 to 109 public repositories. Most of that came from Devin Automations and Dynamic Workflows running in parallel, and very little from me prompting one thread at a time.">
   <meta property="og:site_name" content="sumoward.github.io">
   <meta property="article:published_time" content="2026-12-13T23:15:00Z">
   <meta property="article:author" content="Brian Ward">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Automations Take Over: 109 Public Repos, Dynamic Workflows, and Building Devin Tooling">
-  <meta name="twitter:description" content="In a six-hour evening sprint, the lab jumped from 98 to 109 public repositories—driven less by one-off prompts and more by Devin Automations and Dynamic Workflows running in parallel.">
+  <meta name="twitter:description" content="In one evening my lab went from 98 to 109 public repositories. Most of that came from Devin Automations and Dynamic Workflows running in parallel, and very little from me prompting one thread at a time.">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Automations Take Over: 109 Public Repos, Dynamic Workflows, and Building Devin Tooling",
-  "description": "In a six-hour evening sprint, the lab jumped from 98 to 109 public repositories—driven less by one-off prompts and more by Devin Automations and Dynamic Workflows running in parallel.",
+  "description": "In one evening my lab went from 98 to 109 public repositories. Most of that came from Devin Automations and Dynamic Workflows running in parallel, and very little from me prompting one thread at a time.",
   "datePublished": "2026-12-13T23:15:00Z",
   "author": {
     "@type": "Person",
@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,19 +102,20 @@
             <a class="post-permalink mono" href="https://sumoward.github.io/blog/automations-dynamic-workflows-and-devin-tooling.html" title="Permalink to this entry">#link</a>
           </div>
           <h1 class="post-title">Automations Take Over: 109 Public Repos, Dynamic Workflows, and Building Devin Tooling</h1>
-          <p class="post-summary">In a six-hour evening sprint, the lab jumped from 98 to 109 public repositories—driven less by one-off prompts and more by Devin Automations and Dynamic Workflows running in parallel.</p>
+          <p class="post-summary">In one evening my lab went from 98 to 109 public repositories. Most of that came from Devin Automations and Dynamic Workflows running in parallel, and very little from me prompting one thread at a time.</p>
           <div class="post-body">
-            <p>Earlier today the portfolio stood at 98 public repos. By 23:15 GMT it reached 109 public repos (141 total). The shift wasn&#x27;t typing faster—it was moving from single interactive threads to scheduled automations and multi-session workflows that scout opportunities, scaffold repos, and open PRs in parallel.</p>
-            <p>Two automations stood out immediately. A Dynamic Workflow monitoring Omarchy plugin opportunities spun up four brand-new desktop plugins (clipboard guard, display modes, auto-update, and primary mirror) alongside upstream PRs. In parallel, a Devin build-opportunities automation pushed three Devin ecosystem tools: devin-media-mcp, omarchy-devin-hud, and devin-db-prune.</p>
-            <p>I also shipped cloud-consolidator for cloud storage migration, enabled org-wide GitHub Sponsors via sumoward/.github, and merged more than 20 maintenance PRs adding CI workflows, Dependabot configs, release pipelines, and README badges across the lab.</p>
+            <p>At 17:25 this evening I had 98 public repos. By 23:15 GMT I had 109, and 141 in total.</p>
+            <p>I was not typing any faster. What changed is that I moved from single interactive threads to scheduled automations and multi-session workflows, which scout for opportunities, scaffold repos and open PRs in parallel.</p>
+            <p>Two automations did most of the work. A Dynamic Workflow that watches for Omarchy plugin opportunities produced four new desktop plugins (clipboard guard, display modes, auto-update and primary mirror) along with two upstream PRs. A second automation, which looks for things worth building around Devin, pushed three tools: devin-media-mcp, omarchy-devin-hud and devin-db-prune.</p>
+            <p>I also shipped cloud-consolidator for cloud storage migration, enabled GitHub Sponsors across the lab through sumoward/.github, and merged more than 20 maintenance PRs that added CI workflows, Dependabot configs, release pipelines and README badges.</p>
+            <p>Today is also the day I am starting this Build Log, so that new builds, upstream contributions and what I learn from them are written down as they happen.</p>
           </div>
             <div class="post-highlights">
               <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
               <ul>
-                <li>+11 new public repositories shipped between 17:25 and 23:15 GMT.</li>
-                <li>4 new Omarchy plugins + 2 upstream PRs orchestrated via a single Dynamic Workflow.</li>
-                <li>3 new Devin ecosystem tools pushed: devin-media-mcp, omarchy-devin-hud, and devin-db-prune.</li>
-                <li>Starting this live Build Log on sumoward.github.io so insights, new builds, and upstream contributions are shared as they happen.</li>
+                <li>Eleven new public repositories between 17:25 and 23:15 GMT.</li>
+                <li>Four Omarchy plugins and two upstream PRs from a single Dynamic Workflow.</li>
+                <li>This Build Log starts today.</li>
               </ul>
             </div>
             <div class="post-links">

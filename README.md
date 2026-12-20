@@ -36,7 +36,8 @@ python3 -m http.server 8000
 ## Build Log
 
 Articles are authored in `posts.js` (newest first, first-person singular
-voice). Each article also gets a static, shareable page at
+voice). Start a body string with `## ` to render it as a subheading. Each
+article also gets a static, shareable page at
 `blog/<slug>.html` with its own canonical/Open Graph metadata. After
 editing `posts.js`, regenerate the static pages, RSS feed, sitemap and
 robots.txt with:

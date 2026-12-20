@@ -81,7 +81,13 @@
       .map((post, idx) => {
         const isLatest = activeFilter === "all" && !q && idx === 0;
         const latestBadge = isLatest ? `<span class="featured-badge">Latest</span>` : "";
-        const paragraphs = post.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        const paragraphs = post.body
+          .map((p) =>
+            p.startsWith("## ")
+              ? `<h3 class="post-subhead">${escapeHtml(p.slice(3))}</h3>`
+              : `<p>${escapeHtml(p)}</p>`
+          )
+          .join("");
         const highlights =
           post.highlights && post.highlights.length > 0
             ? `<div class="post-highlights">

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devin So Far: What I Use It For and What I Think — Brian Ward (sumoward)</title>
+  <meta name="description" content="Eleven days of heavy use, written down in one place: what I have used Devin for, what it does well, where it has slowed me down, and the rules I now work by.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/devin-so-far-what-i-use-it-for-and-what-i-think.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/devin-so-far-what-i-use-it-for-and-what-i-think.html">
+  <meta property="og:title" content="Devin So Far: What I Use It For and What I Think">
+  <meta property="og:description" content="Eleven days of heavy use, written down in one place: what I have used Devin for, what it does well, where it has slowed me down, and the rules I now work by.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-20T23:10:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Devin So Far: What I Use It For and What I Think">
+  <meta name="twitter:description" content="Eleven days of heavy use, written down in one place: what I have used Devin for, what it does well, where it has slowed me down, and the rules I now work by.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Devin So Far: What I Use It For and What I Think",
+  "description": "Eleven days of heavy use, written down in one place: what I have used Devin for, what it does well, where it has slowed me down, and the rules I now work by.",
+  "datePublished": "2026-12-20T23:10:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/devin-so-far-what-i-use-it-for-and-what-i-think.html",
+  "url": "https://sumoward.github.io/blog/devin-so-far-what-i-use-it-for-and-what-i-think.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-20T23:10:00Z">2026-12-20 23:10 GMT</time>
+              <span class="project-surface">Reflections · UX &amp; Friction</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/devin-so-far-what-i-use-it-for-and-what-i-think.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Devin So Far: What I Use It For and What I Think</h1>
+          <p class="post-summary">Eleven days of heavy use, written down in one place: what I have used Devin for, what it does well, where it has slowed me down, and the rules I now work by.</p>
+          <div class="post-body">
+            <p>I have been using Devin heavily since 10 December. My feedback so far is scattered across several posts and a running log of friction that I keep for the Devin team. This post gathers it in one place: what I have used it for, what I think of it, and where it has cost me time.</p>
+            <h2 class="post-subhead">What I have used it for</h2>
+            <p>Most of it is software. Devin modernised my old repositories, built more than 60 small learn-* repos in different languages, and grew an egg timer for Chrome into a family of 14 repos across web, phone, watch, desktop and hardware. It built Chrome extensions, Omarchy desktop plugins and Android apps, and it opened pull requests on other people&#x27;s projects where I found a bug worth fixing.</p>
+            <p>Some of it is not software at all. With Google Docs and Drive connected, it drafts emails and packages documents in the same place as the code. And one persistent bot, Paul, is the hub I talk to for nearly everything.</p>
+            <h2 class="post-subhead">What it does well</h2>
+            <p>Whole tasks come back as pull requests. I give it a repository and a well-scoped ticket, and what returns is a diff I can review. I do not get a chat to dig through.</p>
+            <p>It runs in parallel. Several sessions move at once, and on one evening scheduled automations and a Dynamic Workflow took my public repos from 98 to 109.</p>
+            <p>I can talk to it. Thinking out loud and steering by voice suits how I work, when it hears me properly.</p>
+            <p>Its code review is pedantic, which I mean as praise. It caught an Android release workflow that signed with a fresh debug key on every run, which would have had published updates rejected.</p>
+            <h2 class="post-subhead">Where it has slowed me down</h2>
+            <p>Approvals are the biggest cost. Submitting one browser extension through Chrome on my own computer took about 35 approvals over about six hours, and the connection to my machine dropped four times. For days, every new repository needed its own request, until I suggested creating them all in one go.</p>
+            <p>Some doors stay shut. Devin&#x27;s GitHub app cannot unarchive a repository, so 27 archived repos blocked a job I had asked for, and the one-click fix I approved turned into a command for me to run. A Dropbox sign-in failed three times without showing me an error. Devin cannot change its own billing. Preview apps need a Devin sign-in, so I cannot share one with someone outside.</p>
+            <p>Keeping track is hard. With dozens of threads I lose sight of where things stand, and more than once I have had to ask what was waiting on me. I want sessions grouped into projects that I can see.</p>
+            <p>Voice is not finished. Sentences reach the bot cut off, and a &quot;30 seconds&quot; that was heard as &quot;ten minutes&quot; started work on the wrong scale.</p>
+            <p>Mobile is the weak spot. On my phone the cards for signing in or creating a repo would not load, and I had to switch to the browser.</p>
+            <p>Bots are priced out of the middle. For an individual they need Max at $200 a month, and I review every month whether that earns its place.</p>
+            <h2 class="post-subhead">The rules I now work by</h2>
+            <p>Scope the ticket tightly. Batch the approvals. Check that the data can be reached before building on it: I retired a book finder because the Amazon data it depended on was never open to me. Ask for evidence before accepting that something is done. Steer through the one bot, because decisions I made in side sessions got lost.</p>
+            <p>My test for any subscription is what it shipped, what it saved, and whether I would notice if it vanished. Devin has shipped a great deal and I would notice. Whether it has saved enough to justify Max is the question I am keeping for the audit in February, and the answer will depend a good deal on how often I am still pressing Allow.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Used for: repo modernisation, 60+ language repos, the egg timer family, Chrome extensions, Omarchy plugins, Android apps, upstream PRs, and email and document work.</li>
+                <li>Best at: whole tasks returned as reviewable PRs, parallel sessions and automations, and pedantic code review.</li>
+                <li>Worst friction: approval volume, permissions it cannot be granted, tracking many threads, unfinished voice, and mobile.</li>
+                <li>Bots need Max at $200 a month for an individual; a mid-tier plan with Bots is still my pricing wish.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://sumoward.github.io/blog/mid-flight-reflections-bots-pricing-and-tracking-threads.html" target="_blank" rel="noopener noreferrer">Mid-Flight Reflections &#8599;</a>
+              <a class="post-link-pill" href="https://sumoward.github.io/blog/crossing-surfaces-chrome-omarchy-android-and-permissions.html" target="_blank" rel="noopener noreferrer">Crossing Surfaces &#8599;</a>
+              <a class="post-link-pill" href="https://sumoward.github.io/blog/a-value-path-through-ai-tooling-without-paying-top-tier-everywhere.html" target="_blank" rel="noopener noreferrer">A Value Path Through AI Tooling &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="shared-space-for-my-ais-work-in-progress.html">Older: A Shared Space for My AIs, Still a Work in Progress &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
