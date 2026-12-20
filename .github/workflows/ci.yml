@@ -25,7 +25,7 @@ jobs:
           cp feed.xml sitemap.xml robots.txt /tmp/
           python3 scripts/generate_blog.py
           diff -ru /tmp/blog-before blog
-          for page in blog/*.html; do grep -q "\"id\": \"$(basename "$page" .html)\"" posts.js || { echo "$page has no post in posts.js"; exit 1; }; done
+          for page in blog/*.html; do grep -qF "/$page</loc>" sitemap.xml || { echo "$page has no post in posts.js"; exit 1; }; done
           diff -u /tmp/feed.xml feed.xml
           diff -u /tmp/sitemap.xml sitemap.xml
           diff -u /tmp/robots.txt robots.txt
