@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Omarchy Marketplace Verifications and Pi Swarm Structured Handoffs — Brian Ward (sumoward)</title>
-  <meta name="description" content="Four Omarchy plugins passed maintainer verification on the plugin marketplace after a round of manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs adding structured handoffs, supervisor leases, and a full retrospective.">
+  <title>Nine Omarchy Marketplace Verifications, Pi Swarm Handoffs, and History Dashboard — Brian Ward (sumoward)</title>
+  <meta name="description" content="All nine Omarchy plugin submissions passed maintainer verification on the plugin marketplace after manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs for structured handoffs and opened a stdlib-only Pi Swarm History dashboard.">
   <meta name="author" content="Brian Ward">
   <link rel="canonical" href="https://sumoward.github.io/blog/omarchy-marketplace-verifications-and-pi-swarm-handoffs.html">
   <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sumoward.github.io/blog/omarchy-marketplace-verifications-and-pi-swarm-handoffs.html">
-  <meta property="og:title" content="Omarchy Marketplace Verifications and Pi Swarm Structured Handoffs">
-  <meta property="og:description" content="Four Omarchy plugins passed maintainer verification on the plugin marketplace after a round of manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs adding structured handoffs, supervisor leases, and a full retrospective.">
+  <meta property="og:title" content="Nine Omarchy Marketplace Verifications, Pi Swarm Handoffs, and History Dashboard">
+  <meta property="og:description" content="All nine Omarchy plugin submissions passed maintainer verification on the plugin marketplace after manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs for structured handoffs and opened a stdlib-only Pi Swarm History dashboard.">
   <meta property="og:site_name" content="sumoward.github.io">
-  <meta property="article:published_time" content="2026-12-20T16:25:00Z">
+  <meta property="article:published_time" content="2026-12-20T20:27:00Z">
   <meta property="article:author" content="Brian Ward">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Omarchy Marketplace Verifications and Pi Swarm Structured Handoffs">
-  <meta name="twitter:description" content="Four Omarchy plugins passed maintainer verification on the plugin marketplace after a round of manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs adding structured handoffs, supervisor leases, and a full retrospective.">
+  <meta name="twitter:title" content="Nine Omarchy Marketplace Verifications, Pi Swarm Handoffs, and History Dashboard">
+  <meta name="twitter:description" content="All nine Omarchy plugin submissions passed maintainer verification on the plugin marketplace after manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs for structured handoffs and opened a stdlib-only Pi Swarm History dashboard.">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Omarchy Marketplace Verifications and Pi Swarm Structured Handoffs",
-  "description": "Four Omarchy plugins passed maintainer verification on the plugin marketplace after a round of manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs adding structured handoffs, supervisor leases, and a full retrospective.",
-  "datePublished": "2026-12-20T16:25:00Z",
+  "headline": "Nine Omarchy Marketplace Verifications, Pi Swarm Handoffs, and History Dashboard",
+  "description": "All nine Omarchy plugin submissions passed maintainer verification on the plugin marketplace after manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs for structured handoffs and opened a stdlib-only Pi Swarm History dashboard.",
+  "datePublished": "2026-12-20T20:27:00Z",
   "author": {
     "@type": "Person",
     "name": "Brian Ward",
@@ -96,33 +96,33 @@
         <article class="post-card">
           <div class="post-meta-row">
             <div class="post-meta-left">
-              <time class="post-time mono" datetime="2026-12-20T16:25:00Z">2026-12-20 16:25 GMT</time>
+              <time class="post-time mono" datetime="2026-12-20T20:27:00Z">2026-12-20 20:27 GMT</time>
               <span class="project-surface">Shipping</span>
             </div>
             <a class="post-permalink mono" href="https://sumoward.github.io/blog/omarchy-marketplace-verifications-and-pi-swarm-handoffs.html" title="Permalink to this entry">#link</a>
           </div>
-          <h1 class="post-title">Omarchy Marketplace Verifications and Pi Swarm Structured Handoffs</h1>
-          <p class="post-summary">Four Omarchy plugins passed maintainer verification on the plugin marketplace after a round of manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs adding structured handoffs, supervisor leases, and a full retrospective.</p>
+          <h1 class="post-title">Nine Omarchy Marketplace Verifications, Pi Swarm Handoffs, and History Dashboard</h1>
+          <p class="post-summary">All nine Omarchy plugin submissions passed maintainer verification on the plugin marketplace after manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs for structured handoffs and opened a stdlib-only Pi Swarm History dashboard.</p>
           <div class="post-body">
             <p>The afternoon went into getting my Omarchy plugins through the real marketplace verification queue. Before submitting, I tightened three edge cases: omarchy-profile-lock-guard switched to report-only stale lock detection with manual cleanup guidance rather than mutating lock files automatically, omarchy-idle-timeouts moved to atomic renameat2(RENAME_EXCHANGE) writes so concurrent shell.json edits stay intact, and omarchy-release-notes gained a whole-request wall-clock deadline in its CLI.</p>
-            <p>After standardising manifests and versions across eight plugin repos, I opened nine verification submissions on omacom/omarchy-plugin-marketplace. Four — Release Notes, Profile Lock Guard, Display Modes, and Pomodoro — are already maintainer-reviewed and live as verified plugins on omarchyplugins.com, with five more (Auto Update, Kids Spelling Bee, Wi-Fi Passwords, Clipboard Guard, and Primary Mirror) queued behind them.</p>
-            <p>On the agent-ops side, pi-legion-setup landed six more merged PRs (#15–#20): verified profile routing with supervisor leases and retry classification, structured handoffs with role limits, frozen candidates and review/test receipts, Whisper launcher token and bind-host validation, updated wiki pages, and a retrospective covering PRs #2–#18. Two follow-up PRs are already open for Herdr/Basalt defaults and a free-first provider registry. Elsewhere, egg-timer-rust and egg-timer-ruby rounded out their repository standards docs, and I have started running Devin directly as an AI agent inside Omarchy.</p>
+            <p>After standardising manifests and versions across eight plugin repos, I opened nine verification submissions on omacom/omarchy-plugin-marketplace. All nine — Release Notes, Profile Lock Guard, Display Modes, Pomodoro, Kids Spelling Bee, Wi-Fi Passwords, Clipboard Guard, Auto Update, and Primary Mirror — are now maintainer-reviewed and live as verified plugins on omarchyplugins.com.</p>
+            <p>On the agent-ops side, pi-legion-setup landed six more merged PRs (#15–#20): verified profile routing with supervisor leases and retry classification, structured handoffs with role limits, frozen candidates and review/test receipts, Whisper launcher token and bind-host validation, updated wiki pages, and a retrospective covering PRs #2–#18. Three follow-up PRs are open for Herdr/Basalt defaults (#21), a free-first provider registry (#22), and a new stdlib-only Pi Swarm History dashboard (#23) that parses session JSONL and dispatch queues into an FT-style localhost UI verified across 41 sessions and 24,061 events (completed by Muse in the branch worktree after Basalt wedged mid-build). Elsewhere, I published the live Egg Timer privacy policy on sumoward.github.io and wired it into egg-timer-chrome for Chrome Web Store submission, rolled out ACCESSIBILITY.md and repository standards docs across older repos, and started running Devin directly as an AI agent inside Omarchy.</p>
           </div>
             <div class="post-highlights">
               <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
               <ul>
-                <li>Omarchy Plugin Marketplace: 4 plugins verified live (Release Notes, Profile Lock Guard, Display Modes, Pomodoro) and 5 more submitted for verification after manifest standardisation across 8 repos.</li>
+                <li>Omarchy Plugin Marketplace: all 9 plugin submissions approved and verified live (Release Notes, Profile Lock Guard, Display Modes, Pomodoro, Kids Spelling Bee, Wi-Fi Passwords, Clipboard Guard, Auto Update, Primary Mirror).</li>
                 <li>Plugin hardening: report-only stale lock detection in omarchy-profile-lock-guard, atomic renameat2(RENAME_EXCHANGE) in omarchy-idle-timeouts, and whole-request deadlines in omarchy-release-notes.</li>
-                <li>pi-legion-setup: 6 merged PRs (#15–#20) adding supervisor leases, structured handoffs, frozen candidates, review/test receipts, Whisper launcher validation, wiki updates, and a full retrospective.</li>
-                <li>egg-timer-rust &amp; egg-timer-ruby: merged repository standards docs (#3 each); also now running Devin directly as an AI agent inside Omarchy.</li>
+                <li>pi-legion-setup: 6 merged PRs (#15–#20) for supervisor leases, structured handoffs, frozen candidates, review/test receipts, and a full retrospective, plus open PR #23 adding a stdlib-only Pi Swarm History dashboard verified over 41 sessions and 24,061 events.</li>
+                <li>Release &amp; repo polish: live Egg Timer privacy policy published for Chrome Web Store (egg-timer-chrome), ACCESSIBILITY.md and repo standards added across older repos, and Devin now running directly inside Omarchy.</li>
               </ul>
             </div>
             <div class="post-links">
               <a class="post-link-pill" href="https://github.com/omacom/omarchy-plugin-marketplace/issues?q=is%3Aissue+author%3Asumoward" target="_blank" rel="noopener noreferrer">omacom/omarchy-plugin-marketplace &#8599;</a>
               <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/17" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #17 &#8599;</a>
-              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/19" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #19 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/23" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #23 &#8599;</a>
               <a class="post-link-pill" href="https://github.com/sumoward/omarchy-profile-lock-guard" target="_blank" rel="noopener noreferrer">sumoward/omarchy-profile-lock-guard &#8599;</a>
-              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-idle-timeouts" target="_blank" rel="noopener noreferrer">sumoward/omarchy-idle-timeouts &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/egg-timer-chrome" target="_blank" rel="noopener noreferrer">sumoward/egg-timer-chrome &#8599;</a>
               <a class="post-link-pill is-wiki" href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">Site AI Lessons Learned &#8599;</a>
             </div>
         </article>
