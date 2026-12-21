@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities — Brian Ward (sumoward)</title>
-  <meta name="description" content="A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.">
+  <meta name="description" content="A heavy day of shipping on three fronts: fourteen merged PRs that turn the local Pi swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for agent transcripts and local MCP setups.">
   <meta name="author" content="Brian Ward">
   <link rel="canonical" href="https://sumoward.github.io/blog/pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools.html">
   <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
@@ -12,20 +12,20 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sumoward.github.io/blog/pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools.html">
   <meta property="og:title" content="Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities">
-  <meta property="og:description" content="A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.">
+  <meta property="og:description" content="A heavy day of shipping on three fronts: fourteen merged PRs that turn the local Pi swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for agent transcripts and local MCP setups.">
   <meta property="og:site_name" content="sumoward.github.io">
   <meta property="article:published_time" content="2026-12-20T12:24:00Z">
   <meta property="article:author" content="Brian Ward">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities">
-  <meta name="twitter:description" content="A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.">
+  <meta name="twitter:description" content="A heavy day of shipping on three fronts: fourteen merged PRs that turn the local Pi swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for agent transcripts and local MCP setups.">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities",
-  "description": "A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new 'egg, exactly.' targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.",
+  "description": "A heavy day of shipping on three fronts: fourteen merged PRs that turn the local Pi swarm into a scheduled, benchmarked harness; eight new 'egg, exactly.' targets with store and package release prep; and two small CLI utilities for agent transcripts and local MCP setups.",
   "datePublished": "2026-12-20T12:24:00Z",
   "author": {
     "@type": "Person",
@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,19 +102,22 @@
             <a class="post-permalink mono" href="https://sumoward.github.io/blog/pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools.html" title="Permalink to this entry">#link</a>
           </div>
           <h1 class="post-title">Pi Swarm Hardening, the Full Egg Timer Ecosystem, and Two Agent Utilities</h1>
-          <p class="post-summary">A heavy shipping stretch across three fronts: fourteen merged PRs turning the local Pi Swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for searching agent transcripts and diagnosing local MCP setups.</p>
+          <p class="post-summary">A heavy day of shipping on three fronts: fourteen merged PRs that turn the local Pi swarm into a scheduled, benchmarked harness; eight new &#x27;egg, exactly.&#x27; targets with store and package release prep; and two small CLI utilities for agent transcripts and local MCP setups.</p>
           <div class="post-body">
-            <p>Most of the last day went into turning pi-legion-setup from an experiment into something I can actually operate without babysitting. Across fourteen merged PRs, the Legion swarm gained a Basalt benchmark harness, a fail-closed local-only mode with backend profile switching, a VRAM scheduler with an observability dashboard, pinned versions with backup/restore scripts, opt-in Mistral API tiers with a daily spend cap, per-task timing and replay, and a CLI command router with a doctor check. Every piece was driven by real friction — cutting backend churn and startup waste mattered more than adding another model.</p>
-            <p>In parallel, the &#x27;egg, exactly.&#x27; side project expanded into a full cross-platform set. New builds landed for VS Code, iOS, Wear OS, hands-free voice, a Slack/Discord chat bot, Raspberry Pi GPIO hardware, a Ruby gem, and a Rust crate, all linked from egg-timer-site alongside shared privacy and support pages. Rather than stopping at prototypes, I also pushed through the unglamorous release prep: Play Store assets and SDK 36 builds for Android and Wear OS (fixing a Wear launch crash along the way), App Store metadata and privacy manifests, deliberate tagged publishing for PyPI, and standard wiki pages across ten repos.</p>
-            <p>Two small agent-ops tools also came out of day-to-day annoyances: agent-transcripts searches Devin CLI and Claude Code transcripts and safely prunes sessions.db, while devin-mcp-doctor checks local MCP OAuth state and plugin secrets before a broken integration wastes an evening. On the learning side, learn-ocaml shipped a MiniML interpreter with tests and CI, and learn-rust and learn-go picked up review fixes and real CI workflows.</p>
+            <p>Most of the last day went into turning pi-legion-setup from an experiment into something I can operate without babysitting. Across fourteen merged PRs the Legion swarm gained a Basalt benchmark harness, a fail-closed local-only mode with backend profile switching, and a VRAM scheduler with an observability dashboard. It also gained pinned versions with backup and restore scripts, opt-in Mistral API tiers with a daily spend cap, per-task timing and replay, and a CLI command router with a doctor check.</p>
+            <p>Every piece was driven by real friction. Cutting backend churn and startup waste mattered more than adding another model. One caveat: the benchmark harness and its gate are merged, but the formal benchmark run is still to do. So far I have one trial run.</p>
+            <p>In parallel, the &#x27;egg, exactly.&#x27; side project grew into a full cross-platform set. New builds landed for VS Code, iOS, Wear OS, hands-free voice, a Slack and Discord chat bot, Raspberry Pi GPIO hardware, a Ruby gem and a Rust crate, all linked from egg-timer-site alongside shared privacy and support pages.</p>
+            <p>I did not stop at prototypes. I also pushed through the release preparation: Play Store assets and SDK 36 builds for Android and Wear OS (fixing a Wear launch crash along the way), App Store metadata and privacy manifests, deliberate tagged publishing for PyPI, and standard wiki pages across ten repos.</p>
+            <p>Two small tools came out of day-to-day annoyances. agent-transcripts searches Devin CLI and Claude Code transcripts and safely prunes sessions.db. devin-mcp-doctor checks local MCP OAuth state and plugin secrets before a broken integration wastes an evening.</p>
+            <p>On the learning side, learn-ocaml shipped a MiniML interpreter with tests and CI, and learn-rust and learn-go picked up review fixes and real CI workflows.</p>
           </div>
             <div class="post-highlights">
               <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
               <ul>
-                <li>pi-legion-setup: 14 merged PRs covering Basalt benchmarks, VRAM scheduling, fail-closed local mode, opt-in Mistral tiers with daily spend caps, CLI routing, and doctor checks.</li>
-                <li>egg, exactly.: shipped VS Code, iOS, Wear OS, voice, chat bot, Raspberry Pi hardware, Ruby gem, and Rust crate builds, plus Play Store, App Store, and PyPI release prep.</li>
-                <li>New agent utilities: agent-transcripts (search Devin CLI + Claude Code transcripts, prune sessions.db) and devin-mcp-doctor (local MCP OAuth and plugin secret checks).</li>
-                <li>Language learning repos: added learn-ocaml (MiniML interpreter with CI) and merged review hardening and CI updates for learn-rust and learn-go.</li>
+                <li>pi-legion-setup: 14 merged PRs, from Basalt benchmarks and VRAM scheduling to spend caps and doctor checks.</li>
+                <li>egg, exactly.: eight new targets, plus Play Store, App Store and PyPI release prep.</li>
+                <li>Two agent utilities: agent-transcripts and devin-mcp-doctor.</li>
+                <li>Still to do: the formal Basalt benchmark run.</li>
               </ul>
             </div>
             <div class="post-links">

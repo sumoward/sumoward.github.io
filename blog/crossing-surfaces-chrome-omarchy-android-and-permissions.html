@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crossing Surfaces: Chrome Extensions, Omarchy Rust+QML Plugins, and Permission Friction — Brian Ward (sumoward)</title>
-  <meta name="description" content="Pushing from single-repo prototypes into full multi-surface families—Chrome MV3 extensions, Linux desktop plugins, native Android apps, and deliberate language labs—while noting where mobile and permissions add friction.">
+  <meta name="description" content="Two days of building across Chrome extensions, Omarchy desktop plugins, Android apps and language labs, and the two places where Devin slowed me down: permission prompts and the lack of an Android app.">
   <meta name="author" content="Brian Ward">
   <link rel="canonical" href="https://sumoward.github.io/blog/crossing-surfaces-chrome-omarchy-android-and-permissions.html">
   <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
@@ -12,20 +12,20 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sumoward.github.io/blog/crossing-surfaces-chrome-omarchy-android-and-permissions.html">
   <meta property="og:title" content="Crossing Surfaces: Chrome Extensions, Omarchy Rust+QML Plugins, and Permission Friction">
-  <meta property="og:description" content="Pushing from single-repo prototypes into full multi-surface families—Chrome MV3 extensions, Linux desktop plugins, native Android apps, and deliberate language labs—while noting where mobile and permissions add friction.">
+  <meta property="og:description" content="Two days of building across Chrome extensions, Omarchy desktop plugins, Android apps and language labs, and the two places where Devin slowed me down: permission prompts and the lack of an Android app.">
   <meta property="og:site_name" content="sumoward.github.io">
   <meta property="article:published_time" content="2026-12-12T16:00:00Z">
   <meta property="article:author" content="Brian Ward">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Crossing Surfaces: Chrome Extensions, Omarchy Rust+QML Plugins, and Permission Friction">
-  <meta name="twitter:description" content="Pushing from single-repo prototypes into full multi-surface families—Chrome MV3 extensions, Linux desktop plugins, native Android apps, and deliberate language labs—while noting where mobile and permissions add friction.">
+  <meta name="twitter:description" content="Two days of building across Chrome extensions, Omarchy desktop plugins, Android apps and language labs, and the two places where Devin slowed me down: permission prompts and the lack of an Android app.">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Crossing Surfaces: Chrome Extensions, Omarchy Rust+QML Plugins, and Permission Friction",
-  "description": "Pushing from single-repo prototypes into full multi-surface families—Chrome MV3 extensions, Linux desktop plugins, native Android apps, and deliberate language labs—while noting where mobile and permissions add friction.",
+  "description": "Two days of building across Chrome extensions, Omarchy desktop plugins, Android apps and language labs, and the two places where Devin slowed me down: permission prompts and the lack of an Android app.",
   "datePublished": "2026-12-12T16:00:00Z",
   "author": {
     "@type": "Person",
@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,19 +102,20 @@
             <a class="post-permalink mono" href="https://sumoward.github.io/blog/crossing-surfaces-chrome-omarchy-android-and-permissions.html" title="Permalink to this entry">#link</a>
           </div>
           <h1 class="post-title">Crossing Surfaces: Chrome Extensions, Omarchy Rust+QML Plugins, and Permission Friction</h1>
-          <p class="post-summary">Pushing from single-repo prototypes into full multi-surface families—Chrome MV3 extensions, Linux desktop plugins, native Android apps, and deliberate language labs—while noting where mobile and permissions add friction.</p>
+          <p class="post-summary">Two days of building across Chrome extensions, Omarchy desktop plugins, Android apps and language labs, and the two places where Devin slowed me down: permission prompts and the lack of an Android app.</p>
           <div class="post-body">
-            <p>Working alongside coding agents lowers the activation energy for jumping across completely different stacks in the same afternoon. Over the last couple of days I shipped submit-ready Chrome Manifest V3 extensions (byok-text-fixer, ai-quota-dashboard, selpop, fitlimit, key-promoter-web), Omarchy Quattro desktop plugins in Rust and QML (meeting HUD, kids routine board, phonics spelling bee, Pomodoro), and guided language showcases in C, C++, and Elixir.</p>
-            <p>On my laptop, Devin feels very powerful—especially paired with other local tools I enjoy like Muse and Antigravity. Two practical friction points stood out, though: first, I end up relying on the bypass permissions setting quite a bit because stricter modes prompt for too much manual interaction, especially during PowerShell coding workflows.</p>
-            <p>Second, I really miss having a native Devin Android app. On the laptop the workflow flies; away from the desk on Android, I feel stranded.</p>
+            <p>With coding agents beside me I can move between completely different stacks in the same afternoon. Over the last couple of days I shipped five new Chrome Manifest V3 extensions, each ready for store submission: byok-text-fixer, ai-quota-dashboard, selpop, fitlimit and key-promoter-web. With the egg timer extension that makes six.</p>
+            <p>On the Linux desktop I built four Omarchy Quattro plugins in Rust and QML: a meeting HUD, a kids&#x27; routine board, a phonics spelling bee and a Pomodoro timer. Native Android apps for the bill splitter, the grocery list and the egg timer are under way in their own repos, and I added guided language showcases in C, C++ and Elixir. Every showcase repo pairs working code with a wiki and an AI Lessons Learned page.</p>
+            <p>On my laptop Devin is powerful, especially alongside the other tools I enjoy using there, Muse and Antigravity. Two things got in the way.</p>
+            <p>The first is permissions. The stricter modes stop to ask so often, particularly in PowerShell work, that I end up relying on the bypass permissions setting quite a bit.</p>
+            <p>The second is mobile. There is no native Devin Android app, and I miss one. At the laptop the work moves quickly. Away from the desk, on my phone, I am stranded.</p>
           </div>
             <div class="post-highlights">
               <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
               <ul>
-                <li>Shipped 6 Chrome MV3 extensions, 4 Omarchy Quattro plugins, and guided learn-c / learn-cpp / learn-elixir repos.</li>
-                <li>Every showcase repo now pairs working code with a GitHub Wiki and an AI Lessons Learned page.</li>
-                <li>Friction: stricter permission modes ask too often during PowerShell/coding loops, pushing me toward bypass permissions.</li>
-                <li>Top mobile request: a native Devin Android app to match the power of the laptop experience.</li>
+                <li>Six Chrome MV3 extensions, four Omarchy Quattro plugins, and guided learn-c, learn-cpp and learn-elixir repos.</li>
+                <li>Friction: stricter permission modes prompt too often, which pushes me towards bypass permissions.</li>
+                <li>Top mobile request: a native Devin Android app.</li>
               </ul>
             </div>
             <div class="post-links">

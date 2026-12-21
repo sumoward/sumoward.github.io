@@ -2,7 +2,7 @@
 """Generate static blog article pages, RSS feed, sitemap and robots.txt.
 
 Authoring flow stays the same: edit posts.js (newest first, first-person
-singular voice), then run:
+singular voice; a body string starting with "## " is a subheading), then run:
 
     python3 scripts/generate_blog.py
 
@@ -43,13 +43,24 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+def render_body(post, heading="h2"):
+    """Body strings starting with "## " render as subheadings, the rest as paragraphs."""
+    parts = []
+    for p in post["body"]:
+        if p.startswith("## "):
+            parts.append(f'<{heading} class="post-subhead">{esc(p[3:])}</{heading}>')
+        else:
+            parts.append(f"<p>{esc(p)}</p>")
+    return parts
+
+
 def article_url(post):
     return f"{SITE}/blog/{post['id']}.html"
 
 
 def render_article(post, prev_post, next_post):
     url = article_url(post)
-    paragraphs = "\n".join(f"            <p>{esc(p)}</p>" for p in post["body"])
+    paragraphs = "\n".join(f"            {part}" for part in render_body(post))
     highlights = ""
     if post.get("highlights"):
         items = "\n".join(f"                <li>{esc(h)}</li>" for h in post["highlights"])
@@ -153,7 +164,7 @@ def render_article(post, prev_post, next_post):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -223,7 +234,7 @@ def render_feed(posts):
     for post in posts:
         url = article_url(post)
         published = datetime.fromisoformat(post["isoDate"].replace("Z", "+00:00"))
-        body_html = "".join(f"<p>{esc(p)}</p>" for p in post["body"])
+        body_html = "".join(render_body(post, "h3"))
         items.append(f"""    <item>
       <title>{esc(post['title'])}</title>
       <link>{url}</link>

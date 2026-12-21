@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spot Ghost Buses Beta PWA, Seven Pi Swarm Merges, and Build Log Audit — Brian Ward (sumoward)</title>
+  <meta name="description" content="Turned Spot Ghost Buses from a local prototype into a launchable Cloudflare Workers + D1 PWA beta with a two-field mobile home screen, cleared seven queued PRs in pi-legion-setup (including CLI proxy routing, the Omarchy bar widget, and Eval v2), merged a full editorial audit across all 20 Build Log posts, and finished publishing live wikis across all 14 Egg Timer repos.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/spot-ghost-buses-beta-pi-swarm-queue-clear-and-blog-audit.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/spot-ghost-buses-beta-pi-swarm-queue-clear-and-blog-audit.html">
+  <meta property="og:title" content="Spot Ghost Buses Beta PWA, Seven Pi Swarm Merges, and Build Log Audit">
+  <meta property="og:description" content="Turned Spot Ghost Buses from a local prototype into a launchable Cloudflare Workers + D1 PWA beta with a two-field mobile home screen, cleared seven queued PRs in pi-legion-setup (including CLI proxy routing, the Omarchy bar widget, and Eval v2), merged a full editorial audit across all 20 Build Log posts, and finished publishing live wikis across all 14 Egg Timer repos.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-21T20:25:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Spot Ghost Buses Beta PWA, Seven Pi Swarm Merges, and Build Log Audit">
+  <meta name="twitter:description" content="Turned Spot Ghost Buses from a local prototype into a launchable Cloudflare Workers + D1 PWA beta with a two-field mobile home screen, cleared seven queued PRs in pi-legion-setup (including CLI proxy routing, the Omarchy bar widget, and Eval v2), merged a full editorial audit across all 20 Build Log posts, and finished publishing live wikis across all 14 Egg Timer repos.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Spot Ghost Buses Beta PWA, Seven Pi Swarm Merges, and Build Log Audit",
+  "description": "Turned Spot Ghost Buses from a local prototype into a launchable Cloudflare Workers + D1 PWA beta with a two-field mobile home screen, cleared seven queued PRs in pi-legion-setup (including CLI proxy routing, the Omarchy bar widget, and Eval v2), merged a full editorial audit across all 20 Build Log posts, and finished publishing live wikis across all 14 Egg Timer repos.",
+  "datePublished": "2026-12-21T20:25:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/spot-ghost-buses-beta-pi-swarm-queue-clear-and-blog-audit.html",
+  "url": "https://sumoward.github.io/blog/spot-ghost-buses-beta-pi-swarm-queue-clear-and-blog-audit.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-21T20:25:00Z">2026-12-21 20:25 GMT</time>
+              <span class="project-surface">Shipping</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/spot-ghost-buses-beta-pi-swarm-queue-clear-and-blog-audit.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Spot Ghost Buses Beta PWA, Seven Pi Swarm Merges, and Build Log Audit</h1>
+          <p class="post-summary">Turned Spot Ghost Buses from a local prototype into a launchable Cloudflare Workers + D1 PWA beta with a two-field mobile home screen, cleared seven queued PRs in pi-legion-setup (including CLI proxy routing, the Omarchy bar widget, and Eval v2), merged a full editorial audit across all 20 Build Log posts, and finished publishing live wikis across all 14 Egg Timer repos.</p>
+          <div class="post-body">
+            <p>Spot Ghost Buses moved quickly from a static local prototype to a launchable beta across three merged PRs and two follow-up hardening commits in sumoward/spot-ghost-buses. PR #1 replaced the prototype with an installable mobile-first PWA backed by Cloudflare Workers and D1 (migrations/0001_init.sql) designed for €0/month on the free tier, adding report, agent, stats, CSV/JSON export, nearby-stop, and admin moderation endpoints with salted SHA-256 hashes, per-IP rolling-hour rate limits, duplicate-window flagging, optional Turnstile verification, a SUBMISSIONS_PAUSED kill-switch, an offline outbox, 10-second Undo, Vitest coverage, and desktop/mobile browser QA. PR #2 and PR #3 then stripped the home screen down to two fields (bus route and optional stop number with GPS lookup), an automatic timestamp, and one &quot;Ghost bus spotted&quot; button, moving Earlier / Details, Public Tally, My Reports, and Evidence &amp; Privacy into a Menu drawer while allowing route-only, stop-only, or combined reports. Commits 1429025 and 165a67f followed with API/GTFS/Turnstile hardening, a post-submit hourly graph, an admin UI, and a stormy grey-blue stencil theme.</p>
+            <p>In sumoward/pi-legion-setup, I cleared the review queue with seven merged PRs (#21, #22, #24, #30, #31, #32, and #33). PR #30 landed the localhost CLI proxy routing policy layer (swarm-history/cli_proxy.py, 25/25 tests) with fail-closed per-run and per-day budgets, direct fallbacks when the proxy is down, and code-enforced terms checks that block subscription-OAuth proxying. PR #31 merged the strictly read-only Omarchy Quickshell bar widget, Financial Times themed panel, and bin/omarchy-pi-swarm CLI (17/17 tests, with Dell runtime verification still to do). PR #24 and PR #33 (rebased to supersede #25) landed the eval/reliability harness, Basalt baseline benchmark, and Eval v2 with a harder suite, warmup gate, and sandboxed dispatch (36/36 eval tests), alongside Herdr/Basalt fallback docs (#21), the free-first provider registry (#22), and a secret-scan CI fix (#32).</p>
+            <p>On the documentation and site side, sumoward/sumoward.github.io PR #21 merged an editorial audit of all 20 published Build Log posts (consistent first-person singular voice, British spelling, ## subheadings, and CI checks that fail if generated static pages drift from posts.js) alongside a consolidated feedback post, &quot;Devin So Far: What I Use It For and What I Think&quot;. I also published and verified all seven standard GitHub Wiki pages (including AI-Lessons-Learned and custom sidebars, all HTTP 200) on the final six Egg Timer repos (cli, voice, vscode, wear, ruby, and rust) plus an updated learn-typescript wiki, completing the wiki rollout across all 14 Egg Timer repositories.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>spot-ghost-buses #1–#3 + commits 1429025, 165a67f: launchable Cloudflare Workers + D1 PWA beta with offline outbox, 10-second Undo, two-field mobile home screen, Menu drawer, post-submit hourly graph, admin UI, and stormy grey-blue stencil artwork.</li>
+                <li>pi-legion-setup #21, #22, #24, #30–#33 (7 merged PRs): localhost CLI proxy policy layer with terms enforcement (25/25 tests), read-only Omarchy bar widget/panel + CLI (17/17 tests, Dell verification pending), Eval v2 (36/36 tests), free-first provider registry, and Herdr/Basalt fallback docs.</li>
+                <li>sumoward.github.io #21 (merged): editorial pass across all 20 published Build Log posts, ## subheading support, strict CI regeneration checks, and the consolidated &quot;Devin So Far&quot; feedback post.</li>
+                <li>Live GitHub Wikis verified (HTTP 200) on the final six Egg Timer repos (cli, voice, vscode, wear, ruby, rust) and learn-typescript, completing all 14 Egg Timer repositories.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/spot-ghost-buses/pull/3" target="_blank" rel="noopener noreferrer">sumoward/spot-ghost-buses #3 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/30" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #30 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/31" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #31 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/33" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #33 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/sumoward.github.io/pull/21" target="_blank" rel="noopener noreferrer">sumoward/sumoward.github.io #21 &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">Site AI Lessons Learned &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli.html">Older: Pi Swarm Factory Mode, Spot Ghost Buses Prototype, and Ruby Book Bargain CLI &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
