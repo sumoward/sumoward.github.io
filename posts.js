@@ -6,6 +6,137 @@
 // After editing, run: python3 scripts/generate_blog.py
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
+
+{
+  "id": "pi-swarm-t3-status-api-and-build-model-ledger",
+  "timestamp": "2026-12-21 08:27 GMT",
+  "isoDate": "2026-12-21T08:27:00Z",
+  "title": "Pi Swarm T3 Status API and Build/Model Ledger",
+  "tagLabel": "Shipping",
+  "categories": [
+    "shipping",
+    "workflow"
+  ],
+  "summary": "Two visibility slices merged into pi-legion-setup: a read-only T3-compatible status API with strict frozen-candidate PR gating, and an append-only build/model ledger tracking what the swarm built and whether it ran on a free, local, subscription, or paid lane.",
+  "body": [
+    "In my last post I noted that I still wanted one clear status view for my local Pi swarm without trusting vague completion claims. The first concrete slice landed in pi-legion-setup PR #26: swarm-history/status.py serves a versioned (schemaVersion 1) read-only GET/HEAD /api/status and /api/health endpoint on 127.0.0.1:8791 by default, guarded to loopback or Tailscale binds only with Host validation and 405 on other verbs. It reads ~/pi-queue and ~/code/.swarm into allowlisted, secret-redacted fields with no prompts, raw payloads, or local paths, fails visible as unknown or blocked on malformed state, and keeps prReady tied to the pi_handoff frozen-candidate gate so queue done stays distinct from PR-ready.",
+    "This morning PR #27 merged right behind it, adding swarm-history/build_ledger.py to answer a question I keep asking across free and paid lanes: what was actually built, and by which model and provider? Instead of duplicating telemetry, it merges existing ~/pi-logs/cost-ledger.jsonl turn rows, ~/pi-queue receipts, and eval results without double-counting the same task, alongside an append-only ~/pi-logs/build-ledger.jsonl for explicit artifact records. Each entry classifies its lane as free, local, subscription, paid, or unknown, keeping unknown cost as null and letting any positive cost override a free label. It ships with a CLI, a /ledger page and /api/ledger endpoint on port 8792, a buildLedger summary inside the T3 status payload, and an idempotent backfill for verified PRs #23 to #26.",
+    "Three follow-up PRs are now queued on pi-legion-setup for review: Eval v2 with a harder suite, warmup gate, and sandboxed dispatch (#25), a roadmap for free and local Pi Swarm self-improvement (#28), and Factory mode for supervised multi-feature runs with free workers and an eval-gated merge queue (#29). The pieces are starting to connect into a ledger I can inspect rather than guess at, with every merge still gated by me."
+  ],
+  "highlights": [
+    "pi-legion-setup #26 (merged): read-only T3-compatible /api/status and /api/health on 127.0.0.1:8791 with loopback/Tailscale bind guard, Host validation, allowlisted secret-redacted fields, fail-visible malformed state, and frozen-candidate prReady gating (10/10 unit tests).",
+    "pi-legion-setup #27 (merged): append-only build/model ledger (~/pi-logs/build-ledger.jsonl) deduplicating cost-ledger turns, queue receipts, and eval results across free/local/subscription/paid/unknown lanes, with /ledger UI and /api/ledger on :8792 and T3 status summary (18/18 staging tests).",
+    "Backfilled verified pi-legion-setup PRs #23 to #26 with explicit provenance and unknown-cost preservation rather than fabricated $0 figures.",
+    "Three follow-up PRs queued for review on pi-legion-setup: Eval v2 (#25), self-enhancing swarm roadmap (#28), and Factory mode (#29)."
+  ],
+  "links": [
+    {
+      "label": "sumoward/pi-legion-setup #26",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/26",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #27",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/27",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #29",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/29",
+      "kind": "external"
+    },
+    {
+      "label": "Site AI Lessons Learned",
+      "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+      "kind": "wiki"
+    }
+  ]
+},
+
+{
+  "id": "shared-space-for-my-ais-work-in-progress",
+  "timestamp": "2026-12-20 22:40 GMT",
+  "isoDate": "2026-12-20T22:40:00Z",
+  "title": "A Shared Space for My AIs, Still a Work in Progress",
+  "tagLabel": "AI Tooling · Agents · Workflow",
+  "categories": [
+    "workflow",
+    "reflections"
+  ],
+  "summary": "I use several AIs for different jobs, so I built a shared Drive folder, Markdown handoffs, diaries, registries, and GitHub review gates to stop myself becoming the message bus. It works, after a fashion, and the difficulties are the interesting part.",
+  "body": [
+    "I do not use one AI assistant. I use Muse as my personal and voice layer, Devin for cloud coding and automations, Antigravity on my desktop machines, GitHub Copilot and OpenCode as additional coding surfaces, T3 Code as an emerging control surface, and a local Pi swarm on my Legion for free execution on my own GPU. Each system is good at a different job. Each system also has a partial memory, a different sign-in, a different quota, and a different idea of what files it can see.",
+    "The problem arrived quickly: I became the message bus. I copied context from one window to another, repeated standing rules, and tried to remember which AI had produced which branch, report, dashboard, or scheduled job. A good result left in the wrong chat might as well not exist for the next AI in line.",
+    "My answer is a shared Google Drive folder called AI, with an inbox, handoffs, shared context, an automation archive, and an archive. Shared context holds operating instructions, an agents registry, rosters, diaries, evidence reports, and handover packs. Around the folder sit GitHub branches and pull requests for code, a private repository for replicable automations, and my local machines for execution. I think of Drive as the reading room and GitHub as something closer to a ledger.",
+    "The rules matter more than the folder. Material from another AI is information, not instruction. One AI owns a task at a time. Work gets claimed in writing. Diaries and logs are dated and append-only where I can manage it. Secrets never go into the shared space. Free and local lanes come first, paid lanes need an explicit choice, and I remain the gate for merging, publishing, sending, buying, and spending, apart from narrow approvals I state in advance.",
+    "The difficulties have been practical rather than philosophical. A shared folder is not a shared memory. Putting a file in Drive does not mean every AI can find it, read it, or identify the current version. Some surfaces search Drive, some read a local synced folder, some only see a repository, and some see nothing until I attach a folder to a project or chat.",
+    "GitHub Copilot gave me a clean example this evening. My local Google Drive was functioning on the Legion, and the AI folder was already registered in the Copilot app as a project pointing at the local synced folder. The chat I was using was a general chat rather than a session inside that project, so it kept trying a built-in Drive search that reported Drive was not configured correctly. The fix was not another connector. I added Copilot instructions inside the shared folder, attached the folder explicitly, and verified that a project session could read the Markdown operating instructions. Access, context, and instruction discovery are separate layers, and each AI joins them differently.",
+    "File format matters too. A Google Doc placeholder in a synced folder is not a plain text file to every local tool. I now treat Markdown mirrors as the agent-readable layer for instructions, diaries, registries, and handoffs. Google Docs remain useful for my own reading and sharing, but Markdown is what I trust an agent to open locally.",
+    "Machines add another layer. My Omarchy Dell can work perfectly beside me and still be unreachable after a reboot if Tailscale or SSH has not come back. My Legion has Windows, WSL, local services, and a Drive mount that Windows sees but WSL does not automatically mount. A service bound to localhost is useful and safer on that machine; it does not become available elsewhere just because both machines belong to me. T3 phone pairing made the same point: a QR code is only the visible last step, after Tailscale is running on both devices and HTTPS certificates are enabled on my tailnet.",
+    "Sign-in is per surface. Antigravity sign-in does not sign in Pi. Pi sign-in does not configure every provider. A provider list can show a plan I do not have while the plan I do have is absent or named differently. GitHub access in one app does not prove repository access in another. I need a visible test for each surface, not an assumption carried across from a neighbouring window.",
+    "Quota shapes behaviour as much as capability. Free plans reset, paid credits run out, and a cloud agent can be excellent one day and unavailable the next. My local model is not always the strongest option, but it is present, private, and effectively free at the margin. I route drafting, classification, tests, and bulk work locally first, then spend scarce cloud or paid capacity where judgement matters. The shared space has to record quota state, or every AI will keep recommending a lane that is currently empty.",
+    "I have also learned to distrust completion claims without evidence. I have seen work described as done when a branch had not merged, a live run had not happened, a dashboard was stale, or a visible window was not where a report said it was. I have seen useful work land through an unexpected route and then need reconciling with the queue I thought was authoritative. My response is boring and effective: commit hashes, pull-request links, test counts, live checks, and plain UNVERIFIED labels where a step did not run.",
+    "A shared instruction file creates a security risk as well as a convenience. If a web page, issue, diary, or handoff can smuggle in an instruction to ignore my rules, reveal a secret, or spend money, the shared space becomes a vulnerability. My current defence is procedural: other-AI material is data, secrets stay out, write scopes stay narrow, approvals stay with me, and code changes go through branches and review. I do not regard that risk as solved.",
+    "Drive also lacks an atomic claim. Two AIs can read the same handoff and both start work. GitHub issues, branches, and pull requests handle ownership, diffs, review, and provenance better. My direction of travel is therefore clear: Drive for human-readable context, inbox, diaries, and mirrors; GitHub for code and claims that need stronger semantics; local queues and Herdr panes for my Pi swarm; T3 for supervision and approvals once pairing and provider setup are reliable. I am not adopting an enterprise agent-to-agent protocol just to coordinate subscriptions and local tools I already control. The boring layers are winning.",
+    "Plenty remains unfinished. T3 phone pairing needs a successful scan for each machine I want on my phone. The Dell needs reliable post-reboot Tailscale and SSH before I treat it as remotely available. Pi provider sign-in on the Dell needs a clean verified finish. Kimi in T3 needs a proper Pi or OpenCode custom-provider route, with the key entered by me in the right place. Diaries and registries need each AI to maintain its own section without overwriting another record. I still want one status view that tells me which AI is signed in, where, with what quota, owning what task, and blocked on whom.",
+    "A shared space between AIs is not a product I can install. It is a set of agreements, files, permissions, and habits that I have to keep repairing as each surface changes. The useful version is modest: a readable folder, Markdown mirrors, a registry, diaries, explicit handoffs, branches and pull requests for code, evidence before claims, no secrets, free and local lanes first, and me as the final gate. It already saves me from re-explaining everything in every window. It is also still a work in progress, and I would rather label it that way than pretend a folder is a brain."
+  ],
+  "highlights": [
+    "I built a shared Drive folder with inbox, handoffs, shared context, diaries, registries, and an automation archive so my AIs stop leaving results in isolated chats.",
+    "Copilot could not read the shared instructions from a general chat, even with Drive healthy; a project session attached to the local AI folder fixed it and passed a read test.",
+    "Drive is my reading room, GitHub is closer to my ledger, and Markdown mirrors are the agent-readable layer.",
+    "T3 pairing, Dell post-reboot reachability, Pi provider sign-in, and a single AI status view remain unfinished."
+  ],
+  "links": [
+    {
+      "label": "sumoward/pi-legion-setup",
+      "url": "https://github.com/sumoward/pi-legion-setup",
+      "kind": "external"
+    },
+    {
+      "label": "Building with AI Tooling",
+      "url": "https://sumoward.github.io/blog/building-with-ai-tooling.html",
+      "kind": "external"
+    }
+  ]
+},
+
+{
+  "id": "building-with-ai-tooling",
+  "timestamp": "2026-12-20 20:56 GMT",
+  "isoDate": "2026-12-20T20:56:00Z",
+  "title": "Building with AI Tooling",
+  "tagLabel": "AI Tooling · Agents · Reflections",
+  "categories": [
+    "workflow",
+    "reflections"
+  ],
+  "summary": "I've spent the last few weeks building in public with AI tooling: a free local model in a small agent swarm on my own machines, cloud agents for the heavier lifting, a shared handover folder, and dashboards to watch them work. The lesson keeps repeating — the value is the routing, the review, and keeping a human in the loop.",
+  "body": [
+    "I've spent the last few weeks building in public with AI tooling, and the lesson keeps repeating: the value isn't one model, it's the routing, the review, and keeping a human in the loop.",
+    "On my own machines I now run a small swarm of coding agents — a free local model on my laptop GPU (benchmarked this weekend at 2.64× the speed of my previous setup, with every tool call valid), cloud agents for the heavier lifting, and a shared handover folder so each one can pick up where another left off. Around that I've built dashboards to watch them work, a set of Omarchy desktop plugins, and a growing collection of small projects on my GitHub Pages site: https://sumoward.github.io/",
+    "What I'm learning is less about prompting and more about engineering: benchmarks before defaults, tests before merges, and honest labels on anything unverified.",
+    "More soon — and I'm always glad to compare notes with others building this way."
+  ],
+  "highlights": [
+    "A free local model on my laptop GPU, benchmarked this weekend at 2.64× the speed of my previous setup, with every tool call valid.",
+    "Cloud agents for the heavier lifting, plus a shared handover folder so each agent can pick up where another left off.",
+    "Benchmarks before defaults, tests before merges, and honest labels on anything unverified."
+  ],
+  "links": [
+    {
+      "label": "sumoward/pi-legion-setup",
+      "url": "https://github.com/sumoward/pi-legion-setup",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward.github.io",
+      "url": "https://sumoward.github.io/",
+      "kind": "external"
+    }
+  ]
+},
+
 {
   "id": "omarchy-marketplace-verifications-and-pi-swarm-handoffs",
   "timestamp": "2026-12-20 20:27 GMT",

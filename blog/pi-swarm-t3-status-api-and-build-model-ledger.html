@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pi Swarm T3 Status API and Build/Model Ledger — Brian Ward (sumoward)</title>
+  <meta name="description" content="Two visibility slices merged into pi-legion-setup: a read-only T3-compatible status API with strict frozen-candidate PR gating, and an append-only build/model ledger tracking what the swarm built and whether it ran on a free, local, subscription, or paid lane.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/pi-swarm-t3-status-api-and-build-model-ledger.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/pi-swarm-t3-status-api-and-build-model-ledger.html">
+  <meta property="og:title" content="Pi Swarm T3 Status API and Build/Model Ledger">
+  <meta property="og:description" content="Two visibility slices merged into pi-legion-setup: a read-only T3-compatible status API with strict frozen-candidate PR gating, and an append-only build/model ledger tracking what the swarm built and whether it ran on a free, local, subscription, or paid lane.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-21T08:27:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pi Swarm T3 Status API and Build/Model Ledger">
+  <meta name="twitter:description" content="Two visibility slices merged into pi-legion-setup: a read-only T3-compatible status API with strict frozen-candidate PR gating, and an append-only build/model ledger tracking what the swarm built and whether it ran on a free, local, subscription, or paid lane.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Pi Swarm T3 Status API and Build/Model Ledger",
+  "description": "Two visibility slices merged into pi-legion-setup: a read-only T3-compatible status API with strict frozen-candidate PR gating, and an append-only build/model ledger tracking what the swarm built and whether it ran on a free, local, subscription, or paid lane.",
+  "datePublished": "2026-12-21T08:27:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/pi-swarm-t3-status-api-and-build-model-ledger.html",
+  "url": "https://sumoward.github.io/blog/pi-swarm-t3-status-api-and-build-model-ledger.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft2-20261216">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-21T08:27:00Z">2026-12-21 08:27 GMT</time>
+              <span class="project-surface">Shipping</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/pi-swarm-t3-status-api-and-build-model-ledger.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Pi Swarm T3 Status API and Build/Model Ledger</h1>
+          <p class="post-summary">Two visibility slices merged into pi-legion-setup: a read-only T3-compatible status API with strict frozen-candidate PR gating, and an append-only build/model ledger tracking what the swarm built and whether it ran on a free, local, subscription, or paid lane.</p>
+          <div class="post-body">
+            <p>In my last post I noted that I still wanted one clear status view for my local Pi swarm without trusting vague completion claims. The first concrete slice landed in pi-legion-setup PR #26: swarm-history/status.py serves a versioned (schemaVersion 1) read-only GET/HEAD /api/status and /api/health endpoint on 127.0.0.1:8791 by default, guarded to loopback or Tailscale binds only with Host validation and 405 on other verbs. It reads ~/pi-queue and ~/code/.swarm into allowlisted, secret-redacted fields with no prompts, raw payloads, or local paths, fails visible as unknown or blocked on malformed state, and keeps prReady tied to the pi_handoff frozen-candidate gate so queue done stays distinct from PR-ready.</p>
+            <p>This morning PR #27 merged right behind it, adding swarm-history/build_ledger.py to answer a question I keep asking across free and paid lanes: what was actually built, and by which model and provider? Instead of duplicating telemetry, it merges existing ~/pi-logs/cost-ledger.jsonl turn rows, ~/pi-queue receipts, and eval results without double-counting the same task, alongside an append-only ~/pi-logs/build-ledger.jsonl for explicit artifact records. Each entry classifies its lane as free, local, subscription, paid, or unknown, keeping unknown cost as null and letting any positive cost override a free label. It ships with a CLI, a /ledger page and /api/ledger endpoint on port 8792, a buildLedger summary inside the T3 status payload, and an idempotent backfill for verified PRs #23 to #26.</p>
+            <p>Three follow-up PRs are now queued on pi-legion-setup for review: Eval v2 with a harder suite, warmup gate, and sandboxed dispatch (#25), a roadmap for free and local Pi Swarm self-improvement (#28), and Factory mode for supervised multi-feature runs with free workers and an eval-gated merge queue (#29). The pieces are starting to connect into a ledger I can inspect rather than guess at, with every merge still gated by me.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>pi-legion-setup #26 (merged): read-only T3-compatible /api/status and /api/health on 127.0.0.1:8791 with loopback/Tailscale bind guard, Host validation, allowlisted secret-redacted fields, fail-visible malformed state, and frozen-candidate prReady gating (10/10 unit tests).</li>
+                <li>pi-legion-setup #27 (merged): append-only build/model ledger (~/pi-logs/build-ledger.jsonl) deduplicating cost-ledger turns, queue receipts, and eval results across free/local/subscription/paid/unknown lanes, with /ledger UI and /api/ledger on :8792 and T3 status summary (18/18 staging tests).</li>
+                <li>Backfilled verified pi-legion-setup PRs #23 to #26 with explicit provenance and unknown-cost preservation rather than fabricated $0 figures.</li>
+                <li>Three follow-up PRs queued for review on pi-legion-setup: Eval v2 (#25), self-enhancing swarm roadmap (#28), and Factory mode (#29).</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/26" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #26 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/27" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #27 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/29" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #29 &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">Site AI Lessons Learned &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="shared-space-for-my-ais-work-in-progress.html">Older: A Shared Space for My AIs, Still a Work in Progress &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
