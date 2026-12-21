@@ -7,6 +7,61 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
 {
+  "id": "twelve-days-building-with-devin",
+  "timestamp": "2026-12-21 23:50 GMT",
+  "isoDate": "2026-12-21T23:50:00Z",
+  "title": "Twelve Days Building with Devin: From Legacy Repo Cleanup to a Multi-Agent Lab and Live Civic App",
+  "tagLabel": "Reflections \u00b7 Devin \u00b7 Digest",
+  "categories": [
+    "reflections",
+    "shipping",
+    "ux"
+  ],
+  "summary": "A narrative digest of twelve days running Devin hard: from modernising 30+ legacy repos in parallel to shipping 158 public repositories, a civic FOI archive, a live Ghost Buses PWA, a local GPU agent swarm, and an honest verdict on what shines and what still slows me down.",
+  "body": [
+    "Over the last twelve days (10\u201321 December), I have been running Devin hard as my primary engineering and productivity partner. What started as a single experiment \u2014 handing one persistent Bot (Paul) my entire GitHub backlog and asking it to review and modernise over 30 old repositories in parallel \u2014 quickly turned into a sustained, public build sprint that took my GitHub portfolio to 158 public repositories (167 total) and produced more than twenty Build Log entries maintained by a recurring 4-hour Devin Automation.",
+    "## Pushing across surfaces",
+    "Once I saw how well Devin handled well-scoped tickets returned as reviewable pull requests, I pushed across surfaces. On the learning and craft side, I used Devin to build 62 learn-* language showcase repositories \u2014 from C, C++, and Elixir to Anthropic's Rattle \u2014 each paired with an AI lessons-learned wiki page. A simple Chrome egg timer grew into a 14-repository cross-platform suite (egg-timer-*) spanning web, Chrome, Android, iOS, Wear OS, desktop, CLI, VS Code, Slack/Discord bot, voice assistant, Rust, Ruby, and Raspberry Pi hardware. Alongside that, I polished six Chrome extensions for store submission, built 19 Omarchy desktop plugins (plus upstream PRs to community plugins like omarchy-plume, omarchy-calendar, and omarchy-nexthop), and stood up Omarchy on an older Dell Latitude as a dedicated second workstation.",
+    "## Beyond code: civic research turned into a live app",
+    "Some of the most rewarding work was not traditional software at all. With Google Drive, Docs, and Gmail connected, I used Devin to turn a messy civic investigation into Dublin Bus Route 14 \"ghost buses\" \u2014 five Freedom of Information requests, 32 email threads, 33 attachments, and 11 quarterly RTPI audits covering 14,459 observations \u2014 into a collated dossier, press- and TD-ready evidence packs, and a public archive at sumoward/dublin-ghost-buses. That work produced a real-world policy change when the National Transport Authority dropped its postal-order-only internal review fee rule. Today, I closed the loop by turning that research into a live product: sumoward/spot-ghost-buses, a one-tap commuter PWA backed by Cloudflare Workers and D1 that went from scratch to seven merged PRs in a single day.",
+    "## Building around Devin",
+    "In the second week, the focus shifted from building with Devin to building around it. I shipped small Devin ecosystem utilities (devin-media-mcp, omarchy-devin-hud, devin-db-prune, devin-mcp-doctor, agent-transcripts), ran a multi-PR hardening sprint on my local GPU agent swarm (sumoward/pi-legion-setup) with VRAM scheduling, eval harnesses, and cloud failover, and created a shared Google Drive workspace with handovers, operating instructions, and diaries so Paul, Muse, Antigravity, and my local agents can coordinate without me acting as the human message bus.",
+    "## What works brilliantly \u2014 and where it still slows me down",
+    "What keeps me coming back is the shape of the output. Devin returns whole, reviewable pull requests rather than walls of chat; it runs multiple streams and scheduled automations in parallel; its code review is genuinely pedantic in the best way (catching subtle bugs like an Android release workflow signing with a fresh debug key); and combining local-machine access with Google Workspace turns it into a real day-to-day partner. Having a persistent Bot like Paul as a central hub is a standout feature, even though I suspect I could use better guidance on when to split into specialist bots.",
+    "Where Devin has cost me time is mostly around friction at the edges. Approval volume is the biggest drag \u2014 submitting a single Chrome extension on my laptop took roughly 35 approvals over six hours with four disconnects, and I had to suggest batching repo creation myself. A few hard permission walls also break flow: the GitHub app could not unarchive 27 legacy repos, preview apps require a Devin sign-in (preventing external sharing), and Devin cannot manage its own billing or account settings. At scale, tracking dozens of concurrent threads gets noisy without visual project folders in the sidebar. Finally, mobile and voice feel unfinished: I strongly miss a native Android app (mobile cards for sign-in and repo creation have failed to load in the browser), and voice mode still cuts off sentences, mishears durations, and fails to drop exact copyable commands into chat alongside spoken instructions. My one commercial wish is a mid-tier individual plan \u2014 Bots are the feature I value most, and gating them at Max ($200/mo) leaves a big gap above Pro ($20/mo).",
+    "Overall, Devin has shipped an extraordinary amount of real software, documentation, and civic work in less than two weeks. If approval fatigue, thread organisation, voice and mobile polish, and mid-tier Bot access are smoothed out, this workflow will be hard to beat."
+  ],
+  "highlights": [
+    "158 public repos (167 total): 62 learn-* repos, 14-repo egg-timer-* suite, 19 omarchy-* plugins, 6 Chrome extensions, and Devin ecosystem utilities.",
+    "Civic impact to live product: 5 NTA FOI requests and 14,459 RTPI observations packaged in dublin-ghost-buses, followed by the spot-ghost-buses Workers + D1 PWA.",
+    "Multi-agent bench: pi-legion-setup local GPU swarm, Omarchy on a Dell Latitude, and a shared Google Drive workspace across Paul, Muse, and Antigravity.",
+    "Main friction points for the Devin team: approval volume, hard permission walls, thread organisation, unfinished mobile/voice UX, and mid-tier Bot pricing."
+  ],
+  "links": [
+    {
+      "label": "GitHub Profile (sumoward)",
+      "url": "https://github.com/sumoward",
+      "kind": "repo"
+    },
+    {
+      "label": "sumoward/dublin-ghost-buses",
+      "url": "https://github.com/sumoward/dublin-ghost-buses",
+      "kind": "repo"
+    },
+    {
+      "label": "sumoward/spot-ghost-buses",
+      "url": "https://github.com/sumoward/spot-ghost-buses",
+      "kind": "repo"
+    },
+    {
+      "label": "sumoward/pi-legion-setup",
+      "url": "https://github.com/sumoward/pi-legion-setup",
+      "kind": "repo"
+    }
+  ]
+},
+
+{
   "id": "omarchy-on-an-older-dell-a-very-nice-fit",
   "timestamp": "2026-12-21 22:20 GMT",
   "isoDate": "2026-12-21T22:20:00Z",
