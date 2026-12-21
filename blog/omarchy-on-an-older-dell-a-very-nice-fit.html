@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omarchy on an Older Dell: A Very Nice Fit — Brian Ward (sumoward)</title>
+  <meta name="description" content="I put Omarchy on a Dell Latitude 5310 and it has been a genuinely pleasant surprise: straightforward to install, fast to boot, easy to configure, and quick enough that an older laptop feels like a proper little workstation again.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/omarchy-on-an-older-dell-a-very-nice-fit.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/omarchy-on-an-older-dell-a-very-nice-fit.html">
+  <meta property="og:title" content="Omarchy on an Older Dell: A Very Nice Fit">
+  <meta property="og:description" content="I put Omarchy on a Dell Latitude 5310 and it has been a genuinely pleasant surprise: straightforward to install, fast to boot, easy to configure, and quick enough that an older laptop feels like a proper little workstation again.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-21T22:20:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Omarchy on an Older Dell: A Very Nice Fit">
+  <meta name="twitter:description" content="I put Omarchy on a Dell Latitude 5310 and it has been a genuinely pleasant surprise: straightforward to install, fast to boot, easy to configure, and quick enough that an older laptop feels like a proper little workstation again.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Omarchy on an Older Dell: A Very Nice Fit",
+  "description": "I use several AIs for different jobs, so I built a shared Drive folder, Markdown handoffs, diaries, registries and GitHub review gates to stop myself becoming the message bus. It works, after a fashion, and the difficulties are the interesting part.",
+  "datePublished": "2026-12-21T22:20:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/omarchy-on-an-older-dell-a-very-nice-fit.html",
+  "url": "https://sumoward.github.io/blog/omarchy-on-an-older-dell-a-very-nice-fit.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-21T22:20:00Z">2026-12-21 22:20 GMT</time>
+              <span class="project-surface">Omarchy · Linux · Dell</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/omarchy-on-an-older-dell-a-very-nice-fit.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Omarchy on an Older Dell: A Very Nice Fit</h1>
+          <p class="post-summary">I put Omarchy on a Dell Latitude 5310 and it has been a genuinely pleasant surprise: straightforward to install, fast to boot, easy to configure, and quick enough that an older laptop feels like a proper little workstation again.</p>
+          <div class="post-body">
+<p>I have a soft spot for older laptops that still have plenty of life in them, so putting Omarchy on my Dell Latitude 5310 was partly an experiment and partly a rescue mission. I wanted a machine the kids could use for Minecraft, a place to try Omarchy plugins, and an extra pair of hands beside my Legion gaming laptop. What I did not expect was how much I would enjoy using it myself.</p>
+<p>The Dell is not new or exotic: a Latitude 5310 business laptop, the sort of machine that turns up second-hand everywhere, with a modest Intel processor, integrated graphics and, in my case, a drive with roughly 460 GB free. That last number matters. Omarchy is light enough that the machine never feels like it is carrying the operating system around; the space goes to projects, Steam, Minecraft and the various AI tools I keep installing on it.</p>
+<h2 class="post-subhead">Installation was the easy part</h2>
+<p>Installation was straightforward, which is not a sentence I get to write about every Linux setup. Omarchy gives you an opinionated desktop out of the box — tiling windows, sensible defaults, a coherent look — rather than a blank canvas and a weekend of dotfiles. I was up and working quickly, and it boots very fast. On an older laptop that changes behaviour: I open the lid and use it, instead of planning around it.</p>
+<p>Performance has been the pleasant surprise. Windows tile and move crisply, the browser is snappy, terminals open instantly, and the whole thing feels responsive in a way that makes the hardware seem younger than it is. A lightweight, keyboard-driven desktop is exactly what this class of machine wants. I set the power profile to balanced, plugged into the dock over ethernet with Wi-Fi as backup, and it has been a calm, cool little workstation — package temperatures around 69°C under load, nothing dramatic.</p>
+<h2 class="post-subhead">Configuration that stays out of the way</h2>
+<p>The configuration tricks I have liked most are small ones. The menu on Super+Space is the front door to everything: installing software, setup, defaults. Chrome is Super+Shift+B, the app launcher is Super+Alt+Space, and Super+K shows the keybindings when I forget one — which I do, and which is fine, because the answer is one keypress away. Setting my default agent was one lowercase command, <code>omarchy default agent agy</code>, no sudo. Updates go through <code>omarchy update</code> rather than raw pacman, which keeps me on the supported path; tonight there were six pending, including a kernel, and the routine is simply update, then reboot.</p>
+<p>I have also bent it to my own taste. My plugins use a Financial Times look — salmon paper, ink, claret and teal, serif display type — and Omarchy takes that kind of theming happily. I have built and installed a stack of my own plugins on it, from clipboard and profile-lock guards to meeting and idle-timeout helpers, and the plugin system has been easy to live with: install, enable, validate, done. The screensaver kicks in at five minutes and locks at ten, which suits a machine small children wander past.</p>
+<h2 class="post-subhead">A second machine with a real job</h2>
+<p>Where the Dell earns its keep is as part of a pair. My Legion is the GPU brain — a gaming laptop running a local model for my Pi swarm — and the Dell is the extra hands: tests, builds, Git work, browser threads, dashboards, and the kids' Minecraft through Prism Launcher and Steam. It is on my Tailscale network, so I can reach it over SSH from elsewhere in the house, and tonight I enabled HTTPS certificates on the tailnet so T3 Code can pair with it properly. Antigravity is the default agent on it and works well; Pi is installed too, and I pulled the latest version of my swarm onto it this evening in seconds.</p>
+<p>Not everything is magic. Sign-in is per tool, so Antigravity being signed in does not sign in Pi, and Pi's GitHub Copilot Free lane turns out to reject its models through the Responses API — a free-tier limit, not a Dell problem, and a good reminder to test each lane rather than assume. A machine that sleeps or reboots can drop off the network until Tailscale and SSH come back. And I still have a Minecraft launch and test world to confirm properly with the boys. These are honest rough edges, but they are the ordinary kind, not the fighting-the-desktop kind.</p>
+<h2 class="post-subhead">Why it fits</h2>
+<p>The reason Omarchy suits this Dell is that both are honest about what they are. The laptop is a sturdy, unglamorous business machine with a good keyboard and enough storage. Omarchy is a fast, opinionated, keyboard-first desktop that does not waste that hardware on decoration. Together they boot quickly, stay responsive, configure easily, and give an older laptop a job it is genuinely good at. If you have a Latitude-class machine in a drawer, this is a very nice way to bring it back.</p>
+</div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Omarchy on a Dell Latitude 5310: straightforward install, very fast boot, responsive on older hardware.</li>
+                <li>Small configuration wins: Super+Space menu, Super+Shift+B Chrome, Super+K keybindings, one-command default agent, omarchy update.</li>
+                <li>Legion is the GPU brain, Dell is the extra hands — tests, builds, plugins, Minecraft and Tailscale SSH.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://omarchy.org" target="_blank" rel="noopener noreferrer">Omarchy &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries"><a href="shared-space-for-my-ais-work-in-progress.html">&#8592; Older: A Shared Space for My AIs, Still a Work in Progress</a></nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

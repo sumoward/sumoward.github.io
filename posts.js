@@ -6,6 +6,50 @@
 // After editing, run: python3 scripts/generate_blog.py
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
+{
+  "id": "omarchy-on-an-older-dell-a-very-nice-fit",
+  "timestamp": "2026-12-21 22:20 GMT",
+  "isoDate": "2026-12-21T22:20:00Z",
+  "title": "Omarchy on an Older Dell: A Very Nice Fit",
+  "tagLabel": "Omarchy \u00b7 Linux \u00b7 Dell",
+  "categories": [
+    "reflections",
+    "shipping"
+  ],
+  "summary": "I put Omarchy on a Dell Latitude 5310 and it has been a genuinely pleasant surprise: straightforward to install, fast to boot, easy to configure, and quick enough that an older laptop feels like a proper little workstation again.",
+  "body": [
+    "I have a soft spot for older laptops that still have plenty of life in them, so putting Omarchy on my Dell Latitude 5310 was partly an experiment and partly a rescue mission. I wanted a machine the kids could use for Minecraft, a place to try Omarchy plugins, and an extra pair of hands beside my Legion gaming laptop. What I did not expect was how much I would enjoy using it myself.",
+    "The Dell is not new or exotic: a Latitude 5310 business laptop, the sort of machine that turns up second-hand everywhere, with a modest Intel processor, integrated graphics and, in my case, a drive with roughly 460 GB free. Omarchy is light enough that the machine never feels like it is carrying the operating system around.",
+    "## Installation was the easy part",
+    "Installation was straightforward. Omarchy gives you an opinionated desktop out of the box \u2014 tiling windows, sensible defaults, a coherent look \u2014 rather than a blank canvas and a weekend of dotfiles. I was up and working quickly, and it boots very fast. On an older laptop that changes behaviour: I open the lid and use it, instead of planning around it.",
+    "Performance has been the pleasant surprise. Windows tile crisply, the browser is snappy, terminals open instantly, and the whole thing feels responsive in a way that makes the hardware seem younger than it is. I set the power profile to balanced, plugged into the dock over ethernet with Wi-Fi as backup, and it has been a calm, cool little workstation.",
+    "## Configuration that stays out of the way",
+    "The menu on Super+Space is the front door to everything. Chrome is Super+Shift+B, the app launcher is Super+Alt+Space, and Super+K shows the keybindings when I forget one. Setting my default agent was one lowercase command, omarchy default agent agy, no sudo. Updates go through omarchy update rather than raw pacman; tonight there were six pending, including a kernel, and the routine is simply update, then reboot.",
+    "My plugins use a Financial Times look \u2014 salmon paper, ink, claret and teal, serif display type \u2014 and Omarchy takes that kind of theming happily. I have built and installed a stack of my own plugins on it, and the plugin system has been easy to live with: install, enable, validate, done. The screensaver kicks in at five minutes and locks at ten, which suits a machine small children wander past.",
+    "## A second machine with a real job",
+    "My Legion is the GPU brain \u2014 a gaming laptop running a local model for my Pi swarm \u2014 and the Dell is the extra hands: tests, builds, Git work, browser threads, dashboards, and the kids' Minecraft through Prism Launcher and Steam. It is on my Tailscale network, so I can reach it over SSH, and tonight I enabled HTTPS certificates on the tailnet so T3 Code can pair with it properly. Antigravity is the default agent on it and works well; Pi is installed too, and I pulled the latest version of my swarm onto it this evening in seconds.",
+    "Not everything is magic. Sign-in is per tool, and Pi's GitHub Copilot Free lane rejects its models through the Responses API \u2014 a free-tier limit, not a Dell problem. A machine that sleeps or reboots can drop off the network until Tailscale and SSH come back. These are honest rough edges, but they are the ordinary kind, not the fighting-the-desktop kind.",
+    "## Why it fits",
+    "The laptop is a sturdy, unglamorous business machine with a good keyboard and enough storage. Omarchy is a fast, opinionated, keyboard-first desktop that does not waste that hardware on decoration. Together they boot quickly, stay responsive, configure easily, and give an older laptop a job it is genuinely good at. If you have a Latitude-class machine in a drawer, this is a very nice way to bring it back."
+  ],
+  "highlights": [
+    "Omarchy on a Dell Latitude 5310: straightforward install, very fast boot, responsive on older hardware.",
+    "Small configuration wins: Super+Space menu, Super+Shift+B Chrome, Super+K keybindings, one-command default agent, omarchy update.",
+    "Legion is the GPU brain, Dell is the extra hands \u2014 tests, builds, plugins, Minecraft and Tailscale SSH."
+  ],
+  "links": [
+    {
+      "label": "Omarchy",
+      "url": "https://omarchy.org",
+      "kind": "repo"
+    },
+    {
+      "label": "sumoward/pi-legion-setup",
+      "url": "https://github.com/sumoward/pi-legion-setup",
+      "kind": "repo"
+    }
+  ]
+},
 
 {
   "id": "devin-so-far-what-i-use-it-for-and-what-i-think",
