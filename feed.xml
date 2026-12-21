@@ -6,7 +6,16 @@
     <atom:link href="https://sumoward.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Live build log and field notes by Brian Ward (sumoward): building in public with AI agents across desktop, Android, Chrome, and open source.</description>
     <language>en-ie</language>
-    <lastBuildDate>Mon, 21 Dec 2026 12:25:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 16:26:00 +0000</lastBuildDate>
+    <item>
+      <title>Pi Swarm Factory Mode, Spot Ghost Buses Prototype, and Ruby Book Bargain CLI</title>
+      <link>https://sumoward.github.io/blog/pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli.html</link>
+      <guid isPermaLink="true">https://sumoward.github.io/blog/pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:26:00 +0000</pubDate>
+      <author>Brian Ward</author>
+      <description>Merged the Pi Swarm self-improvement roadmap and supervised Factory mode in pi-legion-setup (with CLI proxy routing and an Omarchy bar widget queued next), launched the Spot Ghost Buses one-tap PWA prototype, added eight weather/time FOI charts in dublin-ghost-buses, and shipped a Day 5 Ruby CLI gem in learn-ruby.</description>
+      <content:encoded><![CDATA[<p>Two more core slices merged into sumoward/pi-legion-setup this afternoon. PR #28 landed the 19-step self-enhancing swarm roadmap (docs/ROADMAP.md), a CPU-to-24 GB VRAM hardware tier guide (docs/HARDWARE-MODEL-TIERS.md), and swarm-history/hardware.py for local GPU/VRAM/RAM tier detection (4/4 tests). Right behind it, PR #29 merged supervised Factory mode (swarm-history/factory.py, 13/13 tests): 2 to 3 parallel features in isolated git worktrees with file-ownership conflict checks, free local workers by default, explicit per-run and daily cost caps plus a kill switch for optional paid leads, an eval-gated merge queue requiring named approval, build-ledger recording, and a factory summary in /api/status.</p><p>Two follow-up PRs are now queued on pi-legion-setup for review: PR #30 adds a localhost CLI proxy policy layer (swarm-history/cli_proxy.py, 25/25 tests) that enforces provider terms in code by blocking subscription-OAuth proxying and keeping direct fallbacks, and PR #31 adds a strictly read-only Omarchy Quickshell bar widget, FT-themed panel, and bin/omarchy-pi-swarm CLI (17/17 tests, pending Dell verification).</p><p>On the Dublin Bus project, I opened sumoward/spot-ghost-buses (264305c) with a one-tap offline-first PWA prototype (index.html, manifest.webmanifest, sw.js, llms.txt, assets/stencil.svg) that saves a usual route/stop/direction on-device and logs a ghost bus with optional GPS, a 10-second Undo, CSV export, and an agent one-line format, alongside docs/BUILD-SPEC.md for a €0/month Cloudflare Pages + Workers + D1 + Turnstile backend. In sumoward/dublin-ghost-buses (5f68236), I fixed the route-graphics Pages layout and added charts 16 through 23 covering weather correlations, winter weather bins, and weekday/month/hour patterns. Rounding out the afternoon, sumoward/learn-ruby (63a574b) picked up Day 5: the book-bargain-hunter CLI gem with CSV/HTML/JSON parsers, an RSpec suite, and wiki pages.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Dublin Bus All-Route FOI Graphics and learn-typescript Hardening</title>
       <link>https://sumoward.github.io/blog/dublin-bus-all-route-graphics-and-learn-typescript-hardening.html</link>

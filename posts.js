@@ -8,6 +8,62 @@
 const BUILD_LOG_POSTS = [
 
 {
+  "id": "pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli",
+  "timestamp": "2026-12-21 16:26 GMT",
+  "isoDate": "2026-12-21T16:26:00Z",
+  "title": "Pi Swarm Factory Mode, Spot Ghost Buses Prototype, and Ruby Book Bargain CLI",
+  "tagLabel": "Shipping",
+  "categories": [
+    "shipping",
+    "workflow"
+  ],
+  "summary": "Merged the Pi Swarm self-improvement roadmap and supervised Factory mode in pi-legion-setup (with CLI proxy routing and an Omarchy bar widget queued next), launched the Spot Ghost Buses one-tap PWA prototype, added eight weather/time FOI charts in dublin-ghost-buses, and shipped a Day 5 Ruby CLI gem in learn-ruby.",
+  "body": [
+    "Two more core slices merged into sumoward/pi-legion-setup this afternoon. PR #28 landed the 19-step self-enhancing swarm roadmap (docs/ROADMAP.md), a CPU-to-24 GB VRAM hardware tier guide (docs/HARDWARE-MODEL-TIERS.md), and swarm-history/hardware.py for local GPU/VRAM/RAM tier detection (4/4 tests). Right behind it, PR #29 merged supervised Factory mode (swarm-history/factory.py, 13/13 tests): 2 to 3 parallel features in isolated git worktrees with file-ownership conflict checks, free local workers by default, explicit per-run and daily cost caps plus a kill switch for optional paid leads, an eval-gated merge queue requiring named approval, build-ledger recording, and a factory summary in /api/status.",
+    "Two follow-up PRs are now queued on pi-legion-setup for review: PR #30 adds a localhost CLI proxy policy layer (swarm-history/cli_proxy.py, 25/25 tests) that enforces provider terms in code by blocking subscription-OAuth proxying and keeping direct fallbacks, and PR #31 adds a strictly read-only Omarchy Quickshell bar widget, FT-themed panel, and bin/omarchy-pi-swarm CLI (17/17 tests, pending Dell verification).",
+    "On the Dublin Bus project, I opened sumoward/spot-ghost-buses (264305c) with a one-tap offline-first PWA prototype (index.html, manifest.webmanifest, sw.js, llms.txt, assets/stencil.svg) that saves a usual route/stop/direction on-device and logs a ghost bus with optional GPS, a 10-second Undo, CSV export, and an agent one-line format, alongside docs/BUILD-SPEC.md for a €0/month Cloudflare Pages + Workers + D1 + Turnstile backend. In sumoward/dublin-ghost-buses (5f68236), I fixed the route-graphics Pages layout and added charts 16 through 23 covering weather correlations, winter weather bins, and weekday/month/hour patterns. Rounding out the afternoon, sumoward/learn-ruby (63a574b) picked up Day 5: the book-bargain-hunter CLI gem with CSV/HTML/JSON parsers, an RSpec suite, and wiki pages."
+  ],
+  "highlights": [
+    "pi-legion-setup #28 & #29 (merged): 19-step free/local swarm roadmap, hardware tier detector (4/4 tests), and supervised Factory mode with worktree isolation, spend caps/kill switch, and an eval-gated merge queue (13/13 tests).",
+    "pi-legion-setup #30 & #31 (open for review): localhost CLI proxy policy layer with code-enforced provider terms checks (25/25 tests) and a read-only Omarchy Quickshell bar widget/panel + CLI (17/17 tests, pending Dell verification).",
+    "sumoward/spot-ghost-buses (new repo, 264305c): one-tap on-device PWA prototype for Dublin ghost-bus reporting plus a €0/month Cloudflare Pages/Workers/D1/Turnstile build spec.",
+    "dublin-ghost-buses (5f68236) & learn-ruby (63a574b): expanded FOI graphics to 23 charts with weather and time-pattern analysis, and shipped the Day 5 book-bargain-hunter Ruby CLI gem with RSpec tests."
+  ],
+  "links": [
+    {
+      "label": "sumoward/pi-legion-setup #28",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/28",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #29",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/29",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/spot-ghost-buses",
+      "url": "https://github.com/sumoward/spot-ghost-buses",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/dublin-ghost-buses",
+      "url": "https://github.com/sumoward/dublin-ghost-buses",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/learn-ruby",
+      "url": "https://github.com/sumoward/learn-ruby",
+      "kind": "external"
+    },
+    {
+      "label": "Site AI Lessons Learned",
+      "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+      "kind": "wiki"
+    }
+  ]
+},
+
+{
   "id": "dublin-bus-all-route-graphics-and-learn-typescript-hardening",
   "timestamp": "2026-12-21 12:25 GMT",
   "isoDate": "2026-12-21T12:25:00Z",
