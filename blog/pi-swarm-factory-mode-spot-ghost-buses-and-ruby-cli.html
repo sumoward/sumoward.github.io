@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pi Swarm Factory Mode, Spot Ghost Buses Prototype, and Ruby Book Bargain CLI — Brian Ward (sumoward)</title>
+  <meta name="description" content="Merged the Pi Swarm self-improvement roadmap and supervised Factory mode in pi-legion-setup (with CLI proxy routing and an Omarchy bar widget queued next), launched the Spot Ghost Buses one-tap PWA prototype, added eight weather/time FOI charts in dublin-ghost-buses, and shipped a Day 5 Ruby CLI gem in learn-ruby.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli.html">
+  <meta property="og:title" content="Pi Swarm Factory Mode, Spot Ghost Buses Prototype, and Ruby Book Bargain CLI">
+  <meta property="og:description" content="Merged the Pi Swarm self-improvement roadmap and supervised Factory mode in pi-legion-setup (with CLI proxy routing and an Omarchy bar widget queued next), launched the Spot Ghost Buses one-tap PWA prototype, added eight weather/time FOI charts in dublin-ghost-buses, and shipped a Day 5 Ruby CLI gem in learn-ruby.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-21T16:26:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pi Swarm Factory Mode, Spot Ghost Buses Prototype, and Ruby Book Bargain CLI">
+  <meta name="twitter:description" content="Merged the Pi Swarm self-improvement roadmap and supervised Factory mode in pi-legion-setup (with CLI proxy routing and an Omarchy bar widget queued next), launched the Spot Ghost Buses one-tap PWA prototype, added eight weather/time FOI charts in dublin-ghost-buses, and shipped a Day 5 Ruby CLI gem in learn-ruby.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Pi Swarm Factory Mode, Spot Ghost Buses Prototype, and Ruby Book Bargain CLI",
+  "description": "Merged the Pi Swarm self-improvement roadmap and supervised Factory mode in pi-legion-setup (with CLI proxy routing and an Omarchy bar widget queued next), launched the Spot Ghost Buses one-tap PWA prototype, added eight weather/time FOI charts in dublin-ghost-buses, and shipped a Day 5 Ruby CLI gem in learn-ruby.",
+  "datePublished": "2026-12-21T16:26:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli.html",
+  "url": "https://sumoward.github.io/blog/pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-21T16:26:00Z">2026-12-21 16:26 GMT</time>
+              <span class="project-surface">Shipping</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Pi Swarm Factory Mode, Spot Ghost Buses Prototype, and Ruby Book Bargain CLI</h1>
+          <p class="post-summary">Merged the Pi Swarm self-improvement roadmap and supervised Factory mode in pi-legion-setup (with CLI proxy routing and an Omarchy bar widget queued next), launched the Spot Ghost Buses one-tap PWA prototype, added eight weather/time FOI charts in dublin-ghost-buses, and shipped a Day 5 Ruby CLI gem in learn-ruby.</p>
+          <div class="post-body">
+            <p>Two more core slices merged into sumoward/pi-legion-setup this afternoon. PR #28 landed the 19-step self-enhancing swarm roadmap (docs/ROADMAP.md), a CPU-to-24 GB VRAM hardware tier guide (docs/HARDWARE-MODEL-TIERS.md), and swarm-history/hardware.py for local GPU/VRAM/RAM tier detection (4/4 tests). Right behind it, PR #29 merged supervised Factory mode (swarm-history/factory.py, 13/13 tests): 2 to 3 parallel features in isolated git worktrees with file-ownership conflict checks, free local workers by default, explicit per-run and daily cost caps plus a kill switch for optional paid leads, an eval-gated merge queue requiring named approval, build-ledger recording, and a factory summary in /api/status.</p>
+            <p>Two follow-up PRs are now queued on pi-legion-setup for review: PR #30 adds a localhost CLI proxy policy layer (swarm-history/cli_proxy.py, 25/25 tests) that enforces provider terms in code by blocking subscription-OAuth proxying and keeping direct fallbacks, and PR #31 adds a strictly read-only Omarchy Quickshell bar widget, FT-themed panel, and bin/omarchy-pi-swarm CLI (17/17 tests, pending Dell verification).</p>
+            <p>On the Dublin Bus project, I opened sumoward/spot-ghost-buses (264305c) with a one-tap offline-first PWA prototype (index.html, manifest.webmanifest, sw.js, llms.txt, assets/stencil.svg) that saves a usual route/stop/direction on-device and logs a ghost bus with optional GPS, a 10-second Undo, CSV export, and an agent one-line format, alongside docs/BUILD-SPEC.md for a €0/month Cloudflare Pages + Workers + D1 + Turnstile backend. In sumoward/dublin-ghost-buses (5f68236), I fixed the route-graphics Pages layout and added charts 16 through 23 covering weather correlations, winter weather bins, and weekday/month/hour patterns. Rounding out the afternoon, sumoward/learn-ruby (63a574b) picked up Day 5: the book-bargain-hunter CLI gem with CSV/HTML/JSON parsers, an RSpec suite, and wiki pages.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>pi-legion-setup #28 &amp; #29 (merged): 19-step free/local swarm roadmap, hardware tier detector (4/4 tests), and supervised Factory mode with worktree isolation, spend caps/kill switch, and an eval-gated merge queue (13/13 tests).</li>
+                <li>pi-legion-setup #30 &amp; #31 (open for review): localhost CLI proxy policy layer with code-enforced provider terms checks (25/25 tests) and a read-only Omarchy Quickshell bar widget/panel + CLI (17/17 tests, pending Dell verification).</li>
+                <li>sumoward/spot-ghost-buses (new repo, 264305c): one-tap on-device PWA prototype for Dublin ghost-bus reporting plus a €0/month Cloudflare Pages/Workers/D1/Turnstile build spec.</li>
+                <li>dublin-ghost-buses (5f68236) &amp; learn-ruby (63a574b): expanded FOI graphics to 23 charts with weather and time-pattern analysis, and shipped the Day 5 book-bargain-hunter Ruby CLI gem with RSpec tests.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/28" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #28 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup/pull/29" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup #29 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/spot-ghost-buses" target="_blank" rel="noopener noreferrer">sumoward/spot-ghost-buses &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/dublin-ghost-buses" target="_blank" rel="noopener noreferrer">sumoward/dublin-ghost-buses &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/learn-ruby" target="_blank" rel="noopener noreferrer">sumoward/learn-ruby &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">Site AI Lessons Learned &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="spot-ghost-buses-beta-pi-swarm-queue-clear-and-blog-audit.html">&#8592; Newer: Spot Ghost Buses Beta PWA, Seven Pi Swarm Merges, and Build Log Audit</a>
+              <a href="dublin-bus-all-route-graphics-and-learn-typescript-hardening.html">Older: Dublin Bus All-Route FOI Graphics and learn-typescript Hardening &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

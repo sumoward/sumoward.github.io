@@ -52,6 +52,210 @@ const BUILD_LOG_POSTS = [
 },
 
 {
+  "id": "spot-ghost-buses-beta-pi-swarm-queue-clear-and-blog-audit",
+  "timestamp": "2026-12-21 20:25 GMT",
+  "isoDate": "2026-12-21T20:25:00Z",
+  "title": "Spot Ghost Buses Beta PWA, Seven Pi Swarm Merges, and Build Log Audit",
+  "tagLabel": "Shipping",
+  "categories": [
+    "shipping",
+    "workflow"
+  ],
+  "summary": "Turned Spot Ghost Buses from a local prototype into a launchable Cloudflare Workers + D1 PWA beta with a two-field mobile home screen, cleared seven queued PRs in pi-legion-setup (including CLI proxy routing, the Omarchy bar widget, and Eval v2), merged a full editorial audit across all 20 Build Log posts, and finished publishing live wikis across all 14 Egg Timer repos.",
+  "body": [
+    "Spot Ghost Buses moved quickly from a static local prototype to a launchable beta across three merged PRs and two follow-up hardening commits in sumoward/spot-ghost-buses. PR #1 replaced the prototype with an installable mobile-first PWA backed by Cloudflare Workers and D1 (migrations/0001_init.sql) designed for €0/month on the free tier, adding report, agent, stats, CSV/JSON export, nearby-stop, and admin moderation endpoints with salted SHA-256 hashes, per-IP rolling-hour rate limits, duplicate-window flagging, optional Turnstile verification, a SUBMISSIONS_PAUSED kill-switch, an offline outbox, 10-second Undo, Vitest coverage, and desktop/mobile browser QA. PR #2 and PR #3 then stripped the home screen down to two fields (bus route and optional stop number with GPS lookup), an automatic timestamp, and one \"Ghost bus spotted\" button, moving Earlier / Details, Public Tally, My Reports, and Evidence & Privacy into a Menu drawer while allowing route-only, stop-only, or combined reports. Commits 1429025 and 165a67f followed with API/GTFS/Turnstile hardening, a post-submit hourly graph, an admin UI, and a stormy grey-blue stencil theme.",
+    "In sumoward/pi-legion-setup, I cleared the review queue with seven merged PRs (#21, #22, #24, #30, #31, #32, and #33). PR #30 landed the localhost CLI proxy routing policy layer (swarm-history/cli_proxy.py, 25/25 tests) with fail-closed per-run and per-day budgets, direct fallbacks when the proxy is down, and code-enforced terms checks that block subscription-OAuth proxying. PR #31 merged the strictly read-only Omarchy Quickshell bar widget, Financial Times themed panel, and bin/omarchy-pi-swarm CLI (17/17 tests, with Dell runtime verification still to do). PR #24 and PR #33 (rebased to supersede #25) landed the eval/reliability harness, Basalt baseline benchmark, and Eval v2 with a harder suite, warmup gate, and sandboxed dispatch (36/36 eval tests), alongside Herdr/Basalt fallback docs (#21), the free-first provider registry (#22), and a secret-scan CI fix (#32).",
+    "On the documentation and site side, sumoward/sumoward.github.io PR #21 merged an editorial audit of all 20 published Build Log posts (consistent first-person singular voice, British spelling, ## subheadings, and CI checks that fail if generated static pages drift from posts.js) alongside a consolidated feedback post, \"Devin So Far: What I Use It For and What I Think\". I also published and verified all seven standard GitHub Wiki pages (including AI-Lessons-Learned and custom sidebars, all HTTP 200) on the final six Egg Timer repos (cli, voice, vscode, wear, ruby, and rust) plus an updated learn-typescript wiki, completing the wiki rollout across all 14 Egg Timer repositories."
+  ],
+  "highlights": [
+    "spot-ghost-buses #1–#3 + commits 1429025, 165a67f: launchable Cloudflare Workers + D1 PWA beta with offline outbox, 10-second Undo, two-field mobile home screen, Menu drawer, post-submit hourly graph, admin UI, and stormy grey-blue stencil artwork.",
+    "pi-legion-setup #21, #22, #24, #30–#33 (7 merged PRs): localhost CLI proxy policy layer with terms enforcement (25/25 tests), read-only Omarchy bar widget/panel + CLI (17/17 tests, Dell verification pending), Eval v2 (36/36 tests), free-first provider registry, and Herdr/Basalt fallback docs.",
+    "sumoward.github.io #21 (merged): editorial pass across all 20 published Build Log posts, ## subheading support, strict CI regeneration checks, and the consolidated \"Devin So Far\" feedback post.",
+    "Live GitHub Wikis verified (HTTP 200) on the final six Egg Timer repos (cli, voice, vscode, wear, ruby, rust) and learn-typescript, completing all 14 Egg Timer repositories."
+  ],
+  "links": [
+    {
+      "label": "sumoward/spot-ghost-buses #3",
+      "url": "https://github.com/sumoward/spot-ghost-buses/pull/3",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #30",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/30",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #31",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/31",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #33",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/33",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/sumoward.github.io #21",
+      "url": "https://github.com/sumoward/sumoward.github.io/pull/21",
+      "kind": "external"
+    },
+    {
+      "label": "Site AI Lessons Learned",
+      "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+      "kind": "wiki"
+    }
+  ]
+},
+
+{
+  "id": "pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli",
+  "timestamp": "2026-12-21 16:26 GMT",
+  "isoDate": "2026-12-21T16:26:00Z",
+  "title": "Pi Swarm Factory Mode, Spot Ghost Buses Prototype, and Ruby Book Bargain CLI",
+  "tagLabel": "Shipping",
+  "categories": [
+    "shipping",
+    "workflow"
+  ],
+  "summary": "Merged the Pi Swarm self-improvement roadmap and supervised Factory mode in pi-legion-setup (with CLI proxy routing and an Omarchy bar widget queued next), launched the Spot Ghost Buses one-tap PWA prototype, added eight weather/time FOI charts in dublin-ghost-buses, and shipped a Day 5 Ruby CLI gem in learn-ruby.",
+  "body": [
+    "Two more core slices merged into sumoward/pi-legion-setup this afternoon. PR #28 landed the 19-step self-enhancing swarm roadmap (docs/ROADMAP.md), a CPU-to-24 GB VRAM hardware tier guide (docs/HARDWARE-MODEL-TIERS.md), and swarm-history/hardware.py for local GPU/VRAM/RAM tier detection (4/4 tests). Right behind it, PR #29 merged supervised Factory mode (swarm-history/factory.py, 13/13 tests): 2 to 3 parallel features in isolated git worktrees with file-ownership conflict checks, free local workers by default, explicit per-run and daily cost caps plus a kill switch for optional paid leads, an eval-gated merge queue requiring named approval, build-ledger recording, and a factory summary in /api/status.",
+    "Two follow-up PRs are now queued on pi-legion-setup for review: PR #30 adds a localhost CLI proxy policy layer (swarm-history/cli_proxy.py, 25/25 tests) that enforces provider terms in code by blocking subscription-OAuth proxying and keeping direct fallbacks, and PR #31 adds a strictly read-only Omarchy Quickshell bar widget, FT-themed panel, and bin/omarchy-pi-swarm CLI (17/17 tests, pending Dell verification).",
+    "On the Dublin Bus project, I opened sumoward/spot-ghost-buses (264305c) with a one-tap offline-first PWA prototype (index.html, manifest.webmanifest, sw.js, llms.txt, assets/stencil.svg) that saves a usual route/stop/direction on-device and logs a ghost bus with optional GPS, a 10-second Undo, CSV export, and an agent one-line format, alongside docs/BUILD-SPEC.md for a €0/month Cloudflare Pages + Workers + D1 + Turnstile backend. In sumoward/dublin-ghost-buses (5f68236), I fixed the route-graphics Pages layout and added charts 16 through 23 covering weather correlations, winter weather bins, and weekday/month/hour patterns. Rounding out the afternoon, sumoward/learn-ruby (63a574b) picked up Day 5: the book-bargain-hunter CLI gem with CSV/HTML/JSON parsers, an RSpec suite, and wiki pages."
+  ],
+  "highlights": [
+    "pi-legion-setup #28 & #29 (merged): 19-step free/local swarm roadmap, hardware tier detector (4/4 tests), and supervised Factory mode with worktree isolation, spend caps/kill switch, and an eval-gated merge queue (13/13 tests).",
+    "pi-legion-setup #30 & #31 (open for review): localhost CLI proxy policy layer with code-enforced provider terms checks (25/25 tests) and a read-only Omarchy Quickshell bar widget/panel + CLI (17/17 tests, pending Dell verification).",
+    "sumoward/spot-ghost-buses (new repo, 264305c): one-tap on-device PWA prototype for Dublin ghost-bus reporting plus a €0/month Cloudflare Pages/Workers/D1/Turnstile build spec.",
+    "dublin-ghost-buses (5f68236) & learn-ruby (63a574b): expanded FOI graphics to 23 charts with weather and time-pattern analysis, and shipped the Day 5 book-bargain-hunter Ruby CLI gem with RSpec tests."
+  ],
+  "links": [
+    {
+      "label": "sumoward/pi-legion-setup #28",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/28",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #29",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/29",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/spot-ghost-buses",
+      "url": "https://github.com/sumoward/spot-ghost-buses",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/dublin-ghost-buses",
+      "url": "https://github.com/sumoward/dublin-ghost-buses",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/learn-ruby",
+      "url": "https://github.com/sumoward/learn-ruby",
+      "kind": "external"
+    },
+    {
+      "label": "Site AI Lessons Learned",
+      "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+      "kind": "wiki"
+    }
+  ]
+},
+
+{
+  "id": "dublin-bus-all-route-graphics-and-learn-typescript-hardening",
+  "timestamp": "2026-12-21 12:25 GMT",
+  "isoDate": "2026-12-21T12:25:00Z",
+  "title": "Dublin Bus All-Route FOI Graphics and learn-typescript Hardening",
+  "tagLabel": "Shipping",
+  "categories": [
+    "shipping",
+    "workflow"
+  ],
+  "summary": "Published a 15-chart all-route comparison pack, raw CSV extractions, and GitHub Pages index in dublin-ghost-buses, and merged a review-hardening PR in learn-typescript covering manifest validation, CLI safety, real CI, type-checked lessons, and wiki docs.",
+  "body": [
+    "In sumoward/dublin-ghost-buses, I pushed commits c84a6f1 and 82117ac adding an all-route comparison graphics pack under docs/route-graphics-2026-12-21/: 15 FT-styled SVG charts, reproducible Python build scripts (build_graphics.py and build_all_routes.py), tidy CSVs, methodology caveats, and a GitHub Pages index. Parsing the raw RTPI departure-coding sheets across 11 quarterly Tracsis workbooks yielded 14,462 coded rows across 112 routes (42 with n>=100), alongside extracted PDF tables covering 108 low-frequency punctuality routes, 123 lost-km reliability routes, and 22 high-frequency EWT routes.",
+    "The cross-route numbers sharpen the Route 14 picture rather than flattening it. On RTPI ghost and no-show rates (n>=100), Route 145 sits worst at 12.7% (35/275, concentrated at stops 747 and 770) while Route 14's sampled audit rate is 1.55% (10/646, rank 29/42). On lost kilometres and excess waiting time, however, Route 14 failed 23/26 periods (mean 4.18%, 6th worst) and 24/26 EWT periods (mean 1.88 min vs 1.40 MPS), with the second-worst actual AM-peak slowdown (+9.38 min Dundrum to Kilmore). Publishing the raw reconciliation CSVs and caveats next to the SVGs keeps every claim auditable.",
+    "On the coding-lab side, sumoward/learn-typescript PR #1 merged after a review pass on the omarchy-plugin-validator sample app. Manifest validation in src/manifest.ts now rejects non-relative or path-escaping entry points, invalid SemVer, and non-HTTP(S) homepages; src/cli.ts restricts previews to regular non-symlink PNGs, escapes terminal control characters, and preserves accurate exit codes across mixed batches. Staged CI docs were replaced by a live .github/workflows/ci.yml on Node 22 and 24 with Vitest upgraded to clear three dev-dependency advisories (43/43 tests passing, npm audit clean), alongside type-checked lessons/ and six wiki/ pages."
+  ],
+  "highlights": [
+    "dublin-ghost-buses (c84a6f1, 82117ac): 15 FT-styled SVG charts, build_graphics.py and build_all_routes.py, tidy CSVs, methodology caveats, and a GitHub Pages index under docs/route-graphics-2026-12-21/.",
+    "All-route FOI extraction covers 14,462 raw RTPI rows across 112 routes (42 with n>=100), 108 low-frequency punctuality routes, 123 lost-km routes, and 22 high-frequency EWT routes.",
+    "learn-typescript #1 (merged): strict manifest validation in src/manifest.ts, regular-file PNG and terminal-escaping CLI hardening in src/cli.ts, and live Node 22/24 GitHub Actions CI (43/43 tests, 0 npm audit advisories).",
+    "Added type-checked TypeScript lessons/ (narrowing, discriminated unions, generics, mapped/conditional types, type predicates, satisfies) and six wiki/ pages to learn-typescript."
+  ],
+  "links": [
+    {
+      "label": "sumoward/dublin-ghost-buses",
+      "url": "https://github.com/sumoward/dublin-ghost-buses",
+      "kind": "external"
+    },
+    {
+      "label": "All-Route Graphics Pack (21 Dec 2026)",
+      "url": "https://github.com/sumoward/dublin-ghost-buses/tree/main/docs/route-graphics-2026-12-21",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/learn-typescript #1",
+      "url": "https://github.com/sumoward/learn-typescript/pull/1",
+      "kind": "external"
+    },
+    {
+      "label": "Site AI Lessons Learned",
+      "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+      "kind": "wiki"
+    }
+  ]
+},
+
+{
+  "id": "pi-swarm-t3-status-api-and-build-model-ledger",
+  "timestamp": "2026-12-21 08:27 GMT",
+  "isoDate": "2026-12-21T08:27:00Z",
+  "title": "Pi Swarm T3 Status API and Build/Model Ledger",
+  "tagLabel": "Shipping",
+  "categories": [
+    "shipping",
+    "workflow"
+  ],
+  "summary": "Two visibility slices merged into pi-legion-setup: a read-only T3-compatible status API with strict frozen-candidate PR gating, and an append-only build/model ledger tracking what the swarm built and whether it ran on a free, local, subscription, or paid lane.",
+  "body": [
+    "In my last post I noted that I still wanted one clear status view for my local Pi swarm without trusting vague completion claims. The first concrete slice landed in pi-legion-setup PR #26: swarm-history/status.py serves a versioned (schemaVersion 1) read-only GET/HEAD /api/status and /api/health endpoint on 127.0.0.1:8791 by default, guarded to loopback or Tailscale binds only with Host validation and 405 on other verbs. It reads ~/pi-queue and ~/code/.swarm into allowlisted, secret-redacted fields with no prompts, raw payloads, or local paths, fails visible as unknown or blocked on malformed state, and keeps prReady tied to the pi_handoff frozen-candidate gate so queue done stays distinct from PR-ready.",
+    "This morning PR #27 merged right behind it, adding swarm-history/build_ledger.py to answer a question I keep asking across free and paid lanes: what was actually built, and by which model and provider? Instead of duplicating telemetry, it merges existing ~/pi-logs/cost-ledger.jsonl turn rows, ~/pi-queue receipts, and eval results without double-counting the same task, alongside an append-only ~/pi-logs/build-ledger.jsonl for explicit artifact records. Each entry classifies its lane as free, local, subscription, paid, or unknown, keeping unknown cost as null and letting any positive cost override a free label. It ships with a CLI, a /ledger page and /api/ledger endpoint on port 8792, a buildLedger summary inside the T3 status payload, and an idempotent backfill for verified PRs #23 to #26.",
+    "Three follow-up PRs are now queued on pi-legion-setup for review: Eval v2 with a harder suite, warmup gate, and sandboxed dispatch (#25), a roadmap for free and local Pi Swarm self-improvement (#28), and Factory mode for supervised multi-feature runs with free workers and an eval-gated merge queue (#29). The pieces are starting to connect into a ledger I can inspect rather than guess at, with every merge still gated by me."
+  ],
+  "highlights": [
+    "pi-legion-setup #26 (merged): read-only T3-compatible /api/status and /api/health on 127.0.0.1:8791 with loopback/Tailscale bind guard, Host validation, allowlisted secret-redacted fields, fail-visible malformed state, and frozen-candidate prReady gating (10/10 unit tests).",
+    "pi-legion-setup #27 (merged): append-only build/model ledger (~/pi-logs/build-ledger.jsonl) deduplicating cost-ledger turns, queue receipts, and eval results across free/local/subscription/paid/unknown lanes, with /ledger UI and /api/ledger on :8792 and T3 status summary (18/18 staging tests).",
+    "Backfilled verified pi-legion-setup PRs #23 to #26 with explicit provenance and unknown-cost preservation rather than fabricated $0 figures.",
+    "Three follow-up PRs queued for review on pi-legion-setup: Eval v2 (#25), self-enhancing swarm roadmap (#28), and Factory mode (#29)."
+  ],
+  "links": [
+    {
+      "label": "sumoward/pi-legion-setup #26",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/26",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #27",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/27",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #29",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/29",
+      "kind": "external"
+    },
+    {
+      "label": "Site AI Lessons Learned",
+      "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+      "kind": "wiki"
+    }
+  ]
+},
+
+{
   "id": "devin-so-far-what-i-use-it-for-and-what-i-think",
   "timestamp": "2026-12-20 23:10 GMT",
   "isoDate": "2026-12-20T23:10:00Z",
@@ -194,6 +398,61 @@ const BUILD_LOG_POSTS = [
   ]
 },
 
+{
+  "id": "omarchy-marketplace-verifications-and-pi-swarm-handoffs",
+  "timestamp": "2026-12-20 20:27 GMT",
+  "isoDate": "2026-12-20T20:27:00Z",
+  "title": "Nine Omarchy Marketplace Verifications, Pi Swarm Handoffs, and History Dashboard",
+  "tagLabel": "Shipping",
+  "categories": [
+    "shipping",
+    "workflow"
+  ],
+  "summary": "All nine Omarchy plugin submissions passed maintainer verification on the plugin marketplace after manifest standardisation and safety hardening, while pi-legion-setup merged six more PRs for structured handoffs and opened a stdlib-only Pi Swarm History dashboard.",
+  "body": [
+    "The afternoon went into getting my Omarchy plugins through the real marketplace verification queue. Before submitting, I tightened three edge cases: omarchy-profile-lock-guard switched to report-only stale lock detection with manual cleanup guidance rather than mutating lock files automatically, omarchy-idle-timeouts moved to atomic renameat2(RENAME_EXCHANGE) writes so concurrent shell.json edits stay intact, and omarchy-release-notes gained a whole-request wall-clock deadline in its CLI.",
+    "After standardising manifests and versions across eight plugin repos, I opened nine verification submissions on omacom/omarchy-plugin-marketplace. All nine — Release Notes, Profile Lock Guard, Display Modes, Pomodoro, Kids Spelling Bee, Wi-Fi Passwords, Clipboard Guard, Auto Update, and Primary Mirror — are now maintainer-reviewed and live as verified plugins on omarchyplugins.com.",
+    "On the agent-ops side, pi-legion-setup landed six more merged PRs (#15–#20): verified profile routing with supervisor leases and retry classification, structured handoffs with role limits, frozen candidates and review/test receipts, Whisper launcher token and bind-host validation, updated wiki pages, and a retrospective covering PRs #2–#18. Three follow-up PRs are open for Herdr/Basalt defaults (#21), a free-first provider registry (#22), and a new stdlib-only Pi Swarm History dashboard (#23) that parses session JSONL and dispatch queues into an FT-style localhost UI verified across 41 sessions and 24,061 events (completed by Muse in the branch worktree after Basalt wedged mid-build). Elsewhere, I published the live Egg Timer privacy policy on sumoward.github.io and wired it into egg-timer-chrome for Chrome Web Store submission, rolled out ACCESSIBILITY.md and repository standards docs across older repos, and started running Devin directly as an AI agent inside Omarchy."
+  ],
+  "highlights": [
+    "Omarchy Plugin Marketplace: all 9 plugin submissions approved and verified live (Release Notes, Profile Lock Guard, Display Modes, Pomodoro, Kids Spelling Bee, Wi-Fi Passwords, Clipboard Guard, Auto Update, Primary Mirror).",
+    "Plugin hardening: report-only stale lock detection in omarchy-profile-lock-guard, atomic renameat2(RENAME_EXCHANGE) in omarchy-idle-timeouts, and whole-request deadlines in omarchy-release-notes.",
+    "pi-legion-setup: 6 merged PRs (#15–#20) for supervisor leases, structured handoffs, frozen candidates, review/test receipts, and a full retrospective, plus open PR #23 adding a stdlib-only Pi Swarm History dashboard verified over 41 sessions and 24,061 events.",
+    "Release & repo polish: live Egg Timer privacy policy published for Chrome Web Store (egg-timer-chrome), ACCESSIBILITY.md and repo standards added across older repos, and Devin now running directly inside Omarchy."
+  ],
+  "links": [
+    {
+      "label": "omacom/omarchy-plugin-marketplace",
+      "url": "https://github.com/omacom/omarchy-plugin-marketplace/issues?q=is%3Aissue+author%3Asumoward",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #17",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/17",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/pi-legion-setup #23",
+      "url": "https://github.com/sumoward/pi-legion-setup/pull/23",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/omarchy-profile-lock-guard",
+      "url": "https://github.com/sumoward/omarchy-profile-lock-guard",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/egg-timer-chrome",
+      "url": "https://github.com/sumoward/egg-timer-chrome",
+      "kind": "external"
+    },
+    {
+      "label": "Site AI Lessons Learned",
+      "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+      "kind": "wiki"
+    }
+  ]
+},
 {
   "id": "pi-swarm-hardening-egg-timer-ecosystem-and-agent-cli-tools",
   "timestamp": "2026-12-20 12:24 GMT",

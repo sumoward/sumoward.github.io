@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dublin Bus All-Route FOI Graphics and learn-typescript Hardening — Brian Ward (sumoward)</title>
+  <meta name="description" content="Published a 15-chart all-route comparison pack, raw CSV extractions, and GitHub Pages index in dublin-ghost-buses, and merged a review-hardening PR in learn-typescript covering manifest validation, CLI safety, real CI, type-checked lessons, and wiki docs.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/dublin-bus-all-route-graphics-and-learn-typescript-hardening.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/dublin-bus-all-route-graphics-and-learn-typescript-hardening.html">
+  <meta property="og:title" content="Dublin Bus All-Route FOI Graphics and learn-typescript Hardening">
+  <meta property="og:description" content="Published a 15-chart all-route comparison pack, raw CSV extractions, and GitHub Pages index in dublin-ghost-buses, and merged a review-hardening PR in learn-typescript covering manifest validation, CLI safety, real CI, type-checked lessons, and wiki docs.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-21T12:25:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dublin Bus All-Route FOI Graphics and learn-typescript Hardening">
+  <meta name="twitter:description" content="Published a 15-chart all-route comparison pack, raw CSV extractions, and GitHub Pages index in dublin-ghost-buses, and merged a review-hardening PR in learn-typescript covering manifest validation, CLI safety, real CI, type-checked lessons, and wiki docs.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Dublin Bus All-Route FOI Graphics and learn-typescript Hardening",
+  "description": "Published a 15-chart all-route comparison pack, raw CSV extractions, and GitHub Pages index in dublin-ghost-buses, and merged a review-hardening PR in learn-typescript covering manifest validation, CLI safety, real CI, type-checked lessons, and wiki docs.",
+  "datePublished": "2026-12-21T12:25:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/dublin-bus-all-route-graphics-and-learn-typescript-hardening.html",
+  "url": "https://sumoward.github.io/blog/dublin-bus-all-route-graphics-and-learn-typescript-hardening.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-21T12:25:00Z">2026-12-21 12:25 GMT</time>
+              <span class="project-surface">Shipping</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/dublin-bus-all-route-graphics-and-learn-typescript-hardening.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Dublin Bus All-Route FOI Graphics and learn-typescript Hardening</h1>
+          <p class="post-summary">Published a 15-chart all-route comparison pack, raw CSV extractions, and GitHub Pages index in dublin-ghost-buses, and merged a review-hardening PR in learn-typescript covering manifest validation, CLI safety, real CI, type-checked lessons, and wiki docs.</p>
+          <div class="post-body">
+            <p>In sumoward/dublin-ghost-buses, I pushed commits c84a6f1 and 82117ac adding an all-route comparison graphics pack under docs/route-graphics-2026-12-21/: 15 FT-styled SVG charts, reproducible Python build scripts (build_graphics.py and build_all_routes.py), tidy CSVs, methodology caveats, and a GitHub Pages index. Parsing the raw RTPI departure-coding sheets across 11 quarterly Tracsis workbooks yielded 14,462 coded rows across 112 routes (42 with n&gt;=100), alongside extracted PDF tables covering 108 low-frequency punctuality routes, 123 lost-km reliability routes, and 22 high-frequency EWT routes.</p>
+            <p>The cross-route numbers sharpen the Route 14 picture rather than flattening it. On RTPI ghost and no-show rates (n&gt;=100), Route 145 sits worst at 12.7% (35/275, concentrated at stops 747 and 770) while Route 14&#x27;s sampled audit rate is 1.55% (10/646, rank 29/42). On lost kilometres and excess waiting time, however, Route 14 failed 23/26 periods (mean 4.18%, 6th worst) and 24/26 EWT periods (mean 1.88 min vs 1.40 MPS), with the second-worst actual AM-peak slowdown (+9.38 min Dundrum to Kilmore). Publishing the raw reconciliation CSVs and caveats next to the SVGs keeps every claim auditable.</p>
+            <p>On the coding-lab side, sumoward/learn-typescript PR #1 merged after a review pass on the omarchy-plugin-validator sample app. Manifest validation in src/manifest.ts now rejects non-relative or path-escaping entry points, invalid SemVer, and non-HTTP(S) homepages; src/cli.ts restricts previews to regular non-symlink PNGs, escapes terminal control characters, and preserves accurate exit codes across mixed batches. Staged CI docs were replaced by a live .github/workflows/ci.yml on Node 22 and 24 with Vitest upgraded to clear three dev-dependency advisories (43/43 tests passing, npm audit clean), alongside type-checked lessons/ and six wiki/ pages.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>dublin-ghost-buses (c84a6f1, 82117ac): 15 FT-styled SVG charts, build_graphics.py and build_all_routes.py, tidy CSVs, methodology caveats, and a GitHub Pages index under docs/route-graphics-2026-12-21/.</li>
+                <li>All-route FOI extraction covers 14,462 raw RTPI rows across 112 routes (42 with n&gt;=100), 108 low-frequency punctuality routes, 123 lost-km routes, and 22 high-frequency EWT routes.</li>
+                <li>learn-typescript #1 (merged): strict manifest validation in src/manifest.ts, regular-file PNG and terminal-escaping CLI hardening in src/cli.ts, and live Node 22/24 GitHub Actions CI (43/43 tests, 0 npm audit advisories).</li>
+                <li>Added type-checked TypeScript lessons/ (narrowing, discriminated unions, generics, mapped/conditional types, type predicates, satisfies) and six wiki/ pages to learn-typescript.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/dublin-ghost-buses" target="_blank" rel="noopener noreferrer">sumoward/dublin-ghost-buses &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/dublin-ghost-buses/tree/main/docs/route-graphics-2026-12-21" target="_blank" rel="noopener noreferrer">All-Route Graphics Pack (21 Dec 2026) &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/learn-typescript/pull/1" target="_blank" rel="noopener noreferrer">sumoward/learn-typescript #1 &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">Site AI Lessons Learned &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="pi-swarm-factory-mode-spot-ghost-buses-and-ruby-cli.html">&#8592; Newer: Pi Swarm Factory Mode, Spot Ghost Buses Prototype, and Ruby Book Bargain CLI</a>
+              <a href="pi-swarm-t3-status-api-and-build-model-ledger.html">Older: Pi Swarm T3 Status API and Build/Model Ledger &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
