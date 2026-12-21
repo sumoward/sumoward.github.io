@@ -8,6 +8,52 @@
 const BUILD_LOG_POSTS = [
 
 {
+  "id": "dublin-bus-all-route-graphics-and-learn-typescript-hardening",
+  "timestamp": "2026-12-21 12:25 GMT",
+  "isoDate": "2026-12-21T12:25:00Z",
+  "title": "Dublin Bus All-Route FOI Graphics and learn-typescript Hardening",
+  "tagLabel": "Shipping",
+  "categories": [
+    "shipping",
+    "workflow"
+  ],
+  "summary": "Published a 15-chart all-route comparison pack, raw CSV extractions, and GitHub Pages index in dublin-ghost-buses, and merged a review-hardening PR in learn-typescript covering manifest validation, CLI safety, real CI, type-checked lessons, and wiki docs.",
+  "body": [
+    "In sumoward/dublin-ghost-buses, I pushed commits c84a6f1 and 82117ac adding an all-route comparison graphics pack under docs/route-graphics-2026-12-21/: 15 FT-styled SVG charts, reproducible Python build scripts (build_graphics.py and build_all_routes.py), tidy CSVs, methodology caveats, and a GitHub Pages index. Parsing the raw RTPI departure-coding sheets across 11 quarterly Tracsis workbooks yielded 14,462 coded rows across 112 routes (42 with n>=100), alongside extracted PDF tables covering 108 low-frequency punctuality routes, 123 lost-km reliability routes, and 22 high-frequency EWT routes.",
+    "The cross-route numbers sharpen the Route 14 picture rather than flattening it. On RTPI ghost and no-show rates (n>=100), Route 145 sits worst at 12.7% (35/275, concentrated at stops 747 and 770) while Route 14's sampled audit rate is 1.55% (10/646, rank 29/42). On lost kilometres and excess waiting time, however, Route 14 failed 23/26 periods (mean 4.18%, 6th worst) and 24/26 EWT periods (mean 1.88 min vs 1.40 MPS), with the second-worst actual AM-peak slowdown (+9.38 min Dundrum to Kilmore). Publishing the raw reconciliation CSVs and caveats next to the SVGs keeps every claim auditable.",
+    "On the coding-lab side, sumoward/learn-typescript PR #1 merged after a review pass on the omarchy-plugin-validator sample app. Manifest validation in src/manifest.ts now rejects non-relative or path-escaping entry points, invalid SemVer, and non-HTTP(S) homepages; src/cli.ts restricts previews to regular non-symlink PNGs, escapes terminal control characters, and preserves accurate exit codes across mixed batches. Staged CI docs were replaced by a live .github/workflows/ci.yml on Node 22 and 24 with Vitest upgraded to clear three dev-dependency advisories (43/43 tests passing, npm audit clean), alongside type-checked lessons/ and six wiki/ pages."
+  ],
+  "highlights": [
+    "dublin-ghost-buses (c84a6f1, 82117ac): 15 FT-styled SVG charts, build_graphics.py and build_all_routes.py, tidy CSVs, methodology caveats, and a GitHub Pages index under docs/route-graphics-2026-12-21/.",
+    "All-route FOI extraction covers 14,462 raw RTPI rows across 112 routes (42 with n>=100), 108 low-frequency punctuality routes, 123 lost-km routes, and 22 high-frequency EWT routes.",
+    "learn-typescript #1 (merged): strict manifest validation in src/manifest.ts, regular-file PNG and terminal-escaping CLI hardening in src/cli.ts, and live Node 22/24 GitHub Actions CI (43/43 tests, 0 npm audit advisories).",
+    "Added type-checked TypeScript lessons/ (narrowing, discriminated unions, generics, mapped/conditional types, type predicates, satisfies) and six wiki/ pages to learn-typescript."
+  ],
+  "links": [
+    {
+      "label": "sumoward/dublin-ghost-buses",
+      "url": "https://github.com/sumoward/dublin-ghost-buses",
+      "kind": "external"
+    },
+    {
+      "label": "All-Route Graphics Pack (21 Dec 2026)",
+      "url": "https://github.com/sumoward/dublin-ghost-buses/tree/main/docs/route-graphics-2026-12-21",
+      "kind": "external"
+    },
+    {
+      "label": "sumoward/learn-typescript #1",
+      "url": "https://github.com/sumoward/learn-typescript/pull/1",
+      "kind": "external"
+    },
+    {
+      "label": "Site AI Lessons Learned",
+      "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+      "kind": "wiki"
+    }
+  ]
+},
+
+{
   "id": "pi-swarm-t3-status-api-and-build-model-ledger",
   "timestamp": "2026-12-21 08:27 GMT",
   "isoDate": "2026-12-21T08:27:00Z",
