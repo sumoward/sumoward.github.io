@@ -7,6 +7,73 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
 {
+  "id": "i-built-classic-games-and-bridge-tools-for-omarchy",
+  "timestamp": "2026-12-22 21:58 GMT",
+  "isoDate": "2026-12-22T21:58:00Z",
+  "title": "I Built Classic Games (and Bridge Tools) for Omarchy",
+  "tagLabel": "Omarchy · Games · Dell",
+  "categories": [
+    "shipping",
+    "ux"
+  ],
+  "summary": "I built the classic games that should exist on Omarchy — Hangman, a kids' Hangman, an ASCII roguelike, a text MUD, a Classic Games suite and a Chrome extension — plus Bridge Tools, a duplicate bridge scorer, traveller and convention card. All offline, MIT-licensed and running on my older Dell.",
+  "body": [
+    "I put Omarchy on an older Dell Latitude 5310 recently and it turned into a proper little workstation again. The obvious next step, at least to me, was games — not a storefront, not an account, not a 40 GB download, just the classic games that should exist on any desktop, built to a standard I would be happy to leave in front of my kids. So I built them: Hangman, a kids' Hangman, an ASCII roguelike, a text MUD, a Classic Games suite to launch the lot, a Chrome version of the kids' game — and, because duplicate bridge is the other game I actually play, a Bridge Tools plugin with a scorer, traveller and convention card. Everything is offline, MIT-licensed, and dependency-free beyond Python 3.10+ or plain QML/JavaScript.",
+    "## Hangman, twice",
+    "Omarchy Hangman is the terminal version: kid-safe word categories with a hint for every word, three difficulty levels, an ASCII gallows, hints that cost points rather than lives, and a score and streak that carry across rounds. I have since added a proper on-screen keyboard view, a solve-the-word option for when you are sure, a two-player mode where one person sets the word, and expanded it to nine categories. A seed flag makes word choice reproducible, which is handy for sharing a puzzle or writing tests.",
+    "Kids Hangman is the same idea rebuilt for Senior Infants to 1st Class, about age five to seven, as an Omarchy shell plugin (io.github.sumoward.kids-hangman): big tappable letters, short phonetic words at the easy level, six subjects from animals and dinosaurs to space and colours and shapes, and a cheerful picture that builds piece by piece with each wrong guess instead of anything grim. I fixed a round of rough edges in it this evening — the kind you only notice when small hands are actually tapping the letters.",
+    "## A dungeon and a starship",
+    "The ASCII roguelike — my Dungeon Hacker — is one Python file, standard library only: a procedurally generated dungeon in fog of war, rats, goblins, orcs, trolls and dragons, gold, swords, armour, potions and scrolls, stairs down, and permanent death. I upgraded it with raycast line-of-sight so what you can see feels fair, doors and traps to make corridors interesting, and an Amulet to chase at depth so a run has a goal beyond survival. It also has a line-based MUD mode with typed commands for plain terminals and screen readers, and colour is decorative only — every entity is identified by its glyph.",
+    "Away Team MUD is an original science-fiction text adventure: I am the captain of a starship in orbit over a rust-red planet, something down there is still transmitting, and I beam down to investigate the ruins and bring the beacon core home. It now runs to fourteen rooms with a fuller verb set, so examining, taking, using and talking your way through it feels like the text adventures I grew up with rather than a menu in disguise.",
+    "## One suite to launch them",
+    "Omarchy Classic Games is the suite that ties it together: one launcher and one bar widget (io.github.sumoward.classic-games) for Hangman, the roguelike and the MUD, and I have built Solitaire, Minesweeper, Snake, Blocks and 2048 directly into the suite so the whole set is there without extra installs. The Dell also has the Arch packages aisleriot and gnome-mines for the full-fat Solitaire and Minesweeper. Keyboard-first, plain text, no colour-only meaning, NO_COLOR respected — accessibility was a design constraint from the start, not a patch at the end.",
+    "## Kids Hangman in Chrome",
+    "Because not every machine my kids touch runs Omarchy, Kids Hangman is also a Chrome extension, Manifest V3, fully offline: no tracking, no network calls, no account, and the only permission is storage, used to remember the score, streak and last subject and level in the browser. I added proper icons, gentle sounds and a read-aloud option so early readers can hear the word and the hint. Until the Chrome Web Store listing is live it installs the developer-mode way — load the extension folder unpacked — and I would rather say that plainly than pretend a store listing exists before it does.",
+    "## Bridge Tools",
+    "The newest piece is Bridge Tools (io.github.sumoward.bridge-tools), a duplicate bridge scorer, traveller and convention card in one offline Omarchy plugin. The scorer handles level, suit, declarer, doubles and redoubles, vulnerability and tricks, with NS/EW scores and IMPs against par or datum. The traveller tracks boards, pairs, contracts and leads, works out matchpoints, percentages and running totals, and exports CSV and JSON. The convention card is editable — Acol by default — and saves, prints and exports as text. No bidding trainer, no accounts, no network beyond localhost, and my data stays in a local file. The repository, sumoward/omarchy-bridge-tools, is now public.",
+    "## On the Dell, and the marketplace",
+    "All of this is installed and running on the Dell — I have a screenshot of the roguelike running on that machine, not a mock-up — because an older laptop that boots fast and tiles crisply is exactly the machine these games are for. Small, honest, terminal-first games that work on the machine you already have: that is the whole pitch. I have submitted all six plugins for listing on the Omarchy marketplace (issues 19380 to 19385 in omacom/omarchy-plugin-marketplace); submitting and listing are two different things, they are not listed yet, and I will update this post when the listings are actually live rather than claiming it early. In the meantime every repository below is public, MIT-licensed, tested, and clone-and-play."
+  ],
+  "highlights": [
+    "Hangman (terminal, nine categories, keyboard view, solve option, two-player) and Kids Hangman (Omarchy plugin + Chrome extension) for age five to seven.",
+    "ASCII roguelike / Dungeon Hacker: raycast line-of-sight, doors, traps, an Amulet, permadeath, MUD mode for screen readers.",
+    "Away Team MUD: original sci-fi text adventure, fourteen rooms, fuller verb set.",
+    "Classic Games suite with built-in Solitaire, Minesweeper, Snake, Blocks and 2048, plus aisleriot and gnome-mines on the Dell.",
+    "Bridge Tools (io.github.sumoward.bridge-tools): duplicate scorer, traveller and convention card, offline; repository now public.",
+    "Marketplace: all six plugins submitted for listing (issues 19380-19385) — not listed yet."
+  ],
+  "links": [
+    {
+      "label": "sumoward/omarchy-hangman",
+      "url": "https://github.com/sumoward/omarchy-hangman"
+    },
+    {
+      "label": "sumoward/omarchy-kids-hangman",
+      "url": "https://github.com/sumoward/omarchy-kids-hangman"
+    },
+    {
+      "label": "sumoward/omarchy-ascii-roguelike",
+      "url": "https://github.com/sumoward/omarchy-ascii-roguelike"
+    },
+    {
+      "label": "sumoward/omarchy-away-team-mud",
+      "url": "https://github.com/sumoward/omarchy-away-team-mud"
+    },
+    {
+      "label": "sumoward/omarchy-classic-games",
+      "url": "https://github.com/sumoward/omarchy-classic-games"
+    },
+    {
+      "label": "sumoward/kids-hangman-chrome",
+      "url": "https://github.com/sumoward/kids-hangman-chrome"
+    },
+    {
+      "label": "sumoward/omarchy-bridge-tools",
+      "url": "https://github.com/sumoward/omarchy-bridge-tools"
+    }
+  ]
+},
+{
   "id": "filling-the-gaps-in-the-devin-ecosystem",
   "timestamp": "2026-12-22 11:00 GMT",
   "isoDate": "2026-12-22T11:00:00Z",

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Built Classic Games (and Bridge Tools) for Omarchy — Brian Ward (sumoward)</title>
+  <meta name="description" content="I built the classic games that should exist on Omarchy — Hangman, a kids&#x27; Hangman, an ASCII roguelike, a text MUD, a Classic Games suite and a Chrome extension — plus Bridge Tools, a duplicate bridge scorer, traveller and convention card. All offline, MIT-licensed and running on my older Dell.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/i-built-classic-games-and-bridge-tools-for-omarchy.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/i-built-classic-games-and-bridge-tools-for-omarchy.html">
+  <meta property="og:title" content="I Built Classic Games (and Bridge Tools) for Omarchy">
+  <meta property="og:description" content="I built the classic games that should exist on Omarchy — Hangman, a kids&#x27; Hangman, an ASCII roguelike, a text MUD, a Classic Games suite and a Chrome extension — plus Bridge Tools, a duplicate bridge scorer, traveller and convention card. All offline, MIT-licensed and running on my older Dell.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-22T21:58:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="I Built Classic Games (and Bridge Tools) for Omarchy">
+  <meta name="twitter:description" content="I built the classic games that should exist on Omarchy — Hangman, a kids&#x27; Hangman, an ASCII roguelike, a text MUD, a Classic Games suite and a Chrome extension — plus Bridge Tools, a duplicate bridge scorer, traveller and convention card. All offline, MIT-licensed and running on my older Dell.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "I Built Classic Games (and Bridge Tools) for Omarchy",
+  "description": "I built the classic games that should exist on Omarchy — Hangman, a kids' Hangman, an ASCII roguelike, a text MUD, a Classic Games suite and a Chrome extension — plus Bridge Tools, a duplicate bridge scorer, traveller and convention card. All offline, MIT-licensed and running on my older Dell.",
+  "datePublished": "2026-12-22T21:58:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/i-built-classic-games-and-bridge-tools-for-omarchy.html",
+  "url": "https://sumoward.github.io/blog/i-built-classic-games-and-bridge-tools-for-omarchy.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-22T21:58:00Z">2026-12-22 21:58 GMT</time>
+              <span class="project-surface">Omarchy · Games · Dell</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/i-built-classic-games-and-bridge-tools-for-omarchy.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">I Built Classic Games (and Bridge Tools) for Omarchy</h1>
+          <p class="post-summary">I built the classic games that should exist on Omarchy — Hangman, a kids&#x27; Hangman, an ASCII roguelike, a text MUD, a Classic Games suite and a Chrome extension — plus Bridge Tools, a duplicate bridge scorer, traveller and convention card. All offline, MIT-licensed and running on my older Dell.</p>
+          <div class="post-body">
+            <p>I put Omarchy on an older Dell Latitude 5310 recently and it turned into a proper little workstation again. The obvious next step, at least to me, was games — not a storefront, not an account, not a 40 GB download, just the classic games that should exist on any desktop, built to a standard I would be happy to leave in front of my kids. So I built them: Hangman, a kids&#x27; Hangman, an ASCII roguelike, a text MUD, a Classic Games suite to launch the lot, a Chrome version of the kids&#x27; game — and, because duplicate bridge is the other game I actually play, a Bridge Tools plugin with a scorer, traveller and convention card. Everything is offline, MIT-licensed, and dependency-free beyond Python 3.10+ or plain QML/JavaScript.</p>
+            <h2 class="post-subhead">Hangman, twice</h2>
+            <p>Omarchy Hangman is the terminal version: kid-safe word categories with a hint for every word, three difficulty levels, an ASCII gallows, hints that cost points rather than lives, and a score and streak that carry across rounds. I have since added a proper on-screen keyboard view, a solve-the-word option for when you are sure, a two-player mode where one person sets the word, and expanded it to nine categories. A seed flag makes word choice reproducible, which is handy for sharing a puzzle or writing tests.</p>
+            <p>Kids Hangman is the same idea rebuilt for Senior Infants to 1st Class, about age five to seven, as an Omarchy shell plugin (io.github.sumoward.kids-hangman): big tappable letters, short phonetic words at the easy level, six subjects from animals and dinosaurs to space and colours and shapes, and a cheerful picture that builds piece by piece with each wrong guess instead of anything grim. I fixed a round of rough edges in it this evening — the kind you only notice when small hands are actually tapping the letters.</p>
+            <h2 class="post-subhead">A dungeon and a starship</h2>
+            <p>The ASCII roguelike — my Dungeon Hacker — is one Python file, standard library only: a procedurally generated dungeon in fog of war, rats, goblins, orcs, trolls and dragons, gold, swords, armour, potions and scrolls, stairs down, and permanent death. I upgraded it with raycast line-of-sight so what you can see feels fair, doors and traps to make corridors interesting, and an Amulet to chase at depth so a run has a goal beyond survival. It also has a line-based MUD mode with typed commands for plain terminals and screen readers, and colour is decorative only — every entity is identified by its glyph.</p>
+            <p>Away Team MUD is an original science-fiction text adventure: I am the captain of a starship in orbit over a rust-red planet, something down there is still transmitting, and I beam down to investigate the ruins and bring the beacon core home. It now runs to fourteen rooms with a fuller verb set, so examining, taking, using and talking your way through it feels like the text adventures I grew up with rather than a menu in disguise.</p>
+            <h2 class="post-subhead">One suite to launch them</h2>
+            <p>Omarchy Classic Games is the suite that ties it together: one launcher and one bar widget (io.github.sumoward.classic-games) for Hangman, the roguelike and the MUD, and I have built Solitaire, Minesweeper, Snake, Blocks and 2048 directly into the suite so the whole set is there without extra installs. The Dell also has the Arch packages aisleriot and gnome-mines for the full-fat Solitaire and Minesweeper. Keyboard-first, plain text, no colour-only meaning, NO_COLOR respected — accessibility was a design constraint from the start, not a patch at the end.</p>
+            <h2 class="post-subhead">Kids Hangman in Chrome</h2>
+            <p>Because not every machine my kids touch runs Omarchy, Kids Hangman is also a Chrome extension, Manifest V3, fully offline: no tracking, no network calls, no account, and the only permission is storage, used to remember the score, streak and last subject and level in the browser. I added proper icons, gentle sounds and a read-aloud option so early readers can hear the word and the hint. Until the Chrome Web Store listing is live it installs the developer-mode way — load the extension folder unpacked — and I would rather say that plainly than pretend a store listing exists before it does.</p>
+            <h2 class="post-subhead">Bridge Tools</h2>
+            <p>The newest piece is Bridge Tools (io.github.sumoward.bridge-tools), a duplicate bridge scorer, traveller and convention card in one offline Omarchy plugin. The scorer handles level, suit, declarer, doubles and redoubles, vulnerability and tricks, with NS/EW scores and IMPs against par or datum. The traveller tracks boards, pairs, contracts and leads, works out matchpoints, percentages and running totals, and exports CSV and JSON. The convention card is editable — Acol by default — and saves, prints and exports as text. No bidding trainer, no accounts, no network beyond localhost, and my data stays in a local file. The repository, sumoward/omarchy-bridge-tools, is now public.</p>
+            <h2 class="post-subhead">On the Dell, and the marketplace</h2>
+            <p>All of this is installed and running on the Dell — I have a screenshot of the roguelike running on that machine, not a mock-up — because an older laptop that boots fast and tiles crisply is exactly the machine these games are for. Small, honest, terminal-first games that work on the machine you already have: that is the whole pitch. I have submitted all six plugins for listing on the Omarchy marketplace (issues 19380 to 19385 in omacom/omarchy-plugin-marketplace); submitting and listing are two different things, they are not listed yet, and I will update this post when the listings are actually live rather than claiming it early. In the meantime every repository below is public, MIT-licensed, tested, and clone-and-play.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Hangman (terminal, nine categories, keyboard view, solve option, two-player) and Kids Hangman (Omarchy plugin + Chrome extension) for age five to seven.</li>
+                <li>ASCII roguelike / Dungeon Hacker: raycast line-of-sight, doors, traps, an Amulet, permadeath, MUD mode for screen readers.</li>
+                <li>Away Team MUD: original sci-fi text adventure, fourteen rooms, fuller verb set.</li>
+                <li>Classic Games suite with built-in Solitaire, Minesweeper, Snake, Blocks and 2048, plus aisleriot and gnome-mines on the Dell.</li>
+                <li>Bridge Tools (io.github.sumoward.bridge-tools): duplicate scorer, traveller and convention card, offline; repository now public.</li>
+                <li>Marketplace: all six plugins submitted for listing (issues 19380-19385) — not listed yet.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-hangman" target="_blank" rel="noopener noreferrer">sumoward/omarchy-hangman &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-kids-hangman" target="_blank" rel="noopener noreferrer">sumoward/omarchy-kids-hangman &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-ascii-roguelike" target="_blank" rel="noopener noreferrer">sumoward/omarchy-ascii-roguelike &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-away-team-mud" target="_blank" rel="noopener noreferrer">sumoward/omarchy-away-team-mud &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-classic-games" target="_blank" rel="noopener noreferrer">sumoward/omarchy-classic-games &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/kids-hangman-chrome" target="_blank" rel="noopener noreferrer">sumoward/kids-hangman-chrome &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-bridge-tools" target="_blank" rel="noopener noreferrer">sumoward/omarchy-bridge-tools &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="filling-the-gaps-in-the-devin-ecosystem.html">Older: Filling the Gaps in the Devin Ecosystem: Upstream Fixes and Four Small Tools &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
