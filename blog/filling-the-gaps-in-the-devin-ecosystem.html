@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filling the Gaps in the Devin Ecosystem: Upstream Fixes and Four Small Tools — Brian Ward (sumoward)</title>
+  <meta name="description" content="I ran a full audit across all 18 CognitionAI repositories and the wider Devin ecosystem, shipped upstream fixes to T3 Code, Scoop Extras, and Hindsight, upgraded devin-db-prune with cross-session transcript search, and published three focused tools for plugin linting, DeepWiki history, and repo-aware session titles.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/filling-the-gaps-in-the-devin-ecosystem.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/filling-the-gaps-in-the-devin-ecosystem.html">
+  <meta property="og:title" content="Filling the Gaps in the Devin Ecosystem: Upstream Fixes and Four Small Tools">
+  <meta property="og:description" content="I ran a full audit across all 18 CognitionAI repositories and the wider Devin ecosystem, shipped upstream fixes to T3 Code, Scoop Extras, and Hindsight, upgraded devin-db-prune with cross-session transcript search, and published three focused tools for plugin linting, DeepWiki history, and repo-aware session titles.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-22T11:00:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Filling the Gaps in the Devin Ecosystem: Upstream Fixes and Four Small Tools">
+  <meta name="twitter:description" content="I ran a full audit across all 18 CognitionAI repositories and the wider Devin ecosystem, shipped upstream fixes to T3 Code, Scoop Extras, and Hindsight, upgraded devin-db-prune with cross-session transcript search, and published three focused tools for plugin linting, DeepWiki history, and repo-aware session titles.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Filling the Gaps in the Devin Ecosystem: Upstream Fixes and Four Small Tools",
+  "description": "I ran a full audit across all 18 CognitionAI repositories and the wider Devin ecosystem, shipped upstream fixes to T3 Code, Scoop Extras, and Hindsight, upgraded devin-db-prune with cross-session transcript search, and published three focused tools for plugin linting, DeepWiki history, and repo-aware session titles.",
+  "datePublished": "2026-12-22T11:00:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/filling-the-gaps-in-the-devin-ecosystem.html",
+  "url": "https://sumoward.github.io/blog/filling-the-gaps-in-the-devin-ecosystem.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-22T11:00:00Z">2026-12-22 11:00 GMT</time>
+              <span class="project-surface">Devin · OSS PRs · Tooling</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/filling-the-gaps-in-the-devin-ecosystem.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Filling the Gaps in the Devin Ecosystem: Upstream Fixes and Four Small Tools</h1>
+          <p class="post-summary">I ran a full audit across all 18 CognitionAI repositories and the wider Devin ecosystem, shipped upstream fixes to T3 Code, Scoop Extras, and Hindsight, upgraded devin-db-prune with cross-session transcript search, and published three focused tools for plugin linting, DeepWiki history, and repo-aware session titles.</p>
+          <div class="post-body">
+            <p>After twelve days of using Devin heavily, I wanted to step back and look at the whole Devin ecosystem from a contributor&#x27;s angle. Instead of just noting friction points, I consolidated my recent opportunity digests, scanned all 18 public repositories under CognitionAI alongside key third-party Devin integrations, and asked two questions: where can I submit clean upstream fixes today, and what structural holes in the local Devin setup can I close with small, focused tools?</p>
+            <h2 class="post-subhead">Upstream fixes — and knowing when not to open a PR</h2>
+            <p>Before writing any code, I live-checked every candidate issue for competing pull requests and maintainer status. That immediately saved wasted effort in two places: CognitionAI/metabase-mcp-server#28 was already fixed on main and published in npm v2.2.0, and awslabs/cli-agent-orchestrator#148 already has an open PR (#465) waiting on a maintainer decision between a built-in provider and a plugin API. Skipping both kept the sprint focused on genuine, unblocked bugs.</p>
+            <p>From there, I tackled three high-signal upstream fixes:</p>
+            <p>1. T3 Code (pingdotgg/t3code#63067, fixing #60734): When running Devin Fusion via ACP with Medium or Low thinking, Devin records an effort-parameterized model ID like fusion-gpt-6-3-astra-medium-sidekick-swe-2-1-medium, while the model picker only indexed the default -high- slug. Pasting the active model ID returned &#x27;No models found&#x27;. I updated packages/client-runtime/src/modelSearch.ts to normalize hyphen-delimited effort tokens when matching hyphenated slugs while keeping exact slug matches ranked first, verified with 9 passing unit tests.</p>
+            <p>2. Scoop Extras (ScoopInstaller/Extras#19920, fixing #19809): Windows Scoop users were stuck on Windsurf 2.3.15 after the Devin Desktop rebrand because the checkver URL and regex no longer matched the new hash-hash path segment and DevinUserSetup filename. I updated bucket/windsurf.json to Devin Desktop 3.18.2 with verified x64 and arm64 SHA256 hashes and fixed checkver and autoupdate while keeping the windsurf manifest name so scoop update windsurf upgrades smoothly.</p>
+            <p>3. Hindsight (sumoward/hindsight branch fix/redirect-auth-7727, addressing #7727): Four stdlib-based Python integrations (devin-desktop, omo, cursor, and hermes) used urllib.request.urlopen, which preserves Authorization: Bearer headers across cross-host HTTP redirects. I added a pure-stdlib _SafeRedirectHandler that strips Authorization, Proxy-Authorization, and Cookie headers on cross-origin redirects or HTTPS downgrades, verified with 55 passing tests including real local-HTTP-server redirect tests. GitHub&#x27;s API blocked external CreatePullRequest on the upstream repo, so the verified branch is staged on my fork ready for review.</p>
+            <h2 class="post-subhead">Closing the local workflow holes</h2>
+            <p>The other half of the audit surfaced recurring gaps across devin-cli, devin-marketplace, and deepwiki issues where a small, zero-dependency companion tool solves the pain immediately without waiting for upstream roadmap changes:</p>
+            <p>1. Cross-session transcript search in sumoward/devin-db-prune (PR #2, passed Devin Review and merged): Alongside unbounded sessions.db WAL growth, users running Devin CLI have no quick way to audit which session ran a given command. I added devin-db-prune search to scan ~/.local/share/devin/cli/transcripts/*.json(l) and sessions.db (prompt_history and message_nodes) with --branch, --session, --source, --limit, and --json filters.</p>
+            <p>2. Claude-to-Devin plugin migration linter (sumoward/devin-plugin-lint): Porting Claude Code plugins to Devin CLI often fails silently because Devin enforces strict YAML frontmatter (rejecting unquoted &#x27;: &#x27; in description: and UTF-8 BOMs) and leaves CLAUDE_PLUGIN_ROOT unset. I shipped a pure-stdlib Python CLI (--fix, --json) plus a Devin SKILL.md that detects and auto-fixes those traps.</p>
+            <p>3. DeepWiki Q&amp;A persistence (sumoward/deepwiki-history): DeepWiki loses Q&amp;A chat threads on page reload (CognitionAI/deepwiki#26). I built a lightweight Manifest V3 Chrome extension that captures exchanges per owner/repo into chrome.storage.local with streaming-safe upserts, popup search, and one-click Markdown export.</p>
+            <p>4. Repo-aware session titles (sumoward/devin-session-title): Multi-session terminal users lose tab space to redundant &#x27;devin: &#x27; prefixes and cannot tell which repository a session belongs to (CognitionAI/devin-cli#86 and #87). Using Devin&#x27;s SessionTitle lifecycle hook, this zero-dependency plugin formats titles as &lt;repo&gt;: &lt;title&gt; (or &lt;repo&gt;@&lt;branch&gt;: &lt;title&gt;), strips redundant prefixes, and passed my own devin-plugin-lint check cleanly.</p>
+            <h2 class="post-subhead">Why this kind of ecosystem sweep pays off</h2>
+            <p>First, every fix solves a real papercut in my own daily workflow. My Windows machine gets clean Scoop updates, T3 Code finds the exact Devin Fusion model ID my session is running, my local transcripts are searchable, my DeepWiki research survives page reloads, and my terminal tabs actually tell me which repo each agent is touching.</p>
+            <p>Second, keeping each utility tiny, dependency-free, and unit-tested keeps the maintenance cost near zero. Pure Python stdlib CLIs and a self-contained MV3 extension work across Windows, WSL, and Linux without fragile dependency trees.</p>
+            <p>Third, contributing upstream to high-leverage tools like T3 Code, Scoop Extras, and Hindsight compounds beyond my own bench. Instead of maintaining private workarounds forever, fixing the root cause in the upstream repo helps every developer running Devin on the same stack.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Opened upstream PRs on pingdotgg/t3code (#63067) and ScoopInstaller/Extras (#19920), plus staged a 55-test security fix for hindsightai/hindsight (#7727).</li>
+                <li>Merged PR #2 on sumoward/devin-db-prune (after passing Devin Review) adding cross-session search over Devin CLI transcripts and sessions.db.</li>
+                <li>Shipped three new zero-dependency Devin utilities: sumoward/devin-plugin-lint, sumoward/deepwiki-history (MV3 Chrome extension), and sumoward/devin-session-title (SessionTitle hook plugin).</li>
+                <li>Benefits: eliminates daily local Devin friction, keeps maintenance near zero with stdlib-only tested tools, and pushes durable fixes upstream for the wider community.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/pingdotgg/t3code/pull/63067" target="_blank" rel="noopener noreferrer">pingdotgg/t3code#63067 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/ScoopInstaller/Extras/pull/19920" target="_blank" rel="noopener noreferrer">ScoopInstaller/Extras#19920 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/devin-db-prune/pull/2" target="_blank" rel="noopener noreferrer">sumoward/devin-db-prune#2 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/devin-plugin-lint" target="_blank" rel="noopener noreferrer">sumoward/devin-plugin-lint &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/deepwiki-history" target="_blank" rel="noopener noreferrer">sumoward/deepwiki-history &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/devin-session-title" target="_blank" rel="noopener noreferrer">sumoward/devin-session-title &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="i-let-my-gaming-laptop-build-its-own-coding-swarm.html">Older: I Let My Gaming Laptop Build Its Own Coding Swarm &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -7,6 +7,77 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
 {
+  "id": "filling-the-gaps-in-the-devin-ecosystem",
+  "timestamp": "2026-12-22 11:00 GMT",
+  "isoDate": "2026-12-22T11:00:00Z",
+  "title": "Filling the Gaps in the Devin Ecosystem: Upstream Fixes and Four Small Tools",
+  "tagLabel": "Devin · OSS PRs · Tooling",
+  "categories": [
+    "shipping",
+    "workflow",
+    "ux"
+  ],
+  "summary": "I ran a full audit across all 18 CognitionAI repositories and the wider Devin ecosystem, shipped upstream fixes to T3 Code, Scoop Extras, and Hindsight, upgraded devin-db-prune with cross-session transcript search, and published three focused tools for plugin linting, DeepWiki history, and repo-aware session titles.",
+  "body": [
+    "After twelve days of using Devin heavily, I wanted to step back and look at the whole Devin ecosystem from a contributor's angle. Instead of just noting friction points, I consolidated my recent opportunity digests, scanned all 18 public repositories under CognitionAI alongside key third-party Devin integrations, and asked two questions: where can I submit clean upstream fixes today, and what structural holes in the local Devin setup can I close with small, focused tools?",
+    "## Upstream fixes — and knowing when not to open a PR",
+    "Before writing any code, I live-checked every candidate issue for competing pull requests and maintainer status. That immediately saved wasted effort in two places: CognitionAI/metabase-mcp-server#28 was already fixed on main and published in npm v2.2.0, and awslabs/cli-agent-orchestrator#148 already has an open PR (#465) waiting on a maintainer decision between a built-in provider and a plugin API. Skipping both kept the sprint focused on genuine, unblocked bugs.",
+    "From there, I tackled three high-signal upstream fixes:",
+    "1. T3 Code (pingdotgg/t3code#63067, fixing #60734): When running Devin Fusion via ACP with Medium or Low thinking, Devin records an effort-parameterized model ID like fusion-gpt-6-3-astra-medium-sidekick-swe-2-1-medium, while the model picker only indexed the default -high- slug. Pasting the active model ID returned 'No models found'. I updated packages/client-runtime/src/modelSearch.ts to normalize hyphen-delimited effort tokens when matching hyphenated slugs while keeping exact slug matches ranked first, verified with 9 passing unit tests.",
+    "2. Scoop Extras (ScoopInstaller/Extras#19920, fixing #19809): Windows Scoop users were stuck on Windsurf 2.3.15 after the Devin Desktop rebrand because the checkver URL and regex no longer matched the new hash-hash path segment and DevinUserSetup filename. I updated bucket/windsurf.json to Devin Desktop 3.18.2 with verified x64 and arm64 SHA256 hashes and fixed checkver and autoupdate while keeping the windsurf manifest name so scoop update windsurf upgrades smoothly.",
+    "3. Hindsight (sumoward/hindsight branch fix/redirect-auth-7727, addressing #7727): Four stdlib-based Python integrations (devin-desktop, omo, cursor, and hermes) used urllib.request.urlopen, which preserves Authorization: Bearer headers across cross-host HTTP redirects. I added a pure-stdlib _SafeRedirectHandler that strips Authorization, Proxy-Authorization, and Cookie headers on cross-origin redirects or HTTPS downgrades, verified with 55 passing tests including real local-HTTP-server redirect tests. GitHub's API blocked external CreatePullRequest on the upstream repo, so the verified branch is staged on my fork ready for review.",
+    "## Closing the local workflow holes",
+    "The other half of the audit surfaced recurring gaps across devin-cli, devin-marketplace, and deepwiki issues where a small, zero-dependency companion tool solves the pain immediately without waiting for upstream roadmap changes:",
+    "1. Cross-session transcript search in sumoward/devin-db-prune (PR #2, passed Devin Review and merged): Alongside unbounded sessions.db WAL growth, users running Devin CLI have no quick way to audit which session ran a given command. I added devin-db-prune search to scan ~/.local/share/devin/cli/transcripts/*.json(l) and sessions.db (prompt_history and message_nodes) with --branch, --session, --source, --limit, and --json filters.",
+    "2. Claude-to-Devin plugin migration linter (sumoward/devin-plugin-lint): Porting Claude Code plugins to Devin CLI often fails silently because Devin enforces strict YAML frontmatter (rejecting unquoted ': ' in description: and UTF-8 BOMs) and leaves CLAUDE_PLUGIN_ROOT unset. I shipped a pure-stdlib Python CLI (--fix, --json) plus a Devin SKILL.md that detects and auto-fixes those traps.",
+    "3. DeepWiki Q&A persistence (sumoward/deepwiki-history): DeepWiki loses Q&A chat threads on page reload (CognitionAI/deepwiki#26). I built a lightweight Manifest V3 Chrome extension that captures exchanges per owner/repo into chrome.storage.local with streaming-safe upserts, popup search, and one-click Markdown export.",
+    "4. Repo-aware session titles (sumoward/devin-session-title): Multi-session terminal users lose tab space to redundant 'devin: ' prefixes and cannot tell which repository a session belongs to (CognitionAI/devin-cli#86 and #87). Using Devin's SessionTitle lifecycle hook, this zero-dependency plugin formats titles as <repo>: <title> (or <repo>@<branch>: <title>), strips redundant prefixes, and passed my own devin-plugin-lint check cleanly.",
+    "## Why this kind of ecosystem sweep pays off",
+    "First, every fix solves a real papercut in my own daily workflow. My Windows machine gets clean Scoop updates, T3 Code finds the exact Devin Fusion model ID my session is running, my local transcripts are searchable, my DeepWiki research survives page reloads, and my terminal tabs actually tell me which repo each agent is touching.",
+    "Second, keeping each utility tiny, dependency-free, and unit-tested keeps the maintenance cost near zero. Pure Python stdlib CLIs and a self-contained MV3 extension work across Windows, WSL, and Linux without fragile dependency trees.",
+    "Third, contributing upstream to high-leverage tools like T3 Code, Scoop Extras, and Hindsight compounds beyond my own bench. Instead of maintaining private workarounds forever, fixing the root cause in the upstream repo helps every developer running Devin on the same stack."
+  ],
+  "highlights": [
+    "Opened upstream PRs on pingdotgg/t3code (#63067) and ScoopInstaller/Extras (#19920), plus staged a 55-test security fix for hindsightai/hindsight (#7727).",
+    "Merged PR #2 on sumoward/devin-db-prune (after passing Devin Review) adding cross-session search over Devin CLI transcripts and sessions.db.",
+    "Shipped three new zero-dependency Devin utilities: sumoward/devin-plugin-lint, sumoward/deepwiki-history (MV3 Chrome extension), and sumoward/devin-session-title (SessionTitle hook plugin).",
+    "Benefits: eliminates daily local Devin friction, keeps maintenance near zero with stdlib-only tested tools, and pushes durable fixes upstream for the wider community."
+  ],
+  "links": [
+    {
+      "label": "pingdotgg/t3code#63067",
+      "url": "https://github.com/pingdotgg/t3code/pull/63067",
+      "kind": "repo"
+    },
+    {
+      "label": "ScoopInstaller/Extras#19920",
+      "url": "https://github.com/ScoopInstaller/Extras/pull/19920",
+      "kind": "repo"
+    },
+    {
+      "label": "sumoward/devin-db-prune#2",
+      "url": "https://github.com/sumoward/devin-db-prune/pull/2",
+      "kind": "repo"
+    },
+    {
+      "label": "sumoward/devin-plugin-lint",
+      "url": "https://github.com/sumoward/devin-plugin-lint",
+      "kind": "repo"
+    },
+    {
+      "label": "sumoward/deepwiki-history",
+      "url": "https://github.com/sumoward/deepwiki-history",
+      "kind": "repo"
+    },
+    {
+      "label": "sumoward/devin-session-title",
+      "url": "https://github.com/sumoward/devin-session-title",
+      "kind": "repo"
+    }
+  ]
+},
+
+{
   "id": "i-let-my-gaming-laptop-build-its-own-coding-swarm",
   "timestamp": "2026-12-22 00:05 GMT",
   "isoDate": "2026-12-22T00:05:00Z",
