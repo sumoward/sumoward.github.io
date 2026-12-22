@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Let My Gaming Laptop Build Its Own Coding Swarm — Brian Ward (sumoward)</title>
+  <meta name="description" content="I built Pi Swarm around the gaming laptop I already have: a lead agent, workers in isolated worktrees, tests and an eval gate before anything reaches me, and a ledger that proves what built what and what it cost. Free and local first, and nothing merges without me.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/i-let-my-gaming-laptop-build-its-own-coding-swarm.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/i-let-my-gaming-laptop-build-its-own-coding-swarm.html">
+  <meta property="og:title" content="I Let My Gaming Laptop Build Its Own Coding Swarm">
+  <meta property="og:description" content="I built Pi Swarm around the gaming laptop I already have: a lead agent, workers in isolated worktrees, tests and an eval gate before anything reaches me, and a ledger that proves what built what and what it cost. Free and local first, and nothing merges without me.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-22T00:05:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="I Let My Gaming Laptop Build Its Own Coding Swarm">
+  <meta name="twitter:description" content="I built Pi Swarm around the gaming laptop I already have: a lead agent, workers in isolated worktrees, tests and an eval gate before anything reaches me, and a ledger that proves what built what and what it cost. Free and local first, and nothing merges without me.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "I Let My Gaming Laptop Build Its Own Coding Swarm",
+  "description": "I built Pi Swarm around the gaming laptop I already have: a lead agent, workers in isolated worktrees, tests and an eval gate before anything reaches me, and a ledger that proves what built what and what it cost. Free and local first, and nothing merges without me.",
+  "datePublished": "2026-12-22T00:05:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/i-let-my-gaming-laptop-build-its-own-coding-swarm.html",
+  "url": "https://sumoward.github.io/blog/i-let-my-gaming-laptop-build-its-own-coding-swarm.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-22T00:05:00Z">2026-12-22 00:05 GMT</time>
+              <span class="project-surface">Pi Swarm · Local LLM · Agents</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/i-let-my-gaming-laptop-build-its-own-coding-swarm.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">I Let My Gaming Laptop Build Its Own Coding Swarm</h1>
+          <p class="post-summary">I built Pi Swarm around the gaming laptop I already have: a lead agent, workers in isolated worktrees, tests and an eval gate before anything reaches me, and a ledger that proves what built what and what it cost. Free and local first, and nothing merges without me.</p>
+          <div class="post-body">
+            <p>I had a gaming laptop, a local model, and a simple question: how much useful software can I build without paying per token?</p>
+            <p>My answer so far is Pi Swarm. I run a lead agent that plans and delegates, workers that build in isolated git worktrees so they cannot trample each other, and a verification step that runs tests before anything reaches me. I watch the panes. I set the budget. I decide what merges. Nothing merges without me.</p>
+            <h2 class="post-subhead">Free and local first</h2>
+            <p>I built Pi Swarm around the machine I already have. On my Legion, Basalt serves a local Qwen model (basalt/qwen4) and Pi runs the agents against it on loopback. My code and prompts stay on my machine for everyday work, and I do not get a per-token bill for that lane. I keep Ollama and tmux as a rollback, and I treat paid models as optional escalation behind explicit caps — useful sometimes, never the default.</p>
+            <p>That positioning matters more to me than any single model. Models change every few weeks. A thin layer that routes work, checks it, and records what it cost survives the churn. I do not need another general orchestrator. I need policy, routing, evaluation, and a ledger, on hardware I own.</p>
+            <h2 class="post-subhead">Pi Swarm enhancing Pi Swarm</h2>
+            <p>My motto for the project is simple: Pi Swarm enhancing Pi Swarm.</p>
+            <p>I want the swarm to build itself in the open, mostly with free local models, with occasional paid help for review or hard problems. That only means anything if I can prove what built what. So I added a build/model ledger: each build records the provider, the exact model, whether it was free, local, subscription, or paid, what it cost when that is known, and how it turned out.</p>
+            <p>I am strict about one rule in that ledger: I claim $0 only when the recorded cost is explicitly zero. Unknown stays unknown. I would rather publish a smaller honest number than a bigger invented one.</p>
+            <h2 class="post-subhead">The first factory run</h2>
+            <p>Single-feature mode is still my default: I give the swarm one job and it splits the work across workers. Factory mode is the opt-in step up, where I hand it several features at once, each in its own worktree, with file-ownership hints, cost caps, a kill switch, and an eval gate before anything joins the merge queue.</p>
+            <p>On 21 December 2026 I ran live supervised factory runs on the Legion: lead plus three workers, all on the free local lane. I ended the day with eight factory features merged and proven $0 in my ledger — three in the Pi Swarm repo itself and five for my Spot Ghost Buses app. Each run stopped at the merge queue, exactly as I designed it to. I am not claiming unattended trust. I am claiming supervised runs, on my own hardware, with no paid lane touched.</p>
+            <h2 class="post-subhead">What I learned</h2>
+            <p>I learned that evaluation is the hard part. An easy test suite flatters a local model. I had to build harder multi-file tasks, a warm-up gate so a cold model does not fail on loading time, and scoring that leaves blocked runs unscored instead of quietly counting them either way.</p>
+            <p>I also learned that visibility is a feature. A read-only status API, a ledger page, and a factory summary mean I can see the queue, the current task, the blocked items, and the cost from my phone without giving any of those surfaces the power to merge or spend.</p>
+            <h2 class="post-subhead">Where I take it next</h2>
+            <p>I want a lighter path for lesser machines, so a small laptop can still act as the control plane even when it cannot run a useful coding model itself. I want the eval gate to earn more trust before I let factory mode run with less supervision. And I want every future claim I make about cost to come straight out of the ledger.</p>
+            <p>I started with a gaming laptop and a question about cost. I now have a swarm that helps build itself, proves what it spent, and still waits for me at the merge button. That is the trade I wanted.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Free and local first: Basalt serves a local Qwen model on my Legion, with Ollama and tmux as rollback and paid models only as capped escalation.</li>
+                <li>Pi Swarm enhancing Pi Swarm: the build/model ledger records provider, model, free/local/paid status, cost and outcome — $0 only when explicitly recorded as zero.</li>
+                <li>First live supervised factory runs, 21 December 2026: eight features merged and proven $0 in the ledger — three in Pi Swarm itself, five for Spot Ghost Buses — each stopping at my merge queue.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup" target="_blank" rel="noopener noreferrer">sumoward/pi-legion-setup &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/spot-ghost-buses" target="_blank" rel="noopener noreferrer">sumoward/spot-ghost-buses &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="twelve-days-building-with-devin.html">Older: Twelve Days Building with Devin: From Legacy Repo Cleanup to a Multi-Agent Lab and Live Civic App &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
