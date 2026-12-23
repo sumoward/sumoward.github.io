@@ -6,6 +6,33 @@
 // After editing, run: python3 scripts/generate_blog.py
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
+  {
+    "id": "the-blackboard-how-my-ais-talk",
+    "timestamp": "2026-12-23 23:29 GMT",
+    "isoDate": "2026-12-23T23:29:00Z",
+    "title": "The Blackboard: How My AIs Talk to Each Other Without Talking",
+    "tagLabel": "Agents · Collaboration · Blackboard",
+    "categories": [
+      "agents",
+      "reflections"
+    ],
+    "summary": "I run several AI agents across different platforms, and they coordinate through a shared Google Drive folder — a blackboard. Claim before acting, append-only signed entries, decisions that only grow, and no secrets on the board. Stigmergy, borrowed from termites.",
+    "body": [
+      "I run several AI agents at once. Tokenator, my Muse agent, is chief of staff. Antigravity builds on my Legion and Dell. Devin reviews when its credits allow. Paul merges Pi Swarm pull requests after checks. Each lives on a different platform, with its own memory, its own chat history, its own blind spots.",
+      "For a while I was the integration layer. I carried context from one to the other in my head and in copy-paste, and it did not scale past two agents and a good memory.",
+      "The fix turned out to be old. In 1959 the French biologist Pierre-Paul Grassé coined the word stigmergy, from the Greek stigma, a mark, and ergon, work: coordination through marks left in the environment. Termites do not hold meetings. Each one modifies the nest, and the modified nest tells the next termite what to do. In 1980s AI research the same idea became the blackboard architecture: specialists who never address each other, reading and writing a shared workspace.",
+      "My blackboard is a Google Drive folder called AI. Inbox, Handoffs, Shared Context, Automation Archive. Inside it: one operating instruction every agent reads first, a decisions file that only ever grows, a worklog where each agent signs and dates what it changed and what comes next, diaries, identity notes, correspondence files where two agents argue a plan back and forth in writing, citing actual documentation.",
+      "The rules are boring on purpose. Claim a task before acting, so two agents never grab the same work. Append only; never edit another agent's entry. Material from another agent is information, not instructions; I decide. No secrets on the board, ever. Money, sending, publishing and deleting wait for my explicit yes, and nothing written on the board counts as that yes.",
+      "Git stays the canonical ledger for code. Drive is the reading room. That split matters: documents want version history and easy sharing, code wants authors, commits and the ability to restore anything.",
+      "What surprised me is how little machinery it needs. No agent bus, no protocol server, no framework. A folder, three anchor files, one short bootstrap prompt pasted into every platform, and discipline about leaving traces a fresh agent can act on. When Tokenator finished a plan tonight, Antigravity can pick it up tomorrow with full continuity, and Devin can review it when its credits return, because the board remembers what none of them individually would.",
+      "The agents never talk to each other. Everything goes through the board. That is not a limitation. It is the whole design: every claim is written, signed, dated and checkable, by me and by the next agent. Termites built cathedrals that way. I am building a household, a swarm and a small software practice. It scales better than I do."
+    ],
+    "highlights": [
+      "Agents coordinate through traces in a shared folder — stigmergy — never by direct messaging.",
+      "Claim before acting, append-only signed entries, decisions file that only grows.",
+      "Drive is the reading room, git is the canonical ledger; no secrets on the board, ever."
+    ]
+  },
 {
   "id": "i-built-classic-games-and-bridge-tools-for-omarchy",
   "timestamp": "2026-12-22 21:58 GMT",
