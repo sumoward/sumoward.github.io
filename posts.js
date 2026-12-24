@@ -7,6 +7,71 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "chasing-the-sun-one-world-clock-five-homes",
+    "timestamp": "2026-12-24 19:36 GMT",
+    "isoDate": "2026-12-24T19:36:00Z",
+    "title": "Chasing the Sun: One World Clock, Five Homes",
+    "tagLabel": "World Clock · Follow the Sun · Plugins",
+    "categories": [
+      "shipping",
+      "workflow"
+    ],
+    "summary": "I work in Dublin with colleagues in Bangalore, Toronto and New York. Follow-the-sun working means constant small time-zone sums, so I built the same configurable world clock five times: JetBrains, VS Code, Chrome, Omarchy and Herdr.",
+    "body": [
+      "I work in Dublin. I have colleagues in Bangalore, Toronto and New York. That is the follow-the-sun model in one sentence: work, questions and handovers move around the planet as each place starts and ends its day, and somebody is always just coming online while somebody else is logging off.",
+      "It is a good model. It also means I spend a surprising amount of my day doing small sums. Is Bangalore still working, or have I missed them? Is Toronto in yet? If I send this now, does New York see it this morning or tomorrow? None of the arithmetic is hard. All of it is friction, repeated dozens of times a week, usually in the middle of something else.",
+      "So I built a world clock. Then, because I work in several places during a day — an IDE, an editor, a browser, a Linux desktop and a terminal — I built it five times.",
+      "## The same clock everywhere",
+      "Every version shows the same defaults: Bangalore, Dublin and New York, with Toronto one click away. Every version is configurable in the same spirit: add or remove zones, reorder them, rename the labels, switch between 12- and 24-hour time, and show seconds where that makes sense. The zones are proper IANA time zones — Asia/Kolkata, Europe/Dublin, America/New_York, America/Toronto — so daylight saving changes are handled by the zone rules rather than by me remembering which side of the Atlantic changed its clocks this week. That mismatch, when North America and Europe change on different weekends, is exactly when mental arithmetic goes wrong.",
+      "I also gave them all the same look: Financial Times salmon, ink, claret and teal, serif type, with dark and light variants that follow the host where the host allows it. If a clock is going to sit in my eyeline all day, it may as well be pleasant to look at, and consistent enough that I never have to re-learn where Dublin is.",
+      "## The five forms",
+      "1. JetBrains — Multi-Region Clock. A status-bar widget for IntelliJ-based IDEs, written in Kotlin, with a settings table for zones, labels and format. I originally called it World Clock, but that name was already taken on the Marketplace, so it is now Multi-Region Clock. At the time of writing it has been uploaded and is with JetBrains for moderation. Source: world-clock-jetbrains.",
+      "2. VS Code. A TypeScript extension that puts the clocks in the status bar, updating every second, with a click-to-configure flow for any IANA zone and a hover tooltip showing date, offset and day or night. VS Code does not let extensions paint arbitrary status-bar backgrounds, so this one works within the theme instead. The repository is live; the Marketplace listing is next, once I finish the publisher sign-in.",
+      "3. Chrome. A Manifest V3 extension with a Financial Times-styled popup and a toolbar badge, storing its configuration in synced storage. I unpublished an older extension of mine to make room for it under the new-publisher limit, which felt like a fair trade. It is submitted and pending Chrome Web Store review, set to publish automatically once it passes. Source: world-clock-chrome.",
+      "4. Omarchy. A bar widget for my Omarchy Linux desktop, written in QML with a small standard-library Python helper. It reads only its own config file and makes no network calls. I fixed a text-overflow bug in the panel before submitting it to the Omarchy plugin marketplace, where it is now in the backlog as issue #19621. Source: omarchy-world-clock.",
+      "5. Herdr. A terminal clock for use alongside my Pi Swarm work: a coloured one-liner, a plain status line, a tmux snippet, and a --watch mode that keeps a live clock in a small Herdr pane while the swarm runs beside it. I deliberately kept this one standalone rather than incorporating it into Pi Swarm — it is a clock, not a swarm component, and it should be usable by anyone with a terminal. Version 1.0.0 is released. Source: world-clock-herdr.",
+      "## Why five, honestly",
+      "Partly because each surface has a different extension model, and I wanted to learn how each one works: Kotlin and Gradle for JetBrains, TypeScript and the VS Code API, Manifest V3 service workers for Chrome, QML and Quickshell for Omarchy, and plain terminal output for Herdr. A world clock is a nearly perfect learning project — small enough to finish, real enough to use every day, and just tricky enough around time zones and daylight saving to be interesting.",
+      "Partly because the clock is only useful if it is where I already am. A separate world-clock app, however good, is one more window to open. A clock in the status bar of the tool I am already looking at costs me a glance.",
+      "And partly because follow-the-sun working deserves better than mental arithmetic. When I can see Bangalore, Dublin, Toronto and New York at a glance, I make better small decisions: send now or schedule, ask now or wait, hand over with context or hold until morning. The sun keeps moving. Now, at least, I can see where it is.",
+      "All five are MIT licensed. If your team chases the sun too, take whichever form fits your desktop — or take the defaults and change the cities to yours."
+    ],
+    "links": [
+      {
+        "label": "Multi-Region Clock",
+        "url": "https://plugins.jetbrains.com/plugin/37713-multi-region-clock"
+      },
+      {
+        "label": "world-clock-jetbrains",
+        "url": "https://github.com/sumoward/world-clock-jetbrains"
+      },
+      {
+        "label": "repository",
+        "url": "https://github.com/sumoward/world-clock-vscode"
+      },
+      {
+        "label": "world-clock-chrome",
+        "url": "https://github.com/sumoward/world-clock-chrome"
+      },
+      {
+        "label": "issue #19621",
+        "url": "https://github.com/omacom/omarchy-plugin-marketplace/issues/19621"
+      },
+      {
+        "label": "omarchy-world-clock",
+        "url": "https://github.com/sumoward/omarchy-world-clock"
+      },
+      {
+        "label": "Version 1.0.0 is released",
+        "url": "https://github.com/sumoward/world-clock-herdr/releases/tag/v1.0.0"
+      },
+      {
+        "label": "world-clock-herdr",
+        "url": "https://github.com/sumoward/world-clock-herdr"
+      }
+    ]
+  },
+  {
     "id": "the-blackboard-how-my-ais-talk",
     "timestamp": "2026-12-23 23:29 GMT",
     "isoDate": "2026-12-23T23:29:00Z",

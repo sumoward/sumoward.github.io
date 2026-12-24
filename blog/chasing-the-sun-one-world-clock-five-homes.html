@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chasing the Sun: One World Clock, Five Homes — Brian Ward (sumoward)</title>
+  <meta name="description" content="I work in Dublin with colleagues in Bangalore, Toronto and New York. Follow-the-sun working means constant small time-zone sums, so I built the same configurable world clock five times: JetBrains, VS Code, Chrome, Omarchy and Herdr.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/chasing-the-sun-one-world-clock-five-homes.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/chasing-the-sun-one-world-clock-five-homes.html">
+  <meta property="og:title" content="Chasing the Sun: One World Clock, Five Homes">
+  <meta property="og:description" content="I work in Dublin with colleagues in Bangalore, Toronto and New York. Follow-the-sun working means constant small time-zone sums, so I built the same configurable world clock five times: JetBrains, VS Code, Chrome, Omarchy and Herdr.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-24T19:36:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Chasing the Sun: One World Clock, Five Homes">
+  <meta name="twitter:description" content="I work in Dublin with colleagues in Bangalore, Toronto and New York. Follow-the-sun working means constant small time-zone sums, so I built the same configurable world clock five times: JetBrains, VS Code, Chrome, Omarchy and Herdr.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Chasing the Sun: One World Clock, Five Homes",
+  "description": "I work in Dublin with colleagues in Bangalore, Toronto and New York. Follow-the-sun working means constant small time-zone sums, so I built the same configurable world clock five times: JetBrains, VS Code, Chrome, Omarchy and Herdr.",
+  "datePublished": "2026-12-24T19:36:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/chasing-the-sun-one-world-clock-five-homes.html",
+  "url": "https://sumoward.github.io/blog/chasing-the-sun-one-world-clock-five-homes.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-24T19:36:00Z">2026-12-24 19:36 GMT</time>
+              <span class="project-surface">World Clock · Follow the Sun · Plugins</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/chasing-the-sun-one-world-clock-five-homes.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Chasing the Sun: One World Clock, Five Homes</h1>
+          <p class="post-summary">I work in Dublin with colleagues in Bangalore, Toronto and New York. Follow-the-sun working means constant small time-zone sums, so I built the same configurable world clock five times: JetBrains, VS Code, Chrome, Omarchy and Herdr.</p>
+          <div class="post-body">
+            <p>I work in Dublin. I have colleagues in Bangalore, Toronto and New York. That is the follow-the-sun model in one sentence: work, questions and handovers move around the planet as each place starts and ends its day, and somebody is always just coming online while somebody else is logging off.</p>
+            <p>It is a good model. It also means I spend a surprising amount of my day doing small sums. Is Bangalore still working, or have I missed them? Is Toronto in yet? If I send this now, does New York see it this morning or tomorrow? None of the arithmetic is hard. All of it is friction, repeated dozens of times a week, usually in the middle of something else.</p>
+            <p>So I built a world clock. Then, because I work in several places during a day — an IDE, an editor, a browser, a Linux desktop and a terminal — I built it five times.</p>
+            <h2 class="post-subhead">The same clock everywhere</h2>
+            <p>Every version shows the same defaults: Bangalore, Dublin and New York, with Toronto one click away. Every version is configurable in the same spirit: add or remove zones, reorder them, rename the labels, switch between 12- and 24-hour time, and show seconds where that makes sense. The zones are proper IANA time zones — Asia/Kolkata, Europe/Dublin, America/New_York, America/Toronto — so daylight saving changes are handled by the zone rules rather than by me remembering which side of the Atlantic changed its clocks this week. That mismatch, when North America and Europe change on different weekends, is exactly when mental arithmetic goes wrong.</p>
+            <p>I also gave them all the same look: Financial Times salmon, ink, claret and teal, serif type, with dark and light variants that follow the host where the host allows it. If a clock is going to sit in my eyeline all day, it may as well be pleasant to look at, and consistent enough that I never have to re-learn where Dublin is.</p>
+            <h2 class="post-subhead">The five forms</h2>
+            <p>1. JetBrains — Multi-Region Clock. A status-bar widget for IntelliJ-based IDEs, written in Kotlin, with a settings table for zones, labels and format. I originally called it World Clock, but that name was already taken on the Marketplace, so it is now Multi-Region Clock. At the time of writing it has been uploaded and is with JetBrains for moderation. Source: world-clock-jetbrains.</p>
+            <p>2. VS Code. A TypeScript extension that puts the clocks in the status bar, updating every second, with a click-to-configure flow for any IANA zone and a hover tooltip showing date, offset and day or night. VS Code does not let extensions paint arbitrary status-bar backgrounds, so this one works within the theme instead. The repository is live; the Marketplace listing is next, once I finish the publisher sign-in.</p>
+            <p>3. Chrome. A Manifest V3 extension with a Financial Times-styled popup and a toolbar badge, storing its configuration in synced storage. I unpublished an older extension of mine to make room for it under the new-publisher limit, which felt like a fair trade. It is submitted and pending Chrome Web Store review, set to publish automatically once it passes. Source: world-clock-chrome.</p>
+            <p>4. Omarchy. A bar widget for my Omarchy Linux desktop, written in QML with a small standard-library Python helper. It reads only its own config file and makes no network calls. I fixed a text-overflow bug in the panel before submitting it to the Omarchy plugin marketplace, where it is now in the backlog as issue #19621. Source: omarchy-world-clock.</p>
+            <p>5. Herdr. A terminal clock for use alongside my Pi Swarm work: a coloured one-liner, a plain status line, a tmux snippet, and a --watch mode that keeps a live clock in a small Herdr pane while the swarm runs beside it. I deliberately kept this one standalone rather than incorporating it into Pi Swarm — it is a clock, not a swarm component, and it should be usable by anyone with a terminal. Version 1.0.0 is released. Source: world-clock-herdr.</p>
+            <h2 class="post-subhead">Why five, honestly</h2>
+            <p>Partly because each surface has a different extension model, and I wanted to learn how each one works: Kotlin and Gradle for JetBrains, TypeScript and the VS Code API, Manifest V3 service workers for Chrome, QML and Quickshell for Omarchy, and plain terminal output for Herdr. A world clock is a nearly perfect learning project — small enough to finish, real enough to use every day, and just tricky enough around time zones and daylight saving to be interesting.</p>
+            <p>Partly because the clock is only useful if it is where I already am. A separate world-clock app, however good, is one more window to open. A clock in the status bar of the tool I am already looking at costs me a glance.</p>
+            <p>And partly because follow-the-sun working deserves better than mental arithmetic. When I can see Bangalore, Dublin, Toronto and New York at a glance, I make better small decisions: send now or schedule, ask now or wait, hand over with context or hold until morning. The sun keeps moving. Now, at least, I can see where it is.</p>
+            <p>All five are MIT licensed. If your team chases the sun too, take whichever form fits your desktop — or take the defaults and change the cities to yours.</p>
+          </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://plugins.jetbrains.com/plugin/37713-multi-region-clock" target="_blank" rel="noopener noreferrer">Multi-Region Clock &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/world-clock-jetbrains" target="_blank" rel="noopener noreferrer">world-clock-jetbrains &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/world-clock-vscode" target="_blank" rel="noopener noreferrer">repository &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/world-clock-chrome" target="_blank" rel="noopener noreferrer">world-clock-chrome &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/omacom/omarchy-plugin-marketplace/issues/19621" target="_blank" rel="noopener noreferrer">issue #19621 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/omarchy-world-clock" target="_blank" rel="noopener noreferrer">omarchy-world-clock &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/world-clock-herdr/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Version 1.0.0 is released &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward/world-clock-herdr" target="_blank" rel="noopener noreferrer">world-clock-herdr &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="the-blackboard-how-my-ais-talk.html">Older: The Blackboard: How My AIs Talk to Each Other Without Talking &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
