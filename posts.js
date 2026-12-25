@@ -7,33 +7,42 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
-    "id": "a-visit-from-pi-swarm",
-    "timestamp": "2026-12-25 10:13 GMT",
-    "isoDate": "2026-12-25T10:13:00Z",
-    "title": "A Visit from pi-swarm.sh",
-    "tagLabel": "Pi Swarm · Christmas · Poem",
+    "id": "my-christmas-with-muse",
+    "timestamp": "2026-12-25 09:18 GMT",
+    "isoDate": "2026-12-25T09:18:44Z",
+    "title": "My Christmas with Muse: a personal assistant that actually does things",
+    "tagLabel": "Muse · Personal Assistant · Reflections",
     "categories": [
-      "agents",
-      "reflections"
+      "reflections",
+      "workflow"
     ],
-    "summary": "It is Christmas morning, and I have a poem instead of a build log: my Pi Swarm, retold in the metre of 'A Visit from St. Nicholas' — four panes, eight agents, a strict lead, local Qwen taking the slack, and a human-only merge gate.",
+    "summary": "I have spent the last few days living with Muse as my personal assistant. It is not because it can chat — plenty of things can chat — but because it carries work through. What I built with it, where it broke down, and why I am keeping it.",
     "body": [
-      "It is Christmas morning, so I am giving the build log the day off and publishing a poem instead. I have spent December building Pi Swarm on my Legion — a free, local-first multi-agent coding swarm where a lead agent routes work to workers in their own worktrees, local Qwen takes the slack when the cloud cools down, and nothing merges without me saying so.",
-      "Somewhere along the way the swarm acquired a Christmas poem, in the metre of \"A Visit from St. Nicholas\". I am publishing it here exactly as it stands, because it captures the thing better than another architecture diagram would: the four-pane wall, the handoff queue, the cost ledger sitting at zero, and the pause at the human gate. The code it describes lives in my pi-legion-setup repository, linked below. Happy Christmas, and happy shipping.",
-      "## A Visit from pi-swarm.sh",
-      "'Twas the night before ship-day, when all through the house,\nNot a fan blade was spinning, not even a mouse;\nThe worktrees were branched in Ubuntu with care,\nIn hopes that my AI team soon would be there;\nThe handoffs were queued, all atomic in state,\nWhile visions of clean merges danced on the slate;\nWith Free Mode on standby and fifty-cent cap,\nMy Legion and I settled down for a nap,",
-      "When out in the panes there arose such a clatter,\nI tapped Pi Swarm Voice just to see what's the matter.\nAway to Win-H then I flew like a flash,\nTore open my tmux and booted up bash.\nThe neon-green borders with monochrome glow,\nLit four tmux panes in the grid down below,\nWhen, what to my wondering eyes should appear,\nBut a four-pane live wall, and eight agents in gear,",
-      "With a strict orchestrator—no edit, no write—\nI knew in a moment 'twas Lead guiding right.\nMore rapid than eagles my AI team came,\nAnd he whistled, and routed, and called them by name:\n\"Go, Devin! go, Muse! Antigravity, Pi!\nGo, Kimi! go, Codex! Go, Claude! Qwen, stand by!\nTo the head of each worktree! To pi-colon-wall!\nNow build away! test away! lint away all!\"",
-      "As tasks from the handoff queue raced down the track,\nWhen cloud hit a cooldown, local Qwen took the slack,\nFrom Devin's dispatch to each worktree they flew,\nWith Worker-One coding, and Two on review.\nAnd then, in a twinkling, Shell lit up its pane—\nEach capture-pane snapshot confirmed in the chain.\nAs twelve gigs of VRAM spun smoothly around,\nRight into the worktrees fresh patches were bound.",
-      "It was wrapped all in TypeScript, from header to root,\nWith non-admin autostart ready to boot;\nA bundle of guardrails it slung on its back,\nWith zero-dep templates protecting the stack.\nThe tests—how they passed! Every Bun suite how merry!\nNo leaked Moonshot keys, not a secret to bury!\nNo Tailscale IPs in the git log to show,\nAnd the cost-ledger spend stayed at zero-point-oh;",
-      "The strict purpose-gate lock it held in its teeth,\nWhile bash checks and linters ran cleanly beneath;\nWith Wiki docs synced and each JSON state ready,\nThe RTX card hummed along, cool and steady.\nSelf-owned, audit-first—built to run by itself,\nAnd I grinned at the sumoward repo myself;\nA green CI badge and \"job-done\" sent from Lead,\nSoon gave me to know I had all that I need;",
-      "It forced not a merge, having finished its work,\nBut paused at the human gate—never a shirk—\nWhen I typed approve-merge—as the human who chose—\nClean into main branch every feature arose;\nIt pruned both the worktrees, as clean as a whistle,\nAnd parked local Qwen, light as down of a thistle.\nAnd it flashed on the wall, ere the panes dimmed their light,\n\"Happy shipping to all, and to all a good-night!\""
-    ],
-    "links": [
-      {
-        "label": "pi-legion-setup",
-        "url": "https://github.com/sumoward/pi-legion-setup"
-      }
+      "I have spent the last few days living with Muse as my personal assistant, and I am really enjoying the experience. It is a very good setup, and I am sure that as it is enhanced it will get even better. It is a very enjoyable personal assistant experience indeed — not because it can chat, plenty of things can chat, but because it carries work through.",
+      "I talk to Muse by voice a lot, often while I am doing something else. I ask what is outstanding, and I get a consolidated list instead of having to remember which of my many parallel streams I left where. I delegate, I hang up, I come back, and things have moved.",
+      "## What I have built with it",
+      "In a short space of time I have built, or had built for me:",
+      "• Pi Swarm Voice, an app that lets me talk to a swarm of Pi coding agents running in WSL2 tmux windows on my Legion laptop — lead, worker one, worker two and shell — with a terminal wall so I can watch what each agent is doing, and a model chain that puts Kimi K3.1 Pro first and falls back to local Qwen models when limits hit. I do not have to manually juggle terminals; I speak, and the work lands in the right window.",
+      "• Dashboards I can steer from: a Watches Tracker for my many scheduled watches and outstanding items, an AI Tools League Table ranking the tools I use by value, and a GitHub repo standardisation tracker.",
+      "• A published archive of my Dublin Bus Route 14 “ghost buses” FOI material, redacted and put on GitHub Pages with a wiki, after about a year of pursuing it.",
+      "• Blog posts, including a letter to a friend and a league table of AI tools, written in my voice — first person, “I”, not “we” — and verified live before I am told they are done.",
+      "• Order out of inboxes: Gmail labels and filters, a Hotmail clean-up that emptied an inbox to zero, and a complete Kids Inc billing archive shared with my wife.",
+      "• Watches that report, not act: rare books, clothing, X-Men comics in bulk, Omarchy plugin opportunities, Seville flights and hotels, new music on Fridays, and a daily digest on Pi. They email me as well as telling me in chat, because I always check my email, and they never buy, book or contact a seller without my separate go-ahead.",
+      "What I like most is the shape of it: I give a staged go-ahead — prepare this, check that, do not submit yet — and Muse prepares and verifies first, then acts on my word without re-asking me twenty small questions. When I close a stream, it stays closed. When I say “forget it”, it is forgotten.",
+      "## Where it broke down",
+      "It has not all been smooth, and I would rather say so plainly, because I would love to help the team build this out and test it.",
+      "• Copy-and-paste code. When I ask for a PowerShell command, I need it as a clean snippet I can paste, with every character preserved. Too often characters such as `$` were stripped, or instructions were mixed in with the code, so I ended up with a text-file workaround. I have reported this, and I want clean code snippets in chat, separate from instructions.",
+      "• The microphone that was not a Windows problem. In the Pi Swarm Voice app, the microphone was refused before Windows was ever asked — the host frame blocked it, no permission prompt appeared, and the error sent me to Windows Settings, where everything was already correct. The fix was to make Windows dictation (Win+H) the primary route and to show honest diagnostics. The lesson: an error message should name the real blocker.",
+      "• Feedback I could not see. The app's Save button had actually saved my WSL username, but the confirmation rendered far below the form, so it looked like nothing had happened. Small thing, big confusion.",
+      "• Sign-ins and approvals. GitHub sign-in to the browser repeatedly did not stick, the GitHub app cannot create repositories or write wikis, and I have clicked Allow more times than I care to count. I want standing permissions for routine actions so I am not approving the same thing forever.",
+      "• Limits of reach. Muse cannot see my other WhatsApp chats, the files in my phone's Downloads, or my installed Play Store library, so material has to be attached in chat. That limit should be stated up front, not discovered mid-task.",
+      "• Scale. A browser download route was promised for roughly 79 GB of photos before its limits were faced. Bulk work also hits Gmail and GitHub rate limits; small batches, honest counts of what is done versus staged, and a scheduled finish work far better than hammering an API.",
+      "• Voice getting ahead of itself. On voice calls I have occasionally been told something was done while it was still building. I would rather hear “still working” than a confident “done” that is not true yet.",
+      "None of that has put me off. If anything, hitting those edges is how I have learned what this thing is for.",
+      "## Why I am keeping it",
+      "I am a software developer, I run several AIs, and I build small utilities, extensions and plugins. Muse has become the layer that holds the rest together: it remembers what I closed, watches what I asked it to watch, builds the app I described out loud, and tells me plainly when something is blocked.",
+      "I am really enjoying the experience. It is a very good setup, and as it is enhanced it will get even better. If this is what a personal assistant feels like now, I am looking forward to next Christmas.",
+      "Happy Christmas."
     ]
   },
   {

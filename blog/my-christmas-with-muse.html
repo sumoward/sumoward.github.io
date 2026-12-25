@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Christmas with Muse: a personal assistant that actually does things — Brian Ward (sumoward)</title>
+  <meta name="description" content="I have spent the last few days living with Muse as my personal assistant. It is not because it can chat — plenty of things can chat — but because it carries work through. What I built with it, where it broke down, and why I am keeping it.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/my-christmas-with-muse.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/my-christmas-with-muse.html">
+  <meta property="og:title" content="My Christmas with Muse: a personal assistant that actually does things">
+  <meta property="og:description" content="I have spent the last few days living with Muse as my personal assistant. It is not because it can chat — plenty of things can chat — but because it carries work through. What I built with it, where it broke down, and why I am keeping it.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-25T09:18:44Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="My Christmas with Muse: a personal assistant that actually does things">
+  <meta name="twitter:description" content="I have spent the last few days living with Muse as my personal assistant. It is not because it can chat — plenty of things can chat — but because it carries work through. What I built with it, where it broke down, and why I am keeping it.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "My Christmas with Muse: a personal assistant that actually does things",
+  "description": "I have spent the last few days living with Muse as my personal assistant. It is not because it can chat — plenty of things can chat — but because it carries work through. What I built with it, where it broke down, and why I am keeping it.",
+  "datePublished": "2026-12-25T09:18:44Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/my-christmas-with-muse.html",
+  "url": "https://sumoward.github.io/blog/my-christmas-with-muse.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-25T09:18:44Z">2026-12-25 09:18 GMT</time>
+              <span class="project-surface">Muse · Personal Assistant · Reflections</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/my-christmas-with-muse.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">My Christmas with Muse: a personal assistant that actually does things</h1>
+          <p class="post-summary">I have spent the last few days living with Muse as my personal assistant. It is not because it can chat — plenty of things can chat — but because it carries work through. What I built with it, where it broke down, and why I am keeping it.</p>
+          <div class="post-body">
+            <p>I have spent the last few days living with Muse as my personal assistant, and I am really enjoying the experience. It is a very good setup, and I am sure that as it is enhanced it will get even better. It is a very enjoyable personal assistant experience indeed — not because it can chat, plenty of things can chat, but because it carries work through.</p>
+            <p>I talk to Muse by voice a lot, often while I am doing something else. I ask what is outstanding, and I get a consolidated list instead of having to remember which of my many parallel streams I left where. I delegate, I hang up, I come back, and things have moved.</p>
+            <h2 class="post-subhead">What I have built with it</h2>
+            <p>In a short space of time I have built, or had built for me:</p>
+            <p>• Pi Swarm Voice, an app that lets me talk to a swarm of Pi coding agents running in WSL2 tmux windows on my Legion laptop — lead, worker one, worker two and shell — with a terminal wall so I can watch what each agent is doing, and a model chain that puts Kimi K3.1 Pro first and falls back to local Qwen models when limits hit. I do not have to manually juggle terminals; I speak, and the work lands in the right window.</p>
+            <p>• Dashboards I can steer from: a Watches Tracker for my many scheduled watches and outstanding items, an AI Tools League Table ranking the tools I use by value, and a GitHub repo standardisation tracker.</p>
+            <p>• A published archive of my Dublin Bus Route 14 “ghost buses” FOI material, redacted and put on GitHub Pages with a wiki, after about a year of pursuing it.</p>
+            <p>• Blog posts, including a letter to a friend and a league table of AI tools, written in my voice — first person, “I”, not “we” — and verified live before I am told they are done.</p>
+            <p>• Order out of inboxes: Gmail labels and filters, a Hotmail clean-up that emptied an inbox to zero, and a complete Kids Inc billing archive shared with my wife.</p>
+            <p>• Watches that report, not act: rare books, clothing, X-Men comics in bulk, Omarchy plugin opportunities, Seville flights and hotels, new music on Fridays, and a daily digest on Pi. They email me as well as telling me in chat, because I always check my email, and they never buy, book or contact a seller without my separate go-ahead.</p>
+            <p>What I like most is the shape of it: I give a staged go-ahead — prepare this, check that, do not submit yet — and Muse prepares and verifies first, then acts on my word without re-asking me twenty small questions. When I close a stream, it stays closed. When I say “forget it”, it is forgotten.</p>
+            <h2 class="post-subhead">Where it broke down</h2>
+            <p>It has not all been smooth, and I would rather say so plainly, because I would love to help the team build this out and test it.</p>
+            <p>• Copy-and-paste code. When I ask for a PowerShell command, I need it as a clean snippet I can paste, with every character preserved. Too often characters such as `$` were stripped, or instructions were mixed in with the code, so I ended up with a text-file workaround. I have reported this, and I want clean code snippets in chat, separate from instructions.</p>
+            <p>• The microphone that was not a Windows problem. In the Pi Swarm Voice app, the microphone was refused before Windows was ever asked — the host frame blocked it, no permission prompt appeared, and the error sent me to Windows Settings, where everything was already correct. The fix was to make Windows dictation (Win+H) the primary route and to show honest diagnostics. The lesson: an error message should name the real blocker.</p>
+            <p>• Feedback I could not see. The app&#x27;s Save button had actually saved my WSL username, but the confirmation rendered far below the form, so it looked like nothing had happened. Small thing, big confusion.</p>
+            <p>• Sign-ins and approvals. GitHub sign-in to the browser repeatedly did not stick, the GitHub app cannot create repositories or write wikis, and I have clicked Allow more times than I care to count. I want standing permissions for routine actions so I am not approving the same thing forever.</p>
+            <p>• Limits of reach. Muse cannot see my other WhatsApp chats, the files in my phone&#x27;s Downloads, or my installed Play Store library, so material has to be attached in chat. That limit should be stated up front, not discovered mid-task.</p>
+            <p>• Scale. A browser download route was promised for roughly 79 GB of photos before its limits were faced. Bulk work also hits Gmail and GitHub rate limits; small batches, honest counts of what is done versus staged, and a scheduled finish work far better than hammering an API.</p>
+            <p>• Voice getting ahead of itself. On voice calls I have occasionally been told something was done while it was still building. I would rather hear “still working” than a confident “done” that is not true yet.</p>
+            <p>None of that has put me off. If anything, hitting those edges is how I have learned what this thing is for.</p>
+            <h2 class="post-subhead">Why I am keeping it</h2>
+            <p>I am a software developer, I run several AIs, and I build small utilities, extensions and plugins. Muse has become the layer that holds the rest together: it remembers what I closed, watches what I asked it to watch, builds the app I described out loud, and tells me plainly when something is blocked.</p>
+            <p>I am really enjoying the experience. It is a very good setup, and as it is enhanced it will get even better. If this is what a personal assistant feels like now, I am looking forward to next Christmas.</p>
+            <p>Happy Christmas.</p>
+          </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="chasing-the-sun-one-world-clock-five-homes.html">Older: Chasing the Sun: One World Clock, Five Homes &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
