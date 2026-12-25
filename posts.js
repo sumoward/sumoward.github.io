@@ -7,6 +7,53 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "learn-bash-omarchy-check-and-omarchy-calendar-v1-4-0",
+    "timestamp": "2026-12-25 20:24 GMT",
+    "isoDate": "2026-12-25T20:24:00Z",
+    "title": "Day 9 in Bash (omarchy-check) and Upstream Shipping in omarchy-calendar v1.4.0",
+    "tagLabel": "Shipping",
+    "categories": [
+      "shipping",
+      "workflow"
+    ],
+    "summary": "Two quiet Christmas-day milestones landed: Day 9 of my language series shipped omarchy-check in sumoward/learn-bash with 12 Bats tests and ShellCheck clean, and my upstream popup-anchoring PR for crmne/omarchy-calendar was confirmed shipped in v1.4.0.",
+    "body": [
+      "For Day 9 of the language-learning series, I shipped omarchy-check in sumoward/learn-bash — a manifest-driven Omarchy bootstrap checker written in Bash 5.2 (bin/omarchy-check, lib/checks.sh, and share/checks.conf). It audits commands, files, directories, environment variables, and services with required vs optional severity, supports --json, --fix-script, --root, and --quiet modes, uses documented exit codes (0 pass, 1 required failure, 2 usage), and cleans up its temporary directory via a trap.",
+      "The build came with real Bash lessons recorded in wiki/AI-Lessons-Learned.md. The checker uses set -uo pipefail without -e because a failed audit check is data rather than a fatal error, while the generated fix script uses full set -euo pipefail so a failed remediation stops immediately. Libraries must not flip shell options on callers, IFS='|' read -r letting the final variable swallow the remainder is what allows fix commands containing ||, and indirect expansion (${!name}) reads manifest-referenced environment variables without touching eval. Twelve Bats tests pass against a fixture root with stubbed PATH and systemctl, ShellCheck -x is clean across all three scripts, and the committed demo output normalises temp paths so it stays reproducible.",
+      "On the upstream open-source side, crmne confirmed on PR #38 that my configurable centerOnBar popup-anchoring change for omarchy-calendar — adding the manifest setting, Settings toggle, README notes, QML wiring test, and light/dark theme screenshots — shipped in v1.4.0 with credit in the release notes. Small upstream contributions take patience, and seeing the setting, switch, and test land intact in a release is always worth the extra verification."
+    ],
+    "highlights": [
+      "Shipped Day 9 in sumoward/learn-bash: omarchy-check manifest-driven bootstrap checker with --json, --fix-script, --root, and --quiet modes.",
+      "Verified with 12 passing Bats tests (Bats 1.11.0) against fixture roots and ShellCheck 0.10.0 (-x) clean across all scripts.",
+      "Documented concrete Bash pitfalls in wiki/AI-Lessons-Learned.md: set -uo pipefail vs set -euo pipefail, option-free sourced libraries, indirect expansion over eval, and additive PATH stubbing.",
+      "Confirmed upstream PR #38 on crmne/omarchy-calendar (configurable centerOnBar popup anchoring) shipped in release v1.4.0."
+    ],
+    "links": [
+      {
+        "label": "sumoward/learn-bash",
+        "url": "https://github.com/sumoward/learn-bash"
+      },
+      {
+        "label": "learn-bash AI Lessons Learned",
+        "url": "https://github.com/sumoward/learn-bash/blob/master/wiki/AI-Lessons-Learned.md",
+        "kind": "wiki"
+      },
+      {
+        "label": "crmne/omarchy-calendar PR #38",
+        "url": "https://github.com/crmne/omarchy-calendar/pull/38"
+      },
+      {
+        "label": "omarchy-calendar v1.4.0",
+        "url": "https://github.com/crmne/omarchy-calendar/releases/tag/v1.4.0"
+      },
+      {
+        "label": "AI Lessons Learned Wiki",
+        "url": "https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned",
+        "kind": "wiki"
+      }
+    ]
+  },
+  {
     "id": "a-visit-from-pi-swarm",
     "timestamp": "2026-12-25 10:13 GMT",
     "isoDate": "2026-12-25T10:13:00Z",

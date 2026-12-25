@@ -6,7 +6,16 @@
     <atom:link href="https://sumoward.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Live build log and field notes by Brian Ward (sumoward): building in public with AI agents across desktop, Android, Chrome, and open source.</description>
     <language>en-ie</language>
-    <lastBuildDate>Fri, 25 Dec 2026 09:18:44 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 20:24:00 +0000</lastBuildDate>
+    <item>
+      <title>Day 9 in Bash (omarchy-check) and Upstream Shipping in omarchy-calendar v1.4.0</title>
+      <link>https://sumoward.github.io/blog/learn-bash-omarchy-check-and-omarchy-calendar-v1-4-0.html</link>
+      <guid isPermaLink="true">https://sumoward.github.io/blog/learn-bash-omarchy-check-and-omarchy-calendar-v1-4-0.html</guid>
+      <pubDate>Fri, 25 Dec 2026 20:24:00 +0000</pubDate>
+      <author>Brian Ward</author>
+      <description>Two quiet Christmas-day milestones landed: Day 9 of my language series shipped omarchy-check in sumoward/learn-bash with 12 Bats tests and ShellCheck clean, and my upstream popup-anchoring PR for crmne/omarchy-calendar was confirmed shipped in v1.4.0.</description>
+      <content:encoded><![CDATA[<p>For Day 9 of the language-learning series, I shipped omarchy-check in sumoward/learn-bash — a manifest-driven Omarchy bootstrap checker written in Bash 5.2 (bin/omarchy-check, lib/checks.sh, and share/checks.conf). It audits commands, files, directories, environment variables, and services with required vs optional severity, supports --json, --fix-script, --root, and --quiet modes, uses documented exit codes (0 pass, 1 required failure, 2 usage), and cleans up its temporary directory via a trap.</p><p>The build came with real Bash lessons recorded in wiki/AI-Lessons-Learned.md. The checker uses set -uo pipefail without -e because a failed audit check is data rather than a fatal error, while the generated fix script uses full set -euo pipefail so a failed remediation stops immediately. Libraries must not flip shell options on callers, IFS=&#x27;|&#x27; read -r letting the final variable swallow the remainder is what allows fix commands containing ||, and indirect expansion (${!name}) reads manifest-referenced environment variables without touching eval. Twelve Bats tests pass against a fixture root with stubbed PATH and systemctl, ShellCheck -x is clean across all three scripts, and the committed demo output normalises temp paths so it stays reproducible.</p><p>On the upstream open-source side, crmne confirmed on PR #38 that my configurable centerOnBar popup-anchoring change for omarchy-calendar — adding the manifest setting, Settings toggle, README notes, QML wiring test, and light/dark theme screenshots — shipped in v1.4.0 with credit in the release notes. Small upstream contributions take patience, and seeing the setting, switch, and test land intact in a release is always worth the extra verification.</p>]]></content:encoded>
+    </item>
     <item>
       <title>A Visit from pi-swarm.sh</title>
       <link>https://sumoward.github.io/blog/a-visit-from-pi-swarm.html</link>
@@ -14,7 +23,56 @@
       <pubDate>Fri, 25 Dec 2026 10:13:00 +0000</pubDate>
       <author>Brian Ward</author>
       <description>It is Christmas morning, and I have a poem instead of a build log: my Pi Swarm, retold in the metre of &#x27;A Visit from St. Nicholas&#x27; — four panes, eight agents, a strict lead, local Qwen taking the slack, and a human-only merge gate.</description>
-      <content:encoded><![CDATA[<p>It is Christmas morning, so I am giving the build log the day off and publishing a poem instead. I have spent December building Pi Swarm on my Legion — a free, local-first multi-agent coding swarm where a lead agent routes work to workers in their own worktrees, local Qwen takes the slack when the cloud cools down, and nothing merges without me saying so.</p><p>Somewhere along the way the swarm acquired a Christmas poem, in the metre of &quot;A Visit from St. Nicholas&quot;. I am publishing it here exactly as it stands, because it captures the thing better than another architecture diagram would: the four-pane wall, the handoff queue, the cost ledger sitting at zero, and the pause at the human gate. The code it describes lives in my pi-legion-setup repository, linked below. Happy Christmas, and happy shipping.</p><h3 class="post-subhead">A Visit from pi-swarm.sh</h3><p>&#x27;Twas the night before ship-day, when all through the house,<br>Not a fan blade was spinning, not even a mouse;<br>The worktrees were branched in Ubuntu with care,<br>In hopes that my AI team soon would be there;<br>The handoffs were queued, all atomic in state,<br>While visions of clean merges danced on the slate;<br>With Free Mode on standby and fifty-cent cap,<br>My Legion and I settled down for a nap,</p><p>When out in the panes there arose such a clatter,<br>I tapped Pi Swarm Voice just to see what&#x27;s the matter.<br>Away to Win-H then I flew like a flash,<br>Tore open my tmux and booted up bash.<br>The neon-green borders with monochrome glow,<br>Lit four tmux panes in the grid down below,<br>When, what to my wondering eyes should appear,<br>But a four-pane live wall, and eight agents in gear,</p><p>With a strict orchestrator—no edit, no write—<br>I knew in a moment &#x27;twas Lead guiding right.<br>More rapid than eagles my AI team came,<br>And he whistled, and routed, and called them by name:<br>&quot;Go, Devin! go, Muse! Antigravity, Pi!<br>Go, Kimi! go, Codex! Go, Claude! Qwen, stand by!<br>To the head of each worktree! To pi-colon-wall!<br>Now build away! test away! lint away all!&quot;</p><p>As tasks from the handoff queue raced down the track,<br>When cloud hit a cooldown, local Qwen took the slack,<br>From Devin&#x27;s dispatch to each worktree they flew,<br>With Worker-One coding, and Two on review.<br>And then, in a twinkling, Shell lit up its pane—<br>Each capture-pane snapshot confirmed in the chain.<br>As twelve gigs of VRAM spun smoothly around,<br>Right into the worktrees fresh patches were bound.</p><p>It was wrapped all in TypeScript, from header to root,<br>With non-admin autostart ready to boot;<br>A bundle of guardrails it slung on its back,<br>With zero-dep templates protecting the stack.<br>The tests—how they passed! Every Bun suite how merry!<br>No leaked Moonshot keys, not a secret to bury!<br>No Tailscale IPs in the git log to show,<br>And the cost-ledger spend stayed at zero-point-oh;</p><p>The strict purpose-gate lock it held in its teeth,<br>While bash checks and linters ran cleanly beneath;<br>With Wiki docs synced and each JSON state ready,<br>The RTX card hummed along, cool and steady.<br>Self-owned, audit-first—built to run by itself,<br>And I grinned at the sumoward repo myself;<br>A green CI badge and &quot;job-done&quot; sent from Lead,<br>Soon gave me to know I had all that I need;</p><p>It forced not a merge, having finished its work,<br>But paused at the human gate—never a shirk—<br>When I typed approve-merge—as the human who chose—<br>Clean into main branch every feature arose;<br>It pruned both the worktrees, as clean as a whistle,<br>And parked local Qwen, light as down of a thistle.<br>And it flashed on the wall, ere the panes dimmed their light,<br>&quot;Happy shipping to all, and to all a good-night!&quot;</p>]]></content:encoded>
+      <content:encoded><![CDATA[<p>It is Christmas morning, so I am giving the build log the day off and publishing a poem instead. I have spent December building Pi Swarm on my Legion — a free, local-first multi-agent coding swarm where a lead agent routes work to workers in their own worktrees, local Qwen takes the slack when the cloud cools down, and nothing merges without me saying so.</p><p>Somewhere along the way the swarm acquired a Christmas poem, in the metre of &quot;A Visit from St. Nicholas&quot;. I am publishing it here exactly as it stands, because it captures the thing better than another architecture diagram would: the four-pane wall, the handoff queue, the cost ledger sitting at zero, and the pause at the human gate. The code it describes lives in my pi-legion-setup repository, linked below. Happy Christmas, and happy shipping.</p><h3 class="post-subhead">A Visit from pi-swarm.sh</h3><p>&#x27;Twas the night before ship-day, when all through the house,
+Not a fan blade was spinning, not even a mouse;
+The worktrees were branched in Ubuntu with care,
+In hopes that my AI team soon would be there;
+The handoffs were queued, all atomic in state,
+While visions of clean merges danced on the slate;
+With Free Mode on standby and fifty-cent cap,
+My Legion and I settled down for a nap,</p><p>When out in the panes there arose such a clatter,
+I tapped Pi Swarm Voice just to see what&#x27;s the matter.
+Away to Win-H then I flew like a flash,
+Tore open my tmux and booted up bash.
+The neon-green borders with monochrome glow,
+Lit four tmux panes in the grid down below,
+When, what to my wondering eyes should appear,
+But a four-pane live wall, and eight agents in gear,</p><p>With a strict orchestrator—no edit, no write—
+I knew in a moment &#x27;twas Lead guiding right.
+More rapid than eagles my AI team came,
+And he whistled, and routed, and called them by name:
+&quot;Go, Devin! go, Muse! Antigravity, Pi!
+Go, Kimi! go, Codex! Go, Claude! Qwen, stand by!
+To the head of each worktree! To pi-colon-wall!
+Now build away! test away! lint away all!&quot;</p><p>As tasks from the handoff queue raced down the track,
+When cloud hit a cooldown, local Qwen took the slack,
+From Devin&#x27;s dispatch to each worktree they flew,
+With Worker-One coding, and Two on review.
+And then, in a twinkling, Shell lit up its pane—
+Each capture-pane snapshot confirmed in the chain.
+As twelve gigs of VRAM spun smoothly around,
+Right into the worktrees fresh patches were bound.</p><p>It was wrapped all in TypeScript, from header to root,
+With non-admin autostart ready to boot;
+A bundle of guardrails it slung on its back,
+With zero-dep templates protecting the stack.
+The tests—how they passed! Every Bun suite how merry!
+No leaked Moonshot keys, not a secret to bury!
+No Tailscale IPs in the git log to show,
+And the cost-ledger spend stayed at zero-point-oh;</p><p>The strict purpose-gate lock it held in its teeth,
+While bash checks and linters ran cleanly beneath;
+With Wiki docs synced and each JSON state ready,
+The RTX card hummed along, cool and steady.
+Self-owned, audit-first—built to run by itself,
+And I grinned at the sumoward repo myself;
+A green CI badge and &quot;job-done&quot; sent from Lead,
+Soon gave me to know I had all that I need;</p><p>It forced not a merge, having finished its work,
+But paused at the human gate—never a shirk—
+When I typed approve-merge—as the human who chose—
+Clean into main branch every feature arose;
+It pruned both the worktrees, as clean as a whistle,
+And parked local Qwen, light as down of a thistle.
+And it flashed on the wall, ere the panes dimmed their light,
+&quot;Happy shipping to all, and to all a good-night!&quot;</p>]]></content:encoded>
     </item>
     <item>
       <title>My Christmas with Muse: a personal assistant that actually does things</title>
