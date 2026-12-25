@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 9 in Bash (omarchy-check) and Upstream Shipping in omarchy-calendar v1.4.0 — Brian Ward (sumoward)</title>
+  <meta name="description" content="Two quiet Christmas-day milestones landed: Day 9 of my language series shipped omarchy-check in sumoward/learn-bash with 12 Bats tests and ShellCheck clean, and my upstream popup-anchoring PR for crmne/omarchy-calendar was confirmed shipped in v1.4.0.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/learn-bash-omarchy-check-and-omarchy-calendar-v1-4-0.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/learn-bash-omarchy-check-and-omarchy-calendar-v1-4-0.html">
+  <meta property="og:title" content="Day 9 in Bash (omarchy-check) and Upstream Shipping in omarchy-calendar v1.4.0">
+  <meta property="og:description" content="Two quiet Christmas-day milestones landed: Day 9 of my language series shipped omarchy-check in sumoward/learn-bash with 12 Bats tests and ShellCheck clean, and my upstream popup-anchoring PR for crmne/omarchy-calendar was confirmed shipped in v1.4.0.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-25T20:24:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Day 9 in Bash (omarchy-check) and Upstream Shipping in omarchy-calendar v1.4.0">
+  <meta name="twitter:description" content="Two quiet Christmas-day milestones landed: Day 9 of my language series shipped omarchy-check in sumoward/learn-bash with 12 Bats tests and ShellCheck clean, and my upstream popup-anchoring PR for crmne/omarchy-calendar was confirmed shipped in v1.4.0.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Day 9 in Bash (omarchy-check) and Upstream Shipping in omarchy-calendar v1.4.0",
+  "description": "Two quiet Christmas-day milestones landed: Day 9 of my language series shipped omarchy-check in sumoward/learn-bash with 12 Bats tests and ShellCheck clean, and my upstream popup-anchoring PR for crmne/omarchy-calendar was confirmed shipped in v1.4.0.",
+  "datePublished": "2026-12-25T20:24:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/learn-bash-omarchy-check-and-omarchy-calendar-v1-4-0.html",
+  "url": "https://sumoward.github.io/blog/learn-bash-omarchy-check-and-omarchy-calendar-v1-4-0.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-25T20:24:00Z">2026-12-25 20:24 GMT</time>
+              <span class="project-surface">Shipping</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/learn-bash-omarchy-check-and-omarchy-calendar-v1-4-0.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">Day 9 in Bash (omarchy-check) and Upstream Shipping in omarchy-calendar v1.4.0</h1>
+          <p class="post-summary">Two quiet Christmas-day milestones landed: Day 9 of my language series shipped omarchy-check in sumoward/learn-bash with 12 Bats tests and ShellCheck clean, and my upstream popup-anchoring PR for crmne/omarchy-calendar was confirmed shipped in v1.4.0.</p>
+          <div class="post-body">
+            <p>For Day 9 of the language-learning series, I shipped omarchy-check in sumoward/learn-bash — a manifest-driven Omarchy bootstrap checker written in Bash 5.2 (bin/omarchy-check, lib/checks.sh, and share/checks.conf). It audits commands, files, directories, environment variables, and services with required vs optional severity, supports --json, --fix-script, --root, and --quiet modes, uses documented exit codes (0 pass, 1 required failure, 2 usage), and cleans up its temporary directory via a trap.</p>
+            <p>The build came with real Bash lessons recorded in wiki/AI-Lessons-Learned.md. The checker uses set -uo pipefail without -e because a failed audit check is data rather than a fatal error, while the generated fix script uses full set -euo pipefail so a failed remediation stops immediately. Libraries must not flip shell options on callers, IFS=&#x27;|&#x27; read -r letting the final variable swallow the remainder is what allows fix commands containing ||, and indirect expansion (${!name}) reads manifest-referenced environment variables without touching eval. Twelve Bats tests pass against a fixture root with stubbed PATH and systemctl, ShellCheck -x is clean across all three scripts, and the committed demo output normalises temp paths so it stays reproducible.</p>
+            <p>On the upstream open-source side, crmne confirmed on PR #38 that my configurable centerOnBar popup-anchoring change for omarchy-calendar — adding the manifest setting, Settings toggle, README notes, QML wiring test, and light/dark theme screenshots — shipped in v1.4.0 with credit in the release notes. Small upstream contributions take patience, and seeing the setting, switch, and test land intact in a release is always worth the extra verification.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Shipped Day 9 in sumoward/learn-bash: omarchy-check manifest-driven bootstrap checker with --json, --fix-script, --root, and --quiet modes.</li>
+                <li>Verified with 12 passing Bats tests (Bats 1.11.0) against fixture roots and ShellCheck 0.10.0 (-x) clean across all scripts.</li>
+                <li>Documented concrete Bash pitfalls in wiki/AI-Lessons-Learned.md: set -uo pipefail vs set -euo pipefail, option-free sourced libraries, indirect expansion over eval, and additive PATH stubbing.</li>
+                <li>Confirmed upstream PR #38 on crmne/omarchy-calendar (configurable centerOnBar popup anchoring) shipped in release v1.4.0.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/learn-bash" target="_blank" rel="noopener noreferrer">sumoward/learn-bash &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://github.com/sumoward/learn-bash/blob/master/wiki/AI-Lessons-Learned.md" target="_blank" rel="noopener noreferrer">learn-bash AI Lessons Learned &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/crmne/omarchy-calendar/pull/38" target="_blank" rel="noopener noreferrer">crmne/omarchy-calendar PR #38 &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/crmne/omarchy-calendar/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">omarchy-calendar v1.4.0 &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons Learned Wiki &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="a-visit-from-pi-swarm.html">Older: A Visit from pi-swarm.sh &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
