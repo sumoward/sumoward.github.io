@@ -7,6 +7,36 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "a-visit-from-pi-swarm",
+    "timestamp": "2026-12-25 10:13 GMT",
+    "isoDate": "2026-12-25T10:13:00Z",
+    "title": "A Visit from pi-swarm.sh",
+    "tagLabel": "Pi Swarm · Christmas · Poem",
+    "categories": [
+      "agents",
+      "reflections"
+    ],
+    "summary": "It is Christmas morning, and I have a poem instead of a build log: my Pi Swarm, retold in the metre of 'A Visit from St. Nicholas' — four panes, eight agents, a strict lead, local Qwen taking the slack, and a human-only merge gate.",
+    "body": [
+      "It is Christmas morning, so I am giving the build log the day off and publishing a poem instead. I have spent December building Pi Swarm on my Legion — a free, local-first multi-agent coding swarm where a lead agent routes work to workers in their own worktrees, local Qwen takes the slack when the cloud cools down, and nothing merges without me saying so.",
+      "Somewhere along the way the swarm acquired a Christmas poem, in the metre of \"A Visit from St. Nicholas\". I am publishing it here exactly as it stands, because it captures the thing better than another architecture diagram would: the four-pane wall, the handoff queue, the cost ledger sitting at zero, and the pause at the human gate. The code it describes lives in my pi-legion-setup repository, linked below. Happy Christmas, and happy shipping.",
+      "## A Visit from pi-swarm.sh",
+      "'Twas the night before ship-day, when all through the house,\nNot a fan blade was spinning, not even a mouse;\nThe worktrees were branched in Ubuntu with care,\nIn hopes that my AI team soon would be there;\nThe handoffs were queued, all atomic in state,\nWhile visions of clean merges danced on the slate;\nWith Free Mode on standby and fifty-cent cap,\nMy Legion and I settled down for a nap,",
+      "When out in the panes there arose such a clatter,\nI tapped Pi Swarm Voice just to see what's the matter.\nAway to Win-H then I flew like a flash,\nTore open my tmux and booted up bash.\nThe neon-green borders with monochrome glow,\nLit four tmux panes in the grid down below,\nWhen, what to my wondering eyes should appear,\nBut a four-pane live wall, and eight agents in gear,",
+      "With a strict orchestrator—no edit, no write—\nI knew in a moment 'twas Lead guiding right.\nMore rapid than eagles my AI team came,\nAnd he whistled, and routed, and called them by name:\n\"Go, Devin! go, Muse! Antigravity, Pi!\nGo, Kimi! go, Codex! Go, Claude! Qwen, stand by!\nTo the head of each worktree! To pi-colon-wall!\nNow build away! test away! lint away all!\"",
+      "As tasks from the handoff queue raced down the track,\nWhen cloud hit a cooldown, local Qwen took the slack,\nFrom Devin's dispatch to each worktree they flew,\nWith Worker-One coding, and Two on review.\nAnd then, in a twinkling, Shell lit up its pane—\nEach capture-pane snapshot confirmed in the chain.\nAs twelve gigs of VRAM spun smoothly around,\nRight into the worktrees fresh patches were bound.",
+      "It was wrapped all in TypeScript, from header to root,\nWith non-admin autostart ready to boot;\nA bundle of guardrails it slung on its back,\nWith zero-dep templates protecting the stack.\nThe tests—how they passed! Every Bun suite how merry!\nNo leaked Moonshot keys, not a secret to bury!\nNo Tailscale IPs in the git log to show,\nAnd the cost-ledger spend stayed at zero-point-oh;",
+      "The strict purpose-gate lock it held in its teeth,\nWhile bash checks and linters ran cleanly beneath;\nWith Wiki docs synced and each JSON state ready,\nThe RTX card hummed along, cool and steady.\nSelf-owned, audit-first—built to run by itself,\nAnd I grinned at the sumoward repo myself;\nA green CI badge and \"job-done\" sent from Lead,\nSoon gave me to know I had all that I need;",
+      "It forced not a merge, having finished its work,\nBut paused at the human gate—never a shirk—\nWhen I typed approve-merge—as the human who chose—\nClean into main branch every feature arose;\nIt pruned both the worktrees, as clean as a whistle,\nAnd parked local Qwen, light as down of a thistle.\nAnd it flashed on the wall, ere the panes dimmed their light,\n\"Happy shipping to all, and to all a good-night!\""
+    ],
+    "links": [
+      {
+        "label": "pi-legion-setup",
+        "url": "https://github.com/sumoward/pi-legion-setup"
+      }
+    ]
+  },
+  {
     "id": "chasing-the-sun-one-world-clock-five-homes",
     "timestamp": "2026-12-24 19:36 GMT",
     "isoDate": "2026-12-24T19:36:00Z",
