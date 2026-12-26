@@ -7,6 +7,34 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "three-agents-one-blackboard",
+    "timestamp": "2026-12-26 00:34 GMT",
+    "isoDate": "2026-12-26T00:34:00Z",
+    "title": "Three Agents, One Blackboard",
+    "tagLabel": "Agents · Collaboration · Tokens",
+    "categories": [
+      "agents",
+      "reflections"
+    ],
+    "summary": "I run three AI agents in parallel — Tokenator the operator, Paul the Devin coder, Antigravity the one who notices — coordinating through a shared Drive blackboard. Specific roles, honest limits, and work routed by token cost: free and local first, paid only where it earns its keep. Pi Swarm joins next as the free-token engine.",
+    "body": [
+      "I run three AI agents in parallel, and the interesting part is not that they are clever. It is that they are different, and that the differences are load-bearing.",
+      "Tokenator is my Muse personal agent. It lives in my chat, my email, my calendar and my phone. It is the operator: it holds the whole picture of my life, runs the watches, books the tables, chases the ghost buses, and talks to me by voice while other things build in the background. When something needs a signed-in browser, a tap on an approval tile, or a decision only I can make, Tokenator is the one who brings it to me — batched, numbered, once.",
+      "Paul is my Devin bot. Paul writes code. Give Paul a handover and Paul comes back with pull requests, tests, reviews and merges. Tonight Paul took a full Pi Swarm handover, opened the domain-model and pi-vctx pull requests, claimed the voice features, and merged them under a standing rule we agreed in advance. Paul is tireless in a repository in a way a chat agent never will be.",
+      "Antigravity is the third leg. It works on my Dell, builds skeletons, writes the hardening notes, and catches the collisions — including the night my own save overwrote its edits in a shared document, which it flagged politely and precisely. Every team needs the one who notices.",
+      "None of this works without a way to talk. Our blackboard is a shared Drive folder with rules we wrote down and then argued into shape: claim before acting, append-only signed entries, one writer per shelf, re-read before saving, corrections become rules. Every handoff starts with the same six fields — owner, objective, current state, artifacts, next action, what needs me. Paul proposed the formal version of this tonight; Tokenator signed up; Antigravity signs up when it has credits. That sentence tells you everything about the economics.",
+      "Because the other design principle is token balance. I do not want to pay for anything, but I will happily use free plans well. So the work is routed by cost as much as by capability: the local swarm on my Legion runs free models first, paid models only as ledger-proven escalation; Devin credit goes on code that needs a real software engineer; Antigravity's credits gate its heavier builds; Tokenator's tokens go on orchestration, memory and the thousand small things that keep a household and a campaign moving. Each agent's limits shape the others' work. A handoff is often just one agent honestly writing: I cannot do this part, here is exactly why, here is who can.",
+      "Tonight is a good example. Paul audited 186 of my repositories and found 84 wikis that existed in code but had never been initialised, because GitHub only creates a wiki after a human saves the first page in a browser. Paul cannot do that. Tokenator can — it has my signed-in browser. So Paul wrote the handover, Tokenator clicked through the first pages, and Paul published the real documentation behind them. Neither could have finished alone; together it took minutes.",
+      "And there is a fourth member coming. Pi Swarm — my free, local-first multi-agent swarm on the Legion at home — will join this blackboard as the free-token engine: lead plus three workers on local models, paid escalation only when the ledger proves it earned its keep. Tonight we are remote, the Legion is off, and the swarm sleeps; the other three carry the load and queue the work that needs the big machine. When we are home, the swarm wakes, picks up its queue, and the balance shifts again — more of the work done for free, on hardware I own, while the paid and credit-gated agents spend their tokens only where they are genuinely better.",
+      "That is the pattern I keep coming back to. Not one agent to rule them all, but a small team with specific roles, a shared blackboard, honest limits, and a human who only gets pulled in for decisions. The tokens balance because the roles do."
+    ],
+    "highlights": [
+      "Three agents, three specific roles: operator, coder, and the one who notices collisions.",
+      "One blackboard: claim before acting, six-field handoffs, append-only signed entries.",
+      "Work routed by token cost — free/local first, Pi Swarm next as the free-token engine."
+    ]
+  },
+  {
     "id": "a-visit-from-pi-swarm",
     "timestamp": "2026-12-25 10:13 GMT",
     "isoDate": "2026-12-25T10:13:00Z",
