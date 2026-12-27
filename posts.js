@@ -7,6 +7,46 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "one-agent-key-omarchy-failover",
+    "timestamp": "2026-12-27 21:45 GMT",
+    "isoDate": "2026-12-27T21:45:00Z",
+    "title": "One Agent Key, With Failover: My Omarchy Setup",
+    "tagLabel": "Omarchy · Agents · Local Models",
+    "categories": [
+      "agents",
+      "workflow",
+      "shipping"
+    ],
+    "summary": "Omarchy opens one default agent and has no built-in failover, so I wrote a small script that moves the default to the first agent with credit, ending with Pi on a local model served by my Legion. What I did, how I tested it, and where it falls short.",
+    "body": [
+      "My Omarchy machine is a Dell Latitude 5310 running Hyprland. I set a default agent with omarchy default agent <name>, and the usual agent key opens it. That works well until the agent behind the key runs out of credit. Omarchy has no built-in failover, so I added my own.",
+      "## The failover script",
+      "It is a small user script, ~/bin/agent-failover, run by a systemd user timer every five minutes. It reads each agent's usage limits and sets the default to the first one with credit, in this order: Antigravity, Devin, Claude Code, GitHub Copilot, OpenCode, then Pi as the free local last resort. When Antigravity's limit resets, the script moves back to it by itself.",
+      "Claude Code has its place in that order, but I have not installed it on the Dell yet, so I have not used it there.",
+      "Every switch is logged. There is also a \"force out\" file for testing, and I tested the script by marking agents as exhausted. I fixed one bug where an agent still counted as usable with its weekly limit 99.7% used.",
+      "## A last resort on my own hardware",
+      "Pi on the Dell uses Ollama on my Lenovo Legion, which runs Windows with WSL and has a 12GB GPU. The model is qwen3.5 9b. The Dell reaches it through an SSH tunnel over Tailscale to loopback ports, so nothing is opened to the network. A real prompt sent from the Dell was answered by the Legion. The tunnel is a systemd user service with linger enabled, so it starts at boot.",
+      "One gotcha: WSL on the Legion was shutting down about a minute after each command ended, which dropped the link. A keep-alive process fixed it.",
+      "Each machine also has a pi-health script that prints the status of the tunnel, SSH and the endpoint.",
+      "## Shortcuts on the dock",
+      "The Omarchy dock has a pinned shortcut for each AI. The terminal agents are Antigravity, Devin, Claude Code, OpenCode, Pi and GitHub Copilot. The web apps are Claude, T3 Code, Microsoft Copilot, Gemini, Muse and ChatGPT. Claude Code aside, I have tested each of those launches.",
+      "## Where it falls short",
+      "The script switches on credit, not on health. If an agent has credit left but fails to start or times out, the default stays where it is and I have to notice that myself."
+    ],
+    "highlights": [
+      "A systemd user timer runs agent-failover every five minutes and sets the Omarchy default agent to the first with credit.",
+      "Pi is the free last resort, using Ollama on the Legion through an SSH tunnel over Tailscale to loopback ports.",
+      "Known gap: it switches on usage limits, not on an agent failing to start or timing out."
+    ],
+    "links": [
+      {
+        "label": "Omarchy",
+        "url": "https://omarchy.org",
+        "kind": "repo"
+      }
+    ]
+  },
+  {
     "id": "three-agents-one-blackboard",
     "timestamp": "2026-12-26 00:34 GMT",
     "isoDate": "2026-12-26T00:34:00Z",
