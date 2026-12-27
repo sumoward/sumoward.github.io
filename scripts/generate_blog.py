@@ -50,7 +50,7 @@ def render_body(post, heading="h2"):
         if p.startswith("## "):
             parts.append(f'<{heading} class="post-subhead">{esc(p[3:])}</{heading}>')
         else:
-            parts.append(f"<p>{esc(p)}</p>")
+            parts.append(f"<p>{esc(p).replace(chr(10), '<br>' + chr(10))}</p>")
     return parts
 
 
