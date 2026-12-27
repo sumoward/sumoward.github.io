@@ -14,6 +14,7 @@ const BUILD_LOG_POSTS = [
     "tagLabel": "Omarchy · Agents · Local Models",
     "categories": [
       "agents",
+      "workflow",
       "shipping"
     ],
     "summary": "Omarchy opens one default agent and has no built-in failover, so I wrote a small script that moves the default to the first agent with credit, ending with Pi on a local model served by my Legion. What I did, how I tested it, and where it falls short.",
