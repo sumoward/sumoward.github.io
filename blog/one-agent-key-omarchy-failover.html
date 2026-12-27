@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Agent Key, With Failover: My Omarchy Setup — Brian Ward (sumoward)</title>
+  <meta name="description" content="Omarchy opens one default agent and has no built-in failover, so I wrote a small script that moves the default to the first agent with credit, ending with Pi on a local model served by my Legion. What I did, how I tested it, and where it falls short.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/one-agent-key-omarchy-failover.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/one-agent-key-omarchy-failover.html">
+  <meta property="og:title" content="One Agent Key, With Failover: My Omarchy Setup">
+  <meta property="og:description" content="Omarchy opens one default agent and has no built-in failover, so I wrote a small script that moves the default to the first agent with credit, ending with Pi on a local model served by my Legion. What I did, how I tested it, and where it falls short.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-27T21:45:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="One Agent Key, With Failover: My Omarchy Setup">
+  <meta name="twitter:description" content="Omarchy opens one default agent and has no built-in failover, so I wrote a small script that moves the default to the first agent with credit, ending with Pi on a local model served by my Legion. What I did, how I tested it, and where it falls short.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "One Agent Key, With Failover: My Omarchy Setup",
+  "description": "Omarchy opens one default agent and has no built-in failover, so I wrote a small script that moves the default to the first agent with credit, ending with Pi on a local model served by my Legion. What I did, how I tested it, and where it falls short.",
+  "datePublished": "2026-12-27T21:45:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/one-agent-key-omarchy-failover.html",
+  "url": "https://sumoward.github.io/blog/one-agent-key-omarchy-failover.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-27T21:45:00Z">2026-12-27 21:45 GMT</time>
+              <span class="project-surface">Omarchy · Agents · Local Models</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/one-agent-key-omarchy-failover.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">One Agent Key, With Failover: My Omarchy Setup</h1>
+          <p class="post-summary">Omarchy opens one default agent and has no built-in failover, so I wrote a small script that moves the default to the first agent with credit, ending with Pi on a local model served by my Legion. What I did, how I tested it, and where it falls short.</p>
+          <div class="post-body">
+            <p>My Omarchy machine is a Dell Latitude 5310 running Hyprland. I set a default agent with omarchy default agent &lt;name&gt;, and the usual agent key opens it. That works well until the agent behind the key runs out of credit. Omarchy has no built-in failover, so I added my own.</p>
+            <h2 class="post-subhead">The failover script</h2>
+            <p>It is a small user script, ~/bin/agent-failover, run by a systemd user timer every five minutes. It reads each agent&#x27;s usage limits and sets the default to the first one with credit, in this order: Antigravity, Devin, Claude Code, GitHub Copilot, OpenCode, then Pi as the free local last resort. When Antigravity&#x27;s limit resets, the script moves back to it by itself.</p>
+            <p>Claude Code has its place in that order, but I have not installed it on the Dell yet, so I have not used it there.</p>
+            <p>Every switch is logged. There is also a &quot;force out&quot; file for testing, and I tested the script by marking agents as exhausted. I fixed one bug where an agent still counted as usable with its weekly limit 99.7% used.</p>
+            <h2 class="post-subhead">A last resort on my own hardware</h2>
+            <p>Pi on the Dell uses Ollama on my Lenovo Legion, which runs Windows with WSL and has a 12GB GPU. The model is qwen3.5 9b. The Dell reaches it through an SSH tunnel over Tailscale to loopback ports, so nothing is opened to the network. A real prompt sent from the Dell was answered by the Legion. The tunnel is a systemd user service with linger enabled, so it starts at boot.</p>
+            <p>One gotcha: WSL on the Legion was shutting down about a minute after each command ended, which dropped the link. A keep-alive process fixed it.</p>
+            <p>Each machine also has a pi-health script that prints the status of the tunnel, SSH and the endpoint.</p>
+            <h2 class="post-subhead">Shortcuts on the dock</h2>
+            <p>The Omarchy dock has a pinned shortcut for each AI. The terminal agents are Antigravity, Devin, Claude Code, OpenCode, Pi and GitHub Copilot. The web apps are Claude, T3 Code, Microsoft Copilot, Gemini, Muse and ChatGPT. Claude Code aside, I have tested each of those launches.</p>
+            <h2 class="post-subhead">Where it falls short</h2>
+            <p>The script switches on credit, not on health. If an agent has credit left but fails to start or times out, the default stays where it is and I have to notice that myself.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>A systemd user timer runs agent-failover every five minutes and sets the Omarchy default agent to the first with credit.</li>
+                <li>Pi is the free last resort, using Ollama on the Legion through an SSH tunnel over Tailscale to loopback ports.</li>
+                <li>Known gap: it switches on usage limits, not on an agent failing to start or timing out.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://omarchy.org" target="_blank" rel="noopener noreferrer">Omarchy &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="three-agents-one-blackboard.html">Older: Three Agents, One Blackboard &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
