@@ -7,6 +7,58 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "i-asked-a-fourth-ai-to-check-the-other-three",
+    "timestamp": "2026-12-28 18:20 GMT",
+    "isoDate": "2026-12-28T18:20:20Z",
+    "title": "I Asked a Fourth AI to Check the Work of the Others",
+    "tagLabel": "Agents · Code Review · Pi Swarm",
+    "categories": [
+      "agents",
+      "reflections"
+    ],
+    "summary": "I gave Claude Opus 5.6 my two most important repositories, Pi Swarm and Offline Tokenator, and asked for an independent review. It found faults that hundreds of passing tests had missed. What it caught, what it got wrong, and what I now think a multi-agent setup is for.",
+    "body": [
+      "I have several AI agents building things for me. Paul, my Devin coder, writes and merges much of Pi Swarm. The swarm writes some of itself. Tokenator runs the errands. What I did not have was an agent whose only job was to doubt them.",
+      "So I ran a test. I gave Claude Opus 5.6, set to a high effort level, my two most important repositories: Pi Swarm, the local coding swarm on my Legion, and Offline Tokenator, the private assistant I am building beside it. It had written neither of them. The brief was to review only, back every claim with evidence, and say plainly what it could not check.",
+      "## Success that was not",
+      "Pi Swarm gives a job to a lead, a builder, a tester and a judge. The judge is there to say no. The review drove the queue with a stand-in judge that said \"Tests fail. Verdict: fail\". The queue recorded success.",
+      "Paul hit the same fault on the real machine that day. In a live test job the tester and the judge both failed the work, and the queue and the ledger both called it a pass. Two agents, two routes, one answer. Paul already had a fix open. The review tested that fix, then found the gap beside it: a job that ran with no tester or judge at all would still count as a success.",
+      "That one stung. I have written here that my ledger proves what built what. A ledger is only as honest as the thing writing to it.",
+      "## The quiet ones",
+      "The rest were the kind of fault nobody meets until a bad morning:",
+      "One dead job could freeze the whole queue if the terminal manager was not answering, which is just what a reboot in the middle of a job might leave behind. If the model failed to start, Windows never started Linux either, so I would have lost the dashboards and my way in along with it. My live page hides keys and tokens, but it let 8 of 13 fake ones through, and the history page let through 12. And a sandboxed job could change a file that the machine outside the sandbox trusted.",
+      "Offline Tokenator came out better. Payments are blocked in code and nothing live is connected. Even so, a failing job was retried every minute for ever, and the approvals file already listed every connector as reviewed, including sending mail, although none has been connected or reviewed yet.",
+      "## Why the tests did not catch it",
+      "Pi Swarm had 799 tests at that point, and its checks were green. The tests were not bad. They checked what the authors had thought of, and an agent that writes the code and the tests brings the same assumption to both.",
+      "This is what I think a multi-agent setup is for. I used to describe mine as a way to share out the work and the token bill. Now I think the better reason is that the second agent did not write the first one's code. It has no stake in the design and no memory of why it seemed fine.",
+      "The shared blackboard made it cheap. Paul's handoff was already there, signed and dated, so the review could check its findings against a live run it had no access to. Where the two agreed, I could trust it more. Where only one had looked, the report says so.",
+      "## What one more agent does not fix",
+      "I want to be fair about the limits. The reviewer never touched my machines. The most serious finding, the sandbox one, was shown only in part: it proved the file could be changed, and reasoned about what would follow. It also got a number wrong on the way, a count of how much swarm code survives, and corrected it before the report was done.",
+      "I have no control group either. I did not give the same brief to three other models, so I cannot say this one is the best reviewer, only that this review was worth having.",
+      "And once I asked it to fix what it found, it stopped being independent. It was now an author, and an author should not mark their own work. The proof came quickly. Devin's automatic reviewer had left two notes on Paul's fix, and both were right: a tester could quote an earlier pass, then report a failure, and still be counted as a pass. Claude had tested that same code and missed it. It fixed both before anything merged. The rule I take from this is simple: whoever wrote it, somebody else checks it.",
+      "## Where it stands",
+      "The fixes are merged and come with tests, including a sandbox test that fails without the fix and passes with it. A failing job in Offline Tokenator now waits longer between tries: 18 calls in a simulated hour, down from 180. A real reboot of the Legion is still the test that matters most.",
+      "Claude drafted this post as well, from the same evidence. I decide what merges, and I decide what gets published. That part has not changed."
+    ],
+    "highlights": [
+      "An independent review of two repositories found a failed judge being recorded as success, despite 799 tests and green checks.",
+      "Two agents reached the same fault by different routes. That agreement is worth more than either report alone.",
+      "The reviewer missed something too. Another agent caught it, which is the whole argument."
+    ],
+    "links": [
+      {
+        "label": "Pi Swarm PR #89",
+        "url": "https://github.com/sumoward/pi-legion-setup/pull/89",
+        "kind": "repo"
+      },
+      {
+        "label": "Offline Tokenator PR #4",
+        "url": "https://github.com/sumoward/offline-tokenator/pull/4",
+        "kind": "repo"
+      }
+    ]
+  },
+  {
     "id": "local-hands-bypass-mismatch",
     "timestamp": "2026-12-28 00:20 GMT",
     "isoDate": "2026-12-28T00:20:00Z",
