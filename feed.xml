@@ -6,7 +6,16 @@
     <atom:link href="https://sumoward.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Live build log and field notes by Brian Ward (sumoward): building in public with AI agents across desktop, Android, Chrome, and open source.</description>
     <language>en-ie</language>
-    <lastBuildDate>Sun, 27 Dec 2026 21:45:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:20:00 +0000</lastBuildDate>
+    <item>
+      <title>The Bot Looked Private, but Bypass Still Said No</title>
+      <link>https://sumoward.github.io/blog/local-hands-bypass-mismatch.html</link>
+      <guid isPermaLink="true">https://sumoward.github.io/blog/local-hands-bypass-mismatch.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:20:00 +0000</pubDate>
+      <author>Brian Ward</author>
+      <description>Debugging a Local Hands Bypass mismatch: my Bot appeared private in both the visible and server records, yet the eligibility check still rejected Bypass. The lesson was to trust verified state and escalate with evidence.</description>
+      <content:encoded><![CDATA[<p>I hit a Local Hands problem where two things that should have agreed did not. My Bot appeared private, but the eligibility check still rejected Bypass.</p><h3 class="post-subhead">What did not add up</h3><p>The visible record showed the Bot as private. So did the server record. That mattered, because a settings screen on its own only tells me what the interface is showing. With the server record agreeing, I had a second reading of the same state, and the rejection was still there.</p><h3 class="post-subhead">The tempting loop</h3><p>The easy advice in this situation is to check the setting again, switch it off and on, or save it once more. Each step sounds reasonable. But when the records already show the state I wanted, asking the person at the keyboard to go round the settings again treats them as the likely fault, with no evidence that they are.</p><h3 class="post-subhead">What I would rather do</h3><p>Verify the state, then believe it. If the check disagrees with verified records, the disagreement is the bug report. I would escalate it with three plain facts: what the visible record says, what the server record says, and what the eligibility check did.</p><p>That gives whoever can inspect the check something specific to look at. It also keeps the claim honest: I know there is a mismatch, but those three facts alone do not tell me why.</p><p>The lesson I took is simple: trust verified state, and when the system still says no, escalate with evidence instead of looping the user through settings.</p>]]></content:encoded>
+    </item>
     <item>
       <title>One Agent Key, With Failover: My Omarchy Setup</title>
       <link>https://sumoward.github.io/blog/one-agent-key-omarchy-failover.html</link>
