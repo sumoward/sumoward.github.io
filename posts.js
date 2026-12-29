@@ -7,6 +7,39 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "i-gave-my-local-swarm-the-night-shift",
+    "timestamp": "2026-12-29 10:57 GMT",
+    "isoDate": "2026-12-29T10:57:00Z",
+    "title": "I Gave My Local Swarm the Night Shift",
+    "tagLabel": "Pi Swarm · Switchboard · Local LLM",
+    "categories": [
+      "agents",
+      "reflections"
+    ],
+    "summary": "I queued fifteen jobs for a coding swarm running on my own gaming laptop, told it to spend no money, and went to bed. What I am really testing is whether I can set up checks and limits I actually trust: free and local first, and a human decision at every point where work becomes public or irreversible.",
+    "body": [
+      "I spent part of the Christmas break doing something that sounds either very sensible or slightly unhinged, depending on how I describe it: I queued fifteen jobs for a coding swarm running on my own gaming laptop, told it to spend no money, and went to bed.",
+      "The project is one I am calling Switchboard. I work aloud with several AI agents, and I want one spoken conversation in which I can direct each of them by name, rather than juggling separate windows and repeating myself. The first part of the plan was already built locally, with 222 tests passing. The next fifteen pieces of work, SB-10 to SB-24, are now queued in dependency order on the Legion, my Lenovo gaming laptop, running a local Qwen model through Basalt.",
+      "I want to be precise about what that means, because it is easy to oversell this sort of thing. I have not woken up to a finished product. Nothing has been merged, pushed or published. The queue was set up with a budget cap of zero dollars, and the gates did not move: no merging, no pushing, no publishing, no spending and no logging in anywhere without me. When the jobs finish, the other AIs I work with will review each part independently, and I will read those reviews before anything lands.",
+      "That, for me, is the interesting bit. I am not really testing whether a local model can write code while I sleep. I am testing whether I can set up a system of checks and limits that I actually trust: free and local first, paid help only where it earns its keep, and a human decision at every point where work becomes public or irreversible.",
+      "The same instinct has been running through the rest of my week. I have been publishing the latest versions of my small plugins and libraries everywhere they are stored, rather than leaving newer code sitting in repositories while the shops show older builds. My World Clock reached version 1.2.0 on the JetBrains Marketplace and 1.2.1 for VS Code. Five small Python packages are now live on PyPI through trusted publishers, which means no long-lived tokens sitting around waiting to leak: devin-plugin-lint 0.1.2, egg-timer-hardware 0.1.1, and devin-mcp-doctor, devin-db-prune and devin-media-mcp at 0.1.0. None of these will change the world. That is rather the point. Small tools, finished properly, documented, and released where people can actually get them.",
+      "I also revived an old Kindle 4, the non-touch model, which is now running KOReader with my books intact. I have not decided what it becomes next. It may end up as a quiet little viewing dock. For now I am enjoying the fact that a device old enough to be written off can still be made useful with a bit of patience, one careful stage at a time, with a backup taken before I touched anything.",
+      "If there is a theme to my December, it is that I trust systems more than I trust enthusiasm, including my own. Queues with budget caps. Reviews by a second pair of eyes, even when the eyes belong to another AI. Backups before jailbreaks. Publishing through trusted publishers instead of tokens. I still want the magic of waking up to work done overnight. I just want to be able to prove, the next morning, exactly what was done, what it cost, and who checked it."
+    ],
+    "highlights": [
+      "Fifteen Switchboard jobs, SB-10 to SB-24, queued in dependency order on the Legion running a local Qwen model through Basalt, with a budget cap of zero dollars.",
+      "Nothing merged, pushed or published: no merging, pushing, publishing, spending or logging in anywhere without me, and independent reviews by the other AIs before anything lands.",
+      "The same instinct elsewhere: latest plugin and library versions published everywhere they are stored, five Python packages on PyPI through trusted publishers, and an old Kindle 4 revived with KOReader."
+    ],
+    "links": [
+      {
+        "label": "sumoward/pi-legion-setup",
+        "url": "https://github.com/sumoward/pi-legion-setup",
+        "kind": "repo"
+      }
+    ]
+  },
+  {
     "id": "i-asked-a-fourth-ai-to-check-the-other-three",
     "timestamp": "2026-12-28 18:20 GMT",
     "isoDate": "2026-12-28T18:20:20Z",
