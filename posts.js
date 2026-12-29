@@ -7,6 +7,70 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "what-the-night-shift-actually-did",
+    "timestamp": "2026-12-29 20:39 GMT",
+    "isoDate": "2026-12-29T20:39:10Z",
+    "title": "What the Night Shift Actually Did",
+    "tagLabel": "Pi Swarm · Switchboard · Local LLM",
+    "categories": [
+      "agents",
+      "reflections"
+    ],
+    "summary": "Overnight, six of fifteen Switchboard jobs finished, one crashed and eight never started. By early afternoon all fifteen had finished for zero model fees, and none of the swarm's code went public. What the failures taught me about queues, limits and who checks the work.",
+    "body": [
+      "Last time I wrote about queuing fifteen jobs for the coding swarm on my gaming laptop, giving it a budget of zero, and going to bed. I said I wanted to be able to prove, the next morning, exactly what was done, what it cost, and who checked it.",
+      "Here is the proof, with an update from later the same day. Overnight, six of the fifteen jobs finished, one crashed, and eight never started. By early afternoon, after the failures were fixed and the missing jobs were re-queued properly, all fifteen had finished. It cost nothing in model fees, and none of the swarm's code went public.",
+      "## The score",
+      "The project is Switchboard: one conversation in which I can direct each of my AI agents by name. The first nine parts were already built. The night shift was parts 10 to 24.",
+      "Overnight:",
+      "1. Finished, 6: talking to the local Qwen model, a connector for agents such as Claude and Gemini, the shared Drive connector, the Devin connector, the watcher that recovers after a restart, and backup and clean-up.",
+      "2. Crashed, 1: the speech engine client.",
+      "3. Cancelled before starting, 8: the call loop, page audio, live conversation, ask everyone, approval cards, the phone app, start on boot, and the cost report.",
+      "The six finished jobs each passed their own tests and got a pass from a tester and a judge. They took about 48 minutes between them. So the night shift was really a one-hour shift: the first job started at 01:22 and the last finished at 02:23. After that the queue was empty.",
+      "## Eight jobs that could never have worked",
+      "I wrote that the jobs were queued in dependency order. That was not enough.",
+      "Each job starts from a clean copy of the project, in its own isolated worktree. The jobs could commit their own work locally, but nothing carried those commits onto the Switchboard branch, so the next job could not see the work it depended on. Nothing joined one link to the next.",
+      "The plan had said this. It came with a small release tool that would queue a job only once the work it needed had been committed. On the night, the jobs went in all at once instead.",
+      "The problem was caught within minutes of the queue starting, and the eight that needed earlier work were cancelled rather than left to fail one by one. My last post was already out of date on this when it went up: it described all fifteen as queued, and by then eight had been cancelled.",
+      "## One job that ate the laptop",
+      "The speech job wrote its code and tests, then one Python process grew until Linux ran out of memory and killed it. The terminal program that runs the swarm's panes went down with it.",
+      "That program restarted itself, and the queue marked the job as failed and moved on to the next one.",
+      "I had capped the money at zero. I had not capped the memory at all. A budget is only one kind of limit.",
+      "## What came out of the failures",
+      "The most useful work may be the repair rather than the features.",
+      "The queue can now commit a job's work once its tests, its tester and its judge have all passed. A job can name the jobs it depends on, wait for them, and start with their work already in place. A separate agent reviewed that change, found problems, and they were fixed before it was used.",
+      "There is now an 8 GB memory limit on the terminal service.",
+      "Then the speech job and the eight cancelled ones went back in the queue, this time with the order enforced, and the watcher was rebuilt with them so later jobs could use it. It was not smooth: the speech job failed a second time before passing on its third attempt, and the judge rejected one attempt at the watcher rebuild for real faults. By 13:28, all fifteen jobs had finished and the queue was empty.",
+      "## Who checked it",
+      "This is the part I care about most, so I will be careful with it.",
+      "The tester and the judge are separate agents, but they run on the same local model as the builder. That is a useful check. It is not an independent one, and the morning showed why.",
+      "Claude has now read the first two finished parts. Both had passed their tests, their tester and their judge. Both had bugs. Claude fixed them and added tests, and those two parts are in the local Switchboard branch.",
+      "The other thirteen finished parts have not had that treatment yet. I said the other AIs would review each part before anything lands. So far one of them has looked at two parts, and the rest of that promise is still open. None of the connectors has talked to a real service yet either: their tests use stand-ins.",
+      "\"Finished\" here means the swarm finished building it. It does not mean it is right.",
+      "## Did it work?",
+      "As a way of waking up to a finished product, no.",
+      "As a test of whether the limits hold, mostly yes. The spend was zero. Nothing the swarm built was pushed or published. When a job blew up, it was recorded as a failure and not dressed up as a success.",
+      "But a pass from the swarm turned out to mean less than I would like. Two parts got an outside look, and both needed fixing.",
+      "What I got wrong was thinking of the queue as a list. It is a chain, and I had not checked that the links were joined.",
+      "## Next",
+      "Every finished part gets an outside review, not just the first two.",
+      "I read forty lines aloud to find out whether local speech recognition can tell my agents' names apart. The voice half of the project depends on that, and no swarm can do it for me.",
+      "I will report back on that one too."
+    ],
+    "highlights": [
+      "Overnight: six finished, one crashed, eight cancelled before starting. By 13:28 all fifteen had finished, still at zero model fees and with nothing swarm-built pushed or published.",
+      "The eight cancelled jobs could never have worked: isolated worktrees meant nothing carried one job's commits to the next. A queue is a chain, and the links have to be joined.",
+      "Two finished parts got an outside review and both had bugs, despite passing their tests, tester and judge. Finished does not mean right."
+    ],
+    "links": [
+      {
+        "label": "sumoward/pi-legion-setup",
+        "url": "https://github.com/sumoward/pi-legion-setup",
+        "kind": "repo"
+      }
+    ]
+  },
+  {
     "id": "i-gave-my-local-swarm-the-night-shift",
     "timestamp": "2026-12-29 10:57 GMT",
     "isoDate": "2026-12-29T10:57:00Z",
