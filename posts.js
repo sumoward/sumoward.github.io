@@ -16,16 +16,14 @@ const BUILD_LOG_POSTS = [
       "agents",
       "reflections"
     ],
-    "summary": "Overnight, six of fifteen Switchboard jobs finished, one crashed and eight never started. By early afternoon all fifteen had finished for zero model fees, and none of the swarm's code went public. What the failures taught me about queues, limits and who checks the work.",
+    "summary": "Overnight, six of fifteen Switchboard jobs finished, one crashed and eight never started. By early afternoon all fifteen had finished for zero model fees. Nothing went public during the night itself; the Switchboard branch was pushed later that day with my OK. What the failures taught me about queues, limits and who checks the work.",
     "body": [
       "Last time I wrote about queuing fifteen jobs for the coding swarm on my gaming laptop, giving it a budget of zero, and going to bed. I said I wanted to be able to prove, the next morning, exactly what was done, what it cost, and who checked it.",
-      "Here is the proof, with an update from later the same day. Overnight, six of the fifteen jobs finished, one crashed, and eight never started. By early afternoon, after the failures were fixed and the missing jobs were re-queued properly, all fifteen had finished. It cost nothing in model fees, and none of the swarm's code went public.",
+      "Here is the proof, with an update from later the same day. Overnight, six of the fifteen jobs finished, one crashed, and eight never started. By early afternoon, after the failures were fixed and the missing jobs were re-queued properly, all fifteen had finished. It cost nothing in model fees. Nothing went public during the night itself, but later that day, with my OK, the Switchboard branch was pushed to the public GitHub repository: first the first nine parts plus two from the night shift, then, that evening, all 24 parts. It is not in main and has no pull request yet.",
       "## The score",
       "The project is Switchboard: one conversation in which I can direct each of my AI agents by name. The first nine parts were already built. The night shift was parts 10 to 24.",
       "Overnight:",
-      "1. Finished, 6: talking to the local Qwen model, a connector for agents such as Claude and Gemini, the shared Drive connector, the Devin connector, the watcher that recovers after a restart, and backup and clean-up.",
-      "2. Crashed, 1: the speech engine client.",
-      "3. Cancelled before starting, 8: the call loop, page audio, live conversation, ask everyone, approval cards, the phone app, start on boot, and the cost report.",
+      "1. Finished, 6: talking to the local Qwen model, a connector for agents such as Claude and Gemini, the shared Drive connector, the Devin connector, the watcher that recovers after a restart, and backup and clean-up. 2. Crashed, 1: the speech engine client. 3. Cancelled before starting, 8: the call loop, page audio, live conversation, ask everyone, approval cards, the phone app, start on boot, and the cost report.",
       "The six finished jobs each passed their own tests and got a pass from a tester and a judge. They took about 48 minutes between them. So the night shift was really a one-hour shift: the first job started at 01:22 and the last finished at 02:23. After that the queue was empty.",
       "## Eight jobs that could never have worked",
       "I wrote that the jobs were queued in dependency order. That was not enough.",
@@ -44,23 +42,24 @@ const BUILD_LOG_POSTS = [
       "## Who checked it",
       "This is the part I care about most, so I will be careful with it.",
       "The tester and the judge are separate agents, but they run on the same local model as the builder. That is a useful check. It is not an independent one, and the morning showed why.",
-      "Claude has now read the first two finished parts. Both had passed their tests, their tester and their judge. Both had bugs. Claude fixed them and added tests, and those two parts are in the local Switchboard branch.",
-      "The other thirteen finished parts have not had that treatment yet. I said the other AIs would review each part before anything lands. So far one of them has looked at two parts, and the rest of that promise is still open. None of the connectors has talked to a real service yet either: their tests use stand-ins.",
+      "Claude read the first two finished parts. Both had passed their tests, their tester and their judge. Both had bugs. Claude fixed them and added tests.",
+      "Claude has since gone through most of the rest. In all, five parts had faults fixed one by one, and seven more were reviewed together that evening, with several rounds of fixes. That is twelve of the fifteen. For the other three, faults were fixed in the code around them, but I cannot confirm each one had its own full review, so I will not claim it.",
+      "I said the other AIs would review each part before anything lands. So far only Claude has reviewed the finished parts. Reviews from Muse, Paul and Antigravity have been requested, and the rest of that promise is still open. None of the connectors has talked to a real service yet either: their tests use stand-ins.",
       "\"Finished\" here means the swarm finished building it. It does not mean it is right.",
       "## Did it work?",
       "As a way of waking up to a finished product, no.",
-      "As a test of whether the limits hold, mostly yes. The spend was zero. Nothing the swarm built was pushed or published. When a job blew up, it was recorded as a failure and not dressed up as a success.",
-      "But a pass from the swarm turned out to mean less than I would like. Two parts got an outside look, and both needed fixing.",
+      "As a test of whether the limits hold, mostly yes. The spend was zero. Nothing went public during the night itself; the pushes came later, after fixes and a scan for secrets, and only with my OK. When a job blew up, it was recorded as a failure and not dressed up as a success.",
+      "But a pass from the swarm turned out to mean less than I would like. Twelve parts have now had an outside look from Claude, and the ones looked at closely needed fixing.",
       "What I got wrong was thinking of the queue as a list. It is a chain, and I had not checked that the links were joined.",
       "## Next",
-      "Every finished part gets an outside review, not just the first two.",
+      "The three parts without a confirmed full review get one, and Muse, Paul and Antigravity each review the branch, so Claude is not the only outside check.",
       "I read forty lines aloud to find out whether local speech recognition can tell my agents' names apart. The voice half of the project depends on that, and no swarm can do it for me.",
       "I will report back on that one too."
     ],
     "highlights": [
-      "Overnight: six finished, one crashed, eight cancelled before starting. By 13:28 all fifteen had finished, still at zero model fees and with nothing swarm-built pushed or published.",
+      "Overnight: six finished, one crashed, eight cancelled before starting. By 13:28 all fifteen had finished, still at zero model fees. Nothing went public during the night; the branch was pushed later that day with my OK.",
       "The eight cancelled jobs could never have worked: isolated worktrees meant nothing carried one job's commits to the next. A queue is a chain, and the links have to be joined.",
-      "Two finished parts got an outside review and both had bugs, despite passing their tests, tester and judge. Finished does not mean right."
+      "Twelve finished parts have had an outside review from Claude, and the ones looked at closely had bugs, despite passing their tests, tester and judge. Finished does not mean right."
     ],
     "links": [
       {
