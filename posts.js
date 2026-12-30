@@ -7,6 +7,38 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "i-stopped-letting-one-platform-hold-my-ghost-buses-hostage",
+    "timestamp": "2026-12-30 10:53 GMT",
+    "isoDate": "2026-12-30T10:53:12Z",
+    "title": "I Stopped Letting One Platform Hold My Ghost Buses Hostage",
+    "tagLabel": "Spot Ghost Buses · Instagram · Dublin Bus",
+    "categories": [
+      "shipping",
+      "reflections"
+    ],
+    "summary": "My automated reply checks on X have been blocked five times in a row, so I widened Spot Ghost Buses beyond one platform: a nine-post Instagram grid, Threads and TikTok next, LinkedIn held until 6 January, and exact-text approval before anything goes out.",
+    "body": [
+      "I started Spot Ghost Buses because I kept standing at a Dublin bus stop watching a bus count down on the sign and then vanish without ever arriving. I wanted evidence rather than anecdotes, so I asked for the numbers. The corrected figures I now use, from FOI 2026-0060, are these: 49 ghost buses out of 14,462 scheduled departures, which is 0.34%, and 305 no-shows out of the same 14,462, which is 2.11%. I got those figures wrong in public once, deleted the post, and corrected myself the same day. I do not intend to make that mistake again.",
+      "For a while I put most of that work on X. That turned out to be a fragile plan. My automated reply checks there have now been blocked five times in a row, most recently this morning, and a campaign that depends on one platform behaving itself is not much of a campaign. If I cannot reach people where they are actually waiting, in the rain, watching a bus disappear from the board, then the evidence sits in a folder and helps nobody.",
+      "So today I widened it. I built the first nine Instagram posts as a proper grid: what a ghost bus is, the FOI numbers in plain language, and how to report one in about thirty seconds, followed by explainers I can reuse rather than rewrite. That came to fifty slides, with captions and alt text, because a picture of a number is not accessible if nobody can read it. I also updated my X bio so the accounts point at each other instead of pretending the others do not exist.",
+      "I am adding Threads and TikTok next, and I am being honest with myself about why. Threads suits the short, sympathetic reply to someone stranded at a stop. TikTok suits humour, and I think humour will travel further than outrage: people waiting, rain splashing up from the kerb, the particular silence when the sign goes blank. My rough split is seventy per cent humour and thirty per cent explainer. I have not created those accounts yet, and I have deliberately held the LinkedIn launch until 6 January, because posting everywhere at once, badly, helps nobody either.",
+      "None of this is automated in the way people usually mean. I draft, I check the figures, and I approve the exact text before anything goes out. No auto-posting, no invented numbers, and only three hashtags: #DublinBus, #GhostBus and #BusConnects. The tools help me prepare a week's worth of material in a morning, but they do not get to speak for me unreviewed.",
+      "I still want the same simple thing I wanted at that bus stop: a sign I can trust. If a bus is not coming, I would rather be told early and honestly than watch it count down to nothing. Until then, I will keep counting, keep correcting myself when I get it wrong, and keep showing up on whichever platform lets me reach the people still waiting."
+    ],
+    "highlights": [
+      "Corrected FOI 2026-0060 figures: 49 ghost buses out of 14,462 scheduled departures (0.34%) and 305 no-shows (2.11%).",
+      "First nine Instagram posts built as a grid: fifty slides with captions and alt text.",
+      "Threads and TikTok next, roughly seventy per cent humour and thirty per cent explainer; LinkedIn launch held until 6 January.",
+      "No auto-posting: I approve the exact text before anything goes out."
+    ],
+    "links": [
+      {
+        "label": "Spot Ghost Buses",
+        "url": "https://spotghostbuses.com"
+      }
+    ]
+  },
+  {
     "id": "i-named-my-ai-tokenator-then-put-him-in-pycharm",
     "timestamp": "2026-12-30 00:43 GMT",
     "isoDate": "2026-12-30T00:43:25Z",
