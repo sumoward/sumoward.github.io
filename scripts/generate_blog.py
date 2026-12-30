@@ -47,7 +47,14 @@ def render_body(post, heading="h2"):
     """Body strings starting with "## " render as subheadings, the rest as paragraphs."""
     parts = []
     for p in post["body"]:
-        if p.startswith("## "):
+        img = re.fullmatch(r"!\[(.*)\]\((https://[^)]+)\)", p)
+        if img:
+            parts.append(
+                f'<figure class="post-image" style="margin:1.5rem 0">'
+                f'<img src="{esc(img.group(2))}" alt="{esc(img.group(1))}" '
+                f'loading="lazy" style="max-width:100%;height:auto">'
+                f'<figcaption>{esc(img.group(1))}</figcaption></figure>')
+        elif p.startswith("## "):
             parts.append(f'<{heading} class="post-subhead">{esc(p[3:])}</{heading}>')
         else:
             parts.append(f"<p>{esc(p)}</p>")

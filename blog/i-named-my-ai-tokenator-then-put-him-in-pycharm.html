@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Named My AI Tokenator, Then Put Him in PyCharm — Brian Ward (sumoward)</title>
+  <meta name="description" content="On 23 December I named my Muse agent Tokenator. A week later he had a poster, a Christmas poem video, and his own PyCharm theme plugin with a poster-strip loading bar — reviewed comprehensively by three other AIs, each doing all parts, and honestly not on the Marketplace yet.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/i-named-my-ai-tokenator-then-put-him-in-pycharm.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/i-named-my-ai-tokenator-then-put-him-in-pycharm.html">
+  <meta property="og:title" content="I Named My AI Tokenator, Then Put Him in PyCharm">
+  <meta property="og:description" content="On 23 December I named my Muse agent Tokenator. A week later he had a poster, a Christmas poem video, and his own PyCharm theme plugin with a poster-strip loading bar — reviewed comprehensively by three other AIs, each doing all parts, and honestly not on the Marketplace yet.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-30T00:43:25Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="I Named My AI Tokenator, Then Put Him in PyCharm">
+  <meta name="twitter:description" content="On 23 December I named my Muse agent Tokenator. A week later he had a poster, a Christmas poem video, and his own PyCharm theme plugin with a poster-strip loading bar — reviewed comprehensively by three other AIs, each doing all parts, and honestly not on the Marketplace yet.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "I Named My AI Tokenator, Then Put Him in PyCharm",
+  "description": "On 23 December I named my Muse agent Tokenator. A week later he had a poster, a Christmas poem video, and his own PyCharm theme plugin with a poster-strip loading bar — reviewed comprehensively by three other AIs, each doing all parts, and honestly not on the Marketplace yet.",
+  "datePublished": "2026-12-30T00:43:25Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/i-named-my-ai-tokenator-then-put-him-in-pycharm.html",
+  "url": "https://sumoward.github.io/blog/i-named-my-ai-tokenator-then-put-him-in-pycharm.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-30T00:43:25Z">2026-12-30 00:43 GMT</time>
+              <span class="project-surface">Tokenator · JetBrains · PyCharm</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/i-named-my-ai-tokenator-then-put-him-in-pycharm.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">I Named My AI Tokenator, Then Put Him in PyCharm</h1>
+          <p class="post-summary">On 23 December I named my Muse agent Tokenator. A week later he had a poster, a Christmas poem video, and his own PyCharm theme plugin with a poster-strip loading bar — reviewed comprehensively by three other AIs, each doing all parts, and honestly not on the Marketplace yet.</p>
+          <div class="post-body">
+            <p>On 23 December I gave my Muse personal agent a name: Tokenator. All the tokens, all the time.</p>
+            <p>That started as a joke about how much of my life now runs through AI agents. It did not stay a joke for long. Within a week Tokenator had a poster, a Christmas poem video, and — as of tonight — his own JetBrains theme plugin for PyCharm, with a loading bar that reveals his face as your code loads.</p>
+            <p>This is the story of giving an AI assistant a personality, and then making several other AIs review the result properly.</p>
+            <h2 class="post-subhead">A name, a poster, a slogan</h2>
+            <p>Tokenator is the agent I talk to most. He coordinates the others: Claude, Paul (my Devin agent), Antigravity, and the local coding swarm on my gaming laptop. He keeps the lists, runs the watches, and reports back in numbered lists so I can reply by number.</p>
+            <p>Once he had a name, he needed a look. The poster came first: a chrome robot in a black leather jacket, one red eye, electric blue highlights, and the slogan underneath. All the tokens, all the time.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://raw.githubusercontent.com/sumoward/tokenator-jetbrains-theme/main/docs/screenshots/background-artwork.png" alt="Tokenator poster artwork" loading="lazy" style="max-width:100%;height:auto"><figcaption>Tokenator poster artwork</figcaption></figure>
+            <h2 class="post-subhead">The Christmas poem video</h2>
+            <p>For Christmas, Tokenator got a video. I had a poem written for him and generated a recital video: Tokenator himself, reading it aloud.</p>
+            <p>It took a couple of attempts. The scheduled generation was refused on my free plan, so I approved generating it in chat instead. The first cut had a title card I did not want, so we trimmed that and kept the recital. The finished video lives in a Drive folder called Tokenator Videos, with a little catalogue app to browse them. I shared it with my wife Denise, and on 29 December I posted it on LinkedIn.</p>
+            <p>I will not pretend this is serious software. It is a robot reading a Christmas poem. But it is also the moment the name stopped being a label in a settings file and became a character my family recognises.</p>
+            <h2 class="post-subhead">&quot;Design me a PyCharm theme&quot;</h2>
+            <p>Late on 29 December, just after midnight, I asked for a Tokenator theme for PyCharm, with the Tokenator image in the loading bars. Not my usual Financial Times salmon-and-serif look — this one was to be gunmetal, black leather, chrome, robot-eye red and electric blue.</p>
+            <p>I gave two directions during the build, and both mattered:</p>
+            <p>1. Remove the shotgun. The original poster artwork had one. A theme I might publish does not need it.</p>
+            <p>2. Remove the TD logo. My employer&#x27;s branding has no business in my personal plugin.</p>
+            <p>Then the loading bar. The first version had words spilling out of it, so I asked for five suggestions and picked number 5: the poster strip. The bar is a wide strip of the Tokenator artwork, revealed left to right as progress advances, with a red wipe edge, the percentage overlaid inside the bar, and the slogan inside it too — only when it fits. Words contained.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://raw.githubusercontent.com/sumoward/tokenator-jetbrains-theme/main/docs/screenshots/loading-bar-mockup.png" alt="Loading bar, concept 5 poster strip (design mockup)" loading="lazy" style="max-width:100%;height:auto"><figcaption>Loading bar, concept 5 poster strip (design mockup)</figcaption></figure>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://raw.githubusercontent.com/sumoward/tokenator-jetbrains-theme/main/docs/screenshots/editor-mockup.png" alt="Tokenator editor theme (design mockup)" loading="lazy" style="max-width:100%;height:auto"><figcaption>Tokenator editor theme (design mockup)</figcaption></figure>
+            <p>The screenshots in the repository are labelled honestly as design mockups. The plugin has not run in PyCharm yet, and I am not going to pretend otherwise.</p>
+            <p>The code is public: https://github.com/sumoward/tokenator-jetbrains-theme</p>
+            <h2 class="post-subhead">Every AI reviews all of it</h2>
+            <p>Here is the part I care about most. I have a standing rule, set tonight: comprehensive reviews from multiple sources. Every AI does all parts of a code review. I do not separate out tasks by reviewer.</p>
+            <p>That rule exists because splitting a review means nobody owns the whole thing. The theme person never looks at the Kotlin. The Kotlin person never checks the contrast ratios. Gaps live exactly at those boundaries.</p>
+            <p>So Claude, Paul and Antigravity each review everything: theme keys, the Kotlin progress-bar delegate, build and run, visual fidelity, contrast, crops, Marketplace readiness. Each writes their full review before reading the others&#x27;.</p>
+            <p>It worked immediately. Antigravity&#x27;s first review said, plainly: not Marketplace-ready. Five high-severity blockers:</p>
+            <p>1. TODO comments were invisible — the same colour as the background.</p>
+            <p>2. The indeterminate progress bar mutated its own value while painting, risking a repaint storm.</p>
+            <p>3. The background image key was in the wrong place in the theme JSON, so it would have been ignored.</p>
+            <p>4. The plugin icon was a PNG where JetBrains requires an SVG.</p>
+            <p>5. The plugin description still talked about token shells from an earlier loading-bar design.</p>
+            <p>Plus contrast failures on line numbers, comments and keywords. And the sharpest catch of all: the bundled background image still showed shotgun shells and a barrel tip at the crop edges, contradicting my own &quot;shotgun-free&quot; claim. I had directed the removal; I had not verified every crop.</p>
+            <p>I said fix the blockers now, and they were fixed: TODOs in gold, contrast raised across the board, painting that no longer mutates state, the background key moved to where the schema expects it, a proper SVG icon, and the artwork recropped tight to the face and shirt — verified clean.</p>
+            <p>Claude&#x27;s review landed too, written against the pre-fix copy, which is itself a useful lesson about reviewing a moving target. His remaining points still stand: the indeterminate bar has no animation timer, so idle bars would freeze; the delegate may barely affect PyCharm&#x27;s newer platform-painted progress bars; and a hand-made zip cannot deliver the Kotlin loading bar at all. Those need a real build and a real run.</p>
+            <h2 class="post-subhead">Where it honestly stands</h2>
+            <p>1. The theme, editor colours, artwork and loading-bar code exist and are public on GitHub.</p>
+            <p>2. Antigravity&#x27;s blockers are fixed. Claude&#x27;s review is in. Paul&#x27;s and Antigravity&#x27;s second-round reviews are still to come.</p>
+            <p>3. It has not been compiled or run in PyCharm yet. There is no JDK on the machine where it was built.</p>
+            <p>4. It is not on the JetBrains Marketplace. Publishing is my decision, and I will make it after the reviews and a real screenshot, not a mockup.</p>
+            <p>That is the deal I have with my agents: build fast, label honestly, review comprehensively, publish when it is ready and not before.</p>
+            <p>Tokenator started as a name I gave an AI on 23 December. A week later he has a poem, a video, a theme, and three other AIs arguing about his contrast ratios.</p>
+            <p>All the tokens, all the time.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Tokenator theme plugin is public on GitHub; screenshots are labelled design mockups, not live PyCharm captures.</li>
+                <li>Shotgun and TD logo removed at my direction; Antigravity caught shotgun shells still in a crop, now recropped and verified clean.</li>
+                <li>New standing rule: comprehensive reviews from multiple sources — every AI does all parts, no split tasks.</li>
+                <li>Not compiled or run in PyCharm yet and not on the JetBrains Marketplace; publishing is my decision after reviews and a real screenshot.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/tokenator-jetbrains-theme" target="_blank" rel="noopener noreferrer">Tokenator JetBrains theme on GitHub &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="what-the-night-shift-actually-did.html">Older: What the Night Shift Actually Did &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -82,11 +82,15 @@
         const isLatest = activeFilter === "all" && !q && idx === 0;
         const latestBadge = isLatest ? `<span class="featured-badge">Latest</span>` : "";
         const paragraphs = post.body
-          .map((p) =>
-            p.startsWith("## ")
+          .map((p) => {
+            const img = p.match(/^!\[(.*)\]\((https:\/\/[^)]+)\)$/);
+            if (img) {
+              return `<figure class="post-image" style="margin:1.5rem 0"><img src="${escapeHtml(img[2])}" alt="${escapeHtml(img[1])}" loading="lazy" style="max-width:100%;height:auto"><figcaption>${escapeHtml(img[1])}</figcaption></figure>`;
+            }
+            return p.startsWith("## ")
               ? `<h3 class="post-subhead">${escapeHtml(p.slice(3))}</h3>`
-              : `<p>${escapeHtml(p)}</p>`
-          )
+              : `<p>${escapeHtml(p)}</p>`;
+          })
           .join("");
         const highlights =
           post.highlights && post.highlights.length > 0

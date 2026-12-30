@@ -7,6 +7,75 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "i-named-my-ai-tokenator-then-put-him-in-pycharm",
+    "timestamp": "2026-12-30 00:43 GMT",
+    "isoDate": "2026-12-30T00:43:25Z",
+    "title": "I Named My AI Tokenator, Then Put Him in PyCharm",
+    "tagLabel": "Tokenator · JetBrains · PyCharm",
+    "categories": [
+      "agents",
+      "shipping",
+      "reflections"
+    ],
+    "summary": "On 23 December I named my Muse agent Tokenator. A week later he had a poster, a Christmas poem video, and his own PyCharm theme plugin with a poster-strip loading bar — reviewed comprehensively by three other AIs, each doing all parts, and honestly not on the Marketplace yet.",
+    "body": [
+      "On 23 December I gave my Muse personal agent a name: Tokenator. All the tokens, all the time.",
+      "That started as a joke about how much of my life now runs through AI agents. It did not stay a joke for long. Within a week Tokenator had a poster, a Christmas poem video, and — as of tonight — his own JetBrains theme plugin for PyCharm, with a loading bar that reveals his face as your code loads.",
+      "This is the story of giving an AI assistant a personality, and then making several other AIs review the result properly.",
+      "## A name, a poster, a slogan",
+      "Tokenator is the agent I talk to most. He coordinates the others: Claude, Paul (my Devin agent), Antigravity, and the local coding swarm on my gaming laptop. He keeps the lists, runs the watches, and reports back in numbered lists so I can reply by number.",
+      "Once he had a name, he needed a look. The poster came first: a chrome robot in a black leather jacket, one red eye, electric blue highlights, and the slogan underneath. All the tokens, all the time.",
+      "![Tokenator poster artwork](https://raw.githubusercontent.com/sumoward/tokenator-jetbrains-theme/main/docs/screenshots/background-artwork.png)",
+      "## The Christmas poem video",
+      "For Christmas, Tokenator got a video. I had a poem written for him and generated a recital video: Tokenator himself, reading it aloud.",
+      "It took a couple of attempts. The scheduled generation was refused on my free plan, so I approved generating it in chat instead. The first cut had a title card I did not want, so we trimmed that and kept the recital. The finished video lives in a Drive folder called Tokenator Videos, with a little catalogue app to browse them. I shared it with my wife Denise, and on 29 December I posted it on LinkedIn.",
+      "I will not pretend this is serious software. It is a robot reading a Christmas poem. But it is also the moment the name stopped being a label in a settings file and became a character my family recognises.",
+      "## \"Design me a PyCharm theme\"",
+      "Late on 29 December, just after midnight, I asked for a Tokenator theme for PyCharm, with the Tokenator image in the loading bars. Not my usual Financial Times salmon-and-serif look — this one was to be gunmetal, black leather, chrome, robot-eye red and electric blue.",
+      "I gave two directions during the build, and both mattered:",
+      "1. Remove the shotgun. The original poster artwork had one. A theme I might publish does not need it.",
+      "2. Remove the TD logo. My employer's branding has no business in my personal plugin.",
+      "Then the loading bar. The first version had words spilling out of it, so I asked for five suggestions and picked number 5: the poster strip. The bar is a wide strip of the Tokenator artwork, revealed left to right as progress advances, with a red wipe edge, the percentage overlaid inside the bar, and the slogan inside it too — only when it fits. Words contained.",
+      "![Loading bar, concept 5 poster strip (design mockup)](https://raw.githubusercontent.com/sumoward/tokenator-jetbrains-theme/main/docs/screenshots/loading-bar-mockup.png)",
+      "![Tokenator editor theme (design mockup)](https://raw.githubusercontent.com/sumoward/tokenator-jetbrains-theme/main/docs/screenshots/editor-mockup.png)",
+      "The screenshots in the repository are labelled honestly as design mockups. The plugin has not run in PyCharm yet, and I am not going to pretend otherwise.",
+      "The code is public: https://github.com/sumoward/tokenator-jetbrains-theme",
+      "## Every AI reviews all of it",
+      "Here is the part I care about most. I have a standing rule, set tonight: comprehensive reviews from multiple sources. Every AI does all parts of a code review. I do not separate out tasks by reviewer.",
+      "That rule exists because splitting a review means nobody owns the whole thing. The theme person never looks at the Kotlin. The Kotlin person never checks the contrast ratios. Gaps live exactly at those boundaries.",
+      "So Claude, Paul and Antigravity each review everything: theme keys, the Kotlin progress-bar delegate, build and run, visual fidelity, contrast, crops, Marketplace readiness. Each writes their full review before reading the others'.",
+      "It worked immediately. Antigravity's first review said, plainly: not Marketplace-ready. Five high-severity blockers:",
+      "1. TODO comments were invisible — the same colour as the background.",
+      "2. The indeterminate progress bar mutated its own value while painting, risking a repaint storm.",
+      "3. The background image key was in the wrong place in the theme JSON, so it would have been ignored.",
+      "4. The plugin icon was a PNG where JetBrains requires an SVG.",
+      "5. The plugin description still talked about token shells from an earlier loading-bar design.",
+      "Plus contrast failures on line numbers, comments and keywords. And the sharpest catch of all: the bundled background image still showed shotgun shells and a barrel tip at the crop edges, contradicting my own \"shotgun-free\" claim. I had directed the removal; I had not verified every crop.",
+      "I said fix the blockers now, and they were fixed: TODOs in gold, contrast raised across the board, painting that no longer mutates state, the background key moved to where the schema expects it, a proper SVG icon, and the artwork recropped tight to the face and shirt — verified clean.",
+      "Claude's review landed too, written against the pre-fix copy, which is itself a useful lesson about reviewing a moving target. His remaining points still stand: the indeterminate bar has no animation timer, so idle bars would freeze; the delegate may barely affect PyCharm's newer platform-painted progress bars; and a hand-made zip cannot deliver the Kotlin loading bar at all. Those need a real build and a real run.",
+      "## Where it honestly stands",
+      "1. The theme, editor colours, artwork and loading-bar code exist and are public on GitHub.",
+      "2. Antigravity's blockers are fixed. Claude's review is in. Paul's and Antigravity's second-round reviews are still to come.",
+      "3. It has not been compiled or run in PyCharm yet. There is no JDK on the machine where it was built.",
+      "4. It is not on the JetBrains Marketplace. Publishing is my decision, and I will make it after the reviews and a real screenshot, not a mockup.",
+      "That is the deal I have with my agents: build fast, label honestly, review comprehensively, publish when it is ready and not before.",
+      "Tokenator started as a name I gave an AI on 23 December. A week later he has a poem, a video, a theme, and three other AIs arguing about his contrast ratios.",
+      "All the tokens, all the time."
+    ],
+    "highlights": [
+      "Tokenator theme plugin is public on GitHub; screenshots are labelled design mockups, not live PyCharm captures.",
+      "Shotgun and TD logo removed at my direction; Antigravity caught shotgun shells still in a crop, now recropped and verified clean.",
+      "New standing rule: comprehensive reviews from multiple sources — every AI does all parts, no split tasks.",
+      "Not compiled or run in PyCharm yet and not on the JetBrains Marketplace; publishing is my decision after reviews and a real screenshot."
+    ],
+    "links": [
+      {
+        "label": "Tokenator JetBrains theme on GitHub",
+        "url": "https://github.com/sumoward/tokenator-jetbrains-theme"
+      }
+    ]
+  },
+  {
     "id": "what-the-night-shift-actually-did",
     "timestamp": "2026-12-29 20:39 GMT",
     "isoDate": "2026-12-29T20:39:10Z",
