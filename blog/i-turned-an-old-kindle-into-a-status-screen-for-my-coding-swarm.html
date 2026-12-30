@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Turned an Old Kindle Into a Status Screen for My Coding Swarm — Brian Ward (sumoward)</title>
+  <meta name="description" content="I turned an old Kindle 4 into an e-ink status screen for my coding swarm. It works, and most of the three days went on finding out that something we believed was not true.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/i-turned-an-old-kindle-into-a-status-screen-for-my-coding-swarm.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/i-turned-an-old-kindle-into-a-status-screen-for-my-coding-swarm.html">
+  <meta property="og:title" content="I Turned an Old Kindle Into a Status Screen for My Coding Swarm">
+  <meta property="og:description" content="I turned an old Kindle 4 into an e-ink status screen for my coding swarm. It works, and most of the three days went on finding out that something we believed was not true.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-30T17:57:37Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta property="og:image" content="https://sumoward.github.io/assets/kindle-swarm/kindle-dock-real-photo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="I Turned an Old Kindle Into a Status Screen for My Coding Swarm">
+  <meta name="twitter:description" content="I turned an old Kindle 4 into an e-ink status screen for my coding swarm. It works, and most of the three days went on finding out that something we believed was not true.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "I Turned an Old Kindle Into a Status Screen for My Coding Swarm",
+  "description": "I turned an old Kindle 4 into an e-ink status screen for my coding swarm. It works, and most of the three days went on finding out that something we believed was not true.",
+  "datePublished": "2026-12-30T17:57:37Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/i-turned-an-old-kindle-into-a-status-screen-for-my-coding-swarm.html",
+  "url": "https://sumoward.github.io/blog/i-turned-an-old-kindle-into-a-status-screen-for-my-coding-swarm.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-30T17:57:37Z">2026-12-30 17:57 GMT</time>
+              <span class="project-surface">Pi Swarm · Kindle · E-ink</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/i-turned-an-old-kindle-into-a-status-screen-for-my-coding-swarm.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">I Turned an Old Kindle Into a Status Screen for My Coding Swarm</h1>
+          <p class="post-summary">I turned an old Kindle 4 into an e-ink status screen for my coding swarm. It works, and most of the three days went on finding out that something we believed was not true.</p>
+          <div class="post-body">
+            <p>My gaming laptop runs a small swarm of coding agents. They pick up jobs from a queue, build things, test them, and sometimes fail. To see how they were doing, I had to open a page on the laptop.</p>
+            <p>I also had an old Kindle 4, the kind with buttons and no touchscreen. E-ink is easy to read across a desk and uses very little power. So I asked Claude to help me turn it into a screen that shows the state of the swarm all day.</p>
+            <p>It works. It took from 28 to 30 December, and very little of that time went on drawing the screen. Most of it went on finding out that something we believed was not true.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/kindle-swarm/kindle-dock-real-photo.svg" alt="The finished dock for real: my old Kindle showing Pi Swarm running, Legion up, Basalt up (qwen4)" loading="lazy" style="max-width:100%;height:auto"><figcaption>The finished dock for real: my old Kindle showing Pi Swarm running, Legion up, Basalt up (qwen4)</figcaption></figure>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/kindle-swarm/kindle-mock-finished-dock.svg" alt="A drawing of the finished dock. The picture on its screen is a real one from the server." loading="lazy" style="max-width:100%;height:auto"><figcaption>A drawing of the finished dock. The picture on its screen is a real one from the server.</figcaption></figure>
+            <h2 class="post-subhead">How it works</h2>
+            <p>The swarm already had a status page that only the laptop itself can read. A small Python server reads that page, keeps the counts, and draws them as a plain black-and-white picture. Every five minutes the Kindle asks for the latest picture and shows it.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/kindle-swarm/kindle-mock-how-it-works.svg" alt="How it works: Pi Swarm counts go to a dock server on the gaming laptop, which draws a picture; the old Kindle asks every five minutes, with a password, and shows the picture. Everything stays on the home network." loading="lazy" style="max-width:100%;height:auto"><figcaption>How it works: Pi Swarm counts go to a dock server on the gaming laptop, which draws a picture; the old Kindle asks every five minutes, with a password, and shows the picture. Everything stays on the home network.</figcaption></figure>
+            <p>On the Kindle, a community jailbreak lets me run KOReader, a free reading app. A plugin for it, made for a dashboard product called TRMNL, does the fetching. We pointed the plugin at my own server.</p>
+            <p>I set some rules at the start. The screen shows a summary only, never the text of a job. Nothing is reachable from the internet. The Kindle has to send a password with each request, and one firewall rule lets in that one device.</p>
+            <h2 class="post-subhead">What went wrong</h2>
+            <h2 class="post-subhead">We celebrated the jailbreak before it had happened</h2>
+            <p>I thought I could see the sign that the jailbreak had worked, and Claude wrote it down as a success. Later that day it looked at the Kindle&#x27;s files over USB. The jailbreak had not run at all.</p>
+            <p>The log now has a correction in it, and after that each step was checked over USB before it was called done. The jailbreak was confirmed late that night.</p>
+            <p>Lesson: seeing what you hoped to see is not a check. Look for the thing the step was supposed to change.</p>
+            <h2 class="post-subhead">The addresses moved</h2>
+            <p>The server was set up with the laptop&#x27;s address on my home network. Then the office network failed, and once it was fixed the laptop had a different address. The server could not start on an address the laptop no longer had. It kept trying, and by the time we fixed it, it had restarted more than 3,600 times.</p>
+            <p>When the Kindle finally joined the Wi-Fi, I read its address out. It was the laptop&#x27;s old one. The router had given it to the Kindle.</p>
+            <p>Lesson: if two devices need to find each other, reserve their addresses in the router first. I still have not done this, so it could happen again.</p>
+            <h2 class="post-subhead">The Kindle was plugged in, but it wasn&#x27;t sharing its files</h2>
+            <p>To change one line in a settings file, the Kindle had to show up on the laptop as a drive. I said it was plugged in, and it was. Windows could see a Kindle, but not its storage.</p>
+            <p>The useful clue was the time Windows had last seen it connect, which had not changed between attempts. Closing KOReader, going back to the Kindle&#x27;s home screen and plugging it in again fixed it.</p>
+            <p>Lesson: &quot;connected&quot; can mean several things. Ask the computer what it can see, and when it last saw it.</p>
+            <h2 class="post-subhead">The numbers were right and still misleading</h2>
+            <p>The first screen said nine jobs were queued and 22 had failed. I asked whether that was accurate. It was, and it still gave the wrong idea.</p>
+            <p>Seven of the nine queued jobs were scraps of my own speech. I talk to the swarm by voice, and it had saved things like &quot;Mm&quot; and &quot;Hello, can you hear me okay&quot; as work to do. The 22 failures were a running total going back ten days, and most of those jobs had since been redone successfully.</p>
+            <p>We cancelled the scraps and changed the failure count to cover the last 24 hours.</p>
+            <p>Lesson: a number on a wall should tell you whether to do something today.</p>
+            <h2 class="post-subhead">Our own safety filter hid the answer</h2>
+            <p>Under the numbers, the screen said &quot;unknown&quot; where the current job should have been. The server hides anything that looks like a password or a key, and the job&#x27;s long ID looked like one.</p>
+            <p>The filter was doing its job, so we left it alone. The screen now shows the stage the job has reached, such as &quot;build: running&quot;, using a short list of fixed words.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/kindle-swarm/kindle-mock-before-after.svg" alt="Eleven minutes apart. Clearing the voice scraps emptied most of the queue, and the new wording did the rest." loading="lazy" style="max-width:100%;height:auto"><figcaption>Eleven minutes apart. Clearing the voice scraps emptied most of the queue, and the new wording did the rest.</figcaption></figure>
+            <h2 class="post-subhead">What I would do first next time</h2>
+            <p>Reserve the addresses in the router before setting anything up.</p>
+            <p>Check the default settings of any plugin before turning it on. This one would have sent my password to someone else&#x27;s server if we had started it before changing the address.</p>
+            <p>Get one real picture onto the real screen early. The best improvements all came in the few minutes after I could see it: the landscape layout, the 24-hour count and the job stage.</p>
+            <p>Make the screen admit when it is out of date. Ours shows the time it was drawn, so a late clock means it has stopped.</p>
+            <h2 class="post-subhead">What is not proven yet</h2>
+            <p>The Kindle has updated by itself, and the picture turns with it when I rotate it. It has not yet run for a whole day, and I have not checked the once-an-hour full refresh that stops old images lingering on e-ink.</p>
+            <p>There is still one failure on the screen today. It is a job called &quot;Tell me about yourself&quot;, which I never meant to ask for.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Seeing what you hoped to see is not a check. Look for the thing the step was supposed to change.</li>
+                <li>Reserve device addresses in the router first — I still have not done this.</li>
+                <li>A number on a wall should tell you whether to do something today.</li>
+                <li>Get one real picture onto the real screen early.</li>
+              </ul>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="i-stopped-letting-one-platform-hold-my-ghost-buses-hostage.html">Older: I Stopped Letting One Platform Hold My Ghost Buses Hostage &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
