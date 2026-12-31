@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Built a Switchboard So I Can Talk to My AIs by Name — Brian Ward (sumoward)</title>
+  <meta name="description" content="I built a Switchboard so one spoken call directs my agents by name — Tokenator, Claude, Paul, Antigravity, the Pi Swarm — with a default-deny privacy gate for cloud lanes. The code is merged; the real spoken-call test is still mine to run.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/i-built-a-switchboard-so-i-can-talk-to-my-ais-by-name.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/i-built-a-switchboard-so-i-can-talk-to-my-ais-by-name.html">
+  <meta property="og:title" content="I Built a Switchboard So I Can Talk to My AIs by Name">
+  <meta property="og:description" content="I built a Switchboard so one spoken call directs my agents by name — Tokenator, Claude, Paul, Antigravity, the Pi Swarm — with a default-deny privacy gate for cloud lanes. The code is merged; the real spoken-call test is still mine to run.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-31T08:53:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="I Built a Switchboard So I Can Talk to My AIs by Name">
+  <meta name="twitter:description" content="I built a Switchboard so one spoken call directs my agents by name — Tokenator, Claude, Paul, Antigravity, the Pi Swarm — with a default-deny privacy gate for cloud lanes. The code is merged; the real spoken-call test is still mine to run.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "I Built a Switchboard So I Can Talk to My AIs by Name",
+  "description": "I built a Switchboard so one spoken call directs my agents by name — Tokenator, Claude, Paul, Antigravity, the Pi Swarm — with a default-deny privacy gate for cloud lanes. The code is merged; the real spoken-call test is still mine to run.",
+  "datePublished": "2026-12-31T08:53:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/i-built-a-switchboard-so-i-can-talk-to-my-ais-by-name.html",
+  "url": "https://sumoward.github.io/blog/i-built-a-switchboard-so-i-can-talk-to-my-ais-by-name.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-31T08:53:00Z">2026-12-31 08:53 GMT</time>
+              <span class="project-surface">Voice · Agents · Pi Swarm</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/i-built-a-switchboard-so-i-can-talk-to-my-ais-by-name.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">I Built a Switchboard So I Can Talk to My AIs by Name</h1>
+          <p class="post-summary">I built a Switchboard so one spoken call directs my agents by name — Tokenator, Claude, Paul, Antigravity, the Pi Swarm — with a default-deny privacy gate for cloud lanes. The code is merged; the real spoken-call test is still mine to run.</p>
+          <div class="post-body">
+            <p>I work with several AIs at once, and for a while the bottleneck was embarrassingly simple: I could not easily tell the right one what to do. I would dictate a thought, then have to stop, find the correct window, paste it in, and hope I had not sent a coding job to the agent that runs my calendar or a household question to the one that writes code. The agents were getting faster. I was becoming the manual switchboard, and I was not very good at it.</p>
+            <p>So I built an actual Switchboard. The idea is one spoken call in which I direct my agents by name — Tokenator, Claude, Paul, Antigravity, the Pi Swarm — and each instruction goes to the agent I named, and only that agent. If I name somebody else, the others stay silent. If I say stop, they stop. That sounds trivial until you have lived with several eager assistants all answering at once, or worse, one of them cheerfully acting on a sentence that was never meant for it.</p>
+            <p>The build itself was a lesson in how I want this kind of work done. All twenty-four parts were finished for $0, using local speech rather than a paid service, because I would rather judge a free local model honestly before paying for a shinier one. The work landed in pieces I could review: one pull request merged, then another recording ten finished jobs and adding a privacy gate, then a live-fixes pull request after that. The privacy gate matters to me more than the voice trick. It is default-deny for cloud lanes, so private or unclassified work cannot drift off to a cloud model just because routing was convenient. My rule is simple: cloud AI gets public repositories only, and anything else needs my explicit say-so.</p>
+            <p>I also learned, again, that the small behaviours are the product. A bare name spoken into the room should expire after thirty seconds, not sit there waiting to capture some unrelated sentence minutes later. Hanging up should clear the slate. Cancelling a job should not generate duplicate news about the cancellation. None of that makes a good demo. All of it decides whether I will still be using the thing in February.</p>
+            <p>Here is the honest part: I have not yet done the real spoken-call test. The code is merged and the checks pass, but that is not the same as me standing in my office talking to five agents and having the right one answer. I have a forty-line speech test ready for exactly that, and my pass mark is at least thirty-eight lines routed correctly with none sent to the wrong agent. Until I run it, Switchboard is a promising build, not a proven habit, and I would rather say that plainly than declare victory early.</p>
+            <p>That, I think, is where this is all heading. Not one AI that does everything, but a small team of them, each with a job, coordinated by a human who can talk to them the way he would talk to people in a room: by name, one at a time, with clear rules about what stays private. I am not there yet. But the switchboard is built, and the next step is mine — I have to pick up the phone and talk.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>One spoken call, agents directed by name, only the named agent acts.</li>
+                <li>All twenty-four parts finished for $0 with local speech.</li>
+                <li>Privacy gate is default-deny for cloud lanes: cloud AI gets public repositories only.</li>
+                <li>Honest status: merged and checked, real spoken-call test not yet run; pass mark 38 of 40 lines, none to the wrong agent.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://github.com/sumoward/pi-legion-setup" target="_blank" rel="noopener noreferrer">Pi Legion Setup &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="i-let-my-gaming-laptop-build-its-own-coding-swarm.html">Older: I Let My Gaming Laptop Build Its Own Coding Swarm &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

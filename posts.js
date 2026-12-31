@@ -7,6 +7,39 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "i-built-a-switchboard-so-i-can-talk-to-my-ais-by-name",
+    "timestamp": "2026-12-31 08:53 GMT",
+    "isoDate": "2026-12-31T08:53:00Z",
+    "title": "I Built a Switchboard So I Can Talk to My AIs by Name",
+    "tagLabel": "Voice · Agents · Pi Swarm",
+    "categories": [
+      "workflow",
+      "shipping"
+    ],
+    "summary": "I built a Switchboard so one spoken call directs my agents by name — Tokenator, Claude, Paul, Antigravity, the Pi Swarm — with a default-deny privacy gate for cloud lanes. The code is merged; the real spoken-call test is still mine to run.",
+    "body": [
+      "I work with several AIs at once, and for a while the bottleneck was embarrassingly simple: I could not easily tell the right one what to do. I would dictate a thought, then have to stop, find the correct window, paste it in, and hope I had not sent a coding job to the agent that runs my calendar or a household question to the one that writes code. The agents were getting faster. I was becoming the manual switchboard, and I was not very good at it.",
+      "So I built an actual Switchboard. The idea is one spoken call in which I direct my agents by name — Tokenator, Claude, Paul, Antigravity, the Pi Swarm — and each instruction goes to the agent I named, and only that agent. If I name somebody else, the others stay silent. If I say stop, they stop. That sounds trivial until you have lived with several eager assistants all answering at once, or worse, one of them cheerfully acting on a sentence that was never meant for it.",
+      "The build itself was a lesson in how I want this kind of work done. All twenty-four parts were finished for $0, using local speech rather than a paid service, because I would rather judge a free local model honestly before paying for a shinier one. The work landed in pieces I could review: one pull request merged, then another recording ten finished jobs and adding a privacy gate, then a live-fixes pull request after that. The privacy gate matters to me more than the voice trick. It is default-deny for cloud lanes, so private or unclassified work cannot drift off to a cloud model just because routing was convenient. My rule is simple: cloud AI gets public repositories only, and anything else needs my explicit say-so.",
+      "I also learned, again, that the small behaviours are the product. A bare name spoken into the room should expire after thirty seconds, not sit there waiting to capture some unrelated sentence minutes later. Hanging up should clear the slate. Cancelling a job should not generate duplicate news about the cancellation. None of that makes a good demo. All of it decides whether I will still be using the thing in February.",
+      "Here is the honest part: I have not yet done the real spoken-call test. The code is merged and the checks pass, but that is not the same as me standing in my office talking to five agents and having the right one answer. I have a forty-line speech test ready for exactly that, and my pass mark is at least thirty-eight lines routed correctly with none sent to the wrong agent. Until I run it, Switchboard is a promising build, not a proven habit, and I would rather say that plainly than declare victory early.",
+      "That, I think, is where this is all heading. Not one AI that does everything, but a small team of them, each with a job, coordinated by a human who can talk to them the way he would talk to people in a room: by name, one at a time, with clear rules about what stays private. I am not there yet. But the switchboard is built, and the next step is mine — I have to pick up the phone and talk."
+    ],
+    "highlights": [
+      "One spoken call, agents directed by name, only the named agent acts.",
+      "All twenty-four parts finished for $0 with local speech.",
+      "Privacy gate is default-deny for cloud lanes: cloud AI gets public repositories only.",
+      "Honest status: merged and checked, real spoken-call test not yet run; pass mark 38 of 40 lines, none to the wrong agent."
+    ],
+    "links": [
+      {
+        "label": "Pi Legion Setup",
+        "url": "https://github.com/sumoward/pi-legion-setup",
+        "kind": "repo"
+      }
+    ]
+  },
+  {
     "id": "i-let-my-gaming-laptop-build-its-own-coding-swarm",
     "timestamp": "2026-12-30 18:02 GMT",
     "isoDate": "2026-12-30T18:02:00Z",
