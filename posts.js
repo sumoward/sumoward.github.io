@@ -7,6 +7,62 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "i-asked-an-ai-to-sort-out-minecraft-for-my-family",
+    "timestamp": "2026-12-31 23:02 GMT",
+    "isoDate": "2026-12-31T23:02:00Z",
+    "title": "I Asked an AI to Sort Out Minecraft for My Family",
+    "tagLabel": "Minecraft \u00b7 Family \u00b7 Agents",
+    "categories": [
+      "workflow",
+      "shipping"
+    ],
+    "summary": "My boys play Minecraft on tablets and I play on a computer, and the two editions do not talk to each other. On New Year's Eve I talked Claude through fixing that, made the tablets safe for children, and learned why two AIs should not work on the same machine at once.",
+    "body": [
+      "![A sunny hillside in our shared Minecraft world, seen from a tablet](https://sumoward.github.io/assets/minecraft-family/0-main-world-hillside.svg)",
+      "My two boys play Minecraft on tablets. I play on a computer. For a long time that meant we could not actually play together, which rather defeats the point of a family game. On New Year's Eve I decided to fix it, mostly by talking. I had a voice call open with Claude, an AI assistant running on my Legion gaming laptop, and I described what I wanted, plugged in tablets and typed the passwords myself. It did nearly everything else. About three hours later, all of our tablets could join the same worlds.",
+      "## Two Minecrafts that do not talk",
+      "The underlying problem is that there are two editions of the game. Computers often run Java Edition; tablets and phones run Bedrock Edition, and they do not talk to each other. Three free tools bridge the gap: Paper runs the Java server, Geyser translates for Bedrock players, and Floodgate lets those players in without a Java account. I now run two servers at home, each with its own world. The Legion is the main one. An older Dell laptop running Omarchy Linux is the spare, which suits it \u2014 it has become the house machine for exactly this kind of job.",
+      "![The spare laptop's world by moonlight, with a turtle beach in the distance](https://sumoward.github.io/assets/minecraft-family/1-shared-world-by-moonlight.svg)",
+      "## Everything around the game was the problem",
+      "The game software was never the hard part. Everything around it was, and it arrived as a stack of small faults, each hiding the next. A tablet was knocking on the Java door when Bedrock uses a different port. The Dell had moved from one home Wi-Fi network to another and a tablet still had its old address. My Legion had two network connections at once and tablets stalled halfway through joining until the server was tied to one address. The main server only lets in named players, and at first the guest list had nobody on it. Microsoft sign-in failed several times and then simply worked, for reasons I still do not know. And one tablet read every button aloud and needed two presses for everything, which turned out to be a single accessibility setting: Text To Speech For UI.",
+      "Claude made mistakes too, and I would rather record them than pretend otherwise. Its first backup never ran, because a safety check counted itself as a running server. It opened the wrong app on a tablet. At one point it mistyped an address and briefly blamed the network. What I liked was that it said so each time, plainly, and then fixed it. That is the behaviour I want from an agent working in my house.",
+      "I also learned, the direct way, not to let two AI assistants work on the same machine at once. Tokenator, my other assistant, had independently started building its own server on the Dell while Claude was fixing the original. Two competent agents, one laptop, no shared plan. Nothing was harmed, but it is exactly the kind of collision my blackboard rules exist to prevent, and I had not applied them to the family Minecraft server.",
+      "## Making the tablets safe took longer, and mattered more",
+      "The part that took longest was not Minecraft at all. Both tablets had been signed in as me, with my email, my files and a web browser one tap away, and that had to change before any of this was a good idea. I agreed the games first: the AI listed everything installed with how long it had been played, I decided what could stay, and it removed nothing on its own. Then we switched off what the boys do not need \u2014 email, cloud files, photos, messages, browsers and AI apps \u2014 without deleting anything, so I can bring any of it back. The home screens now show their games and a few video apps and nothing else, notifications are off apart from the clock, and each boy has his own child account in my Microsoft family group, with multiplayer allowed, video chat blocked, and player names that say nothing about who they are. The servers themselves stay at home and are not open to the internet.",
+      "Then we made the tablets feel like theirs. Each has its own theme, drawn for him that night: one a block landscape, the other a floodlit football pitch. That detail mattered more to them than anything in the server configuration, which is probably as it should be.",
+      "![One tablet's games page, with a block landscape theme](https://sumoward.github.io/assets/minecraft-family/2-block-theme-games-page.svg)",
+      "![The other tablet's home page, with a football theme](https://sumoward.github.io/assets/minecraft-family/3-football-theme-home-page.svg)",
+      "## What I would tell another parent",
+      "Spending comes first: use a child account, turn on purchase approval, and do not save a card on it. Allowing multiplayer allows all of it \u2014 the setting that lets a child join your home server also lets him join public ones, so that needs a conversation, not just a toggle. Switched off is not locked, either; a curious child can find these settings, and parental controls with a PIN are what actually hold. And YouTube Kids is not YouTube. The full app needs its own decision.",
+      "## Was it worth using an AI?",
+      "Yes. No single step was hard. The difficulty was six small faults at once, each masking the next, on a night when I wanted to be a parent rather than a network engineer. The AI read the logs, tested one idea at a time and kept going. My part stayed the part that should stay with a parent: choosing the games, setting the rules, and typing the passwords myself.",
+      "Now we can all walk into the same world. That was the point."
+    ],
+    "highlights": [
+      "Paper, Geyser and Floodgate let Java and Bedrock players share one home server.",
+      "The faults were all around the game: ports, addresses, sign-ins and one accessibility setting.",
+      "Two AIs on one machine collided; the blackboard rules apply to family projects too.",
+      "Child accounts, purchase approval and a PIN matter more than the server setup."
+    ],
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://papermc.io/",
+        "kind": "repo"
+      },
+      {
+        "label": "Geyser",
+        "url": "https://geysermc.org/",
+        "kind": "repo"
+      },
+      {
+        "label": "Floodgate",
+        "url": "https://geysermc.org/wiki/floodgate/",
+        "kind": "wiki"
+      }
+    ]
+  },
+  {
     "id": "i-built-a-switchboard-so-i-can-talk-to-my-ais-by-name",
     "timestamp": "2026-12-31 08:53 GMT",
     "isoDate": "2026-12-31T08:53:00Z",

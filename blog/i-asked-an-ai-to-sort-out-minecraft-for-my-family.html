@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Asked an AI to Sort Out Minecraft for My Family — Brian Ward (sumoward)</title>
+  <meta name="description" content="My boys play Minecraft on tablets and I play on a computer, and the two editions do not talk to each other. On New Year&#x27;s Eve I talked Claude through fixing that, made the tablets safe for children, and learned why two AIs should not work on the same machine at once.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/i-asked-an-ai-to-sort-out-minecraft-for-my-family.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/i-asked-an-ai-to-sort-out-minecraft-for-my-family.html">
+  <meta property="og:title" content="I Asked an AI to Sort Out Minecraft for My Family">
+  <meta property="og:description" content="My boys play Minecraft on tablets and I play on a computer, and the two editions do not talk to each other. On New Year&#x27;s Eve I talked Claude through fixing that, made the tablets safe for children, and learned why two AIs should not work on the same machine at once.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2026-12-31T23:02:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="I Asked an AI to Sort Out Minecraft for My Family">
+  <meta name="twitter:description" content="My boys play Minecraft on tablets and I play on a computer, and the two editions do not talk to each other. On New Year&#x27;s Eve I talked Claude through fixing that, made the tablets safe for children, and learned why two AIs should not work on the same machine at once.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "I Asked an AI to Sort Out Minecraft for My Family",
+  "description": "My boys play Minecraft on tablets and I play on a computer, and the two editions do not talk to each other. On New Year's Eve I talked Claude through fixing that, made the tablets safe for children, and learned why two AIs should not work on the same machine at once.",
+  "datePublished": "2026-12-31T23:02:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/i-asked-an-ai-to-sort-out-minecraft-for-my-family.html",
+  "url": "https://sumoward.github.io/blog/i-asked-an-ai-to-sort-out-minecraft-for-my-family.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2026-12-31T23:02:00Z">2026-12-31 23:02 GMT</time>
+              <span class="project-surface">Minecraft · Family · Agents</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/i-asked-an-ai-to-sort-out-minecraft-for-my-family.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">I Asked an AI to Sort Out Minecraft for My Family</h1>
+          <p class="post-summary">My boys play Minecraft on tablets and I play on a computer, and the two editions do not talk to each other. On New Year&#x27;s Eve I talked Claude through fixing that, made the tablets safe for children, and learned why two AIs should not work on the same machine at once.</p>
+          <div class="post-body">
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/minecraft-family/0-main-world-hillside.svg" alt="A sunny hillside in our shared Minecraft world, seen from a tablet" loading="lazy" style="max-width:100%;height:auto"><figcaption>A sunny hillside in our shared Minecraft world, seen from a tablet</figcaption></figure>
+            <p>My two boys play Minecraft on tablets. I play on a computer. For a long time that meant we could not actually play together, which rather defeats the point of a family game. On New Year&#x27;s Eve I decided to fix it, mostly by talking. I had a voice call open with Claude, an AI assistant running on my Legion gaming laptop, and I described what I wanted, plugged in tablets and typed the passwords myself. It did nearly everything else. About three hours later, all of our tablets could join the same worlds.</p>
+            <h2 class="post-subhead">Two Minecrafts that do not talk</h2>
+            <p>The underlying problem is that there are two editions of the game. Computers often run Java Edition; tablets and phones run Bedrock Edition, and they do not talk to each other. Three free tools bridge the gap: Paper runs the Java server, Geyser translates for Bedrock players, and Floodgate lets those players in without a Java account. I now run two servers at home, each with its own world. The Legion is the main one. An older Dell laptop running Omarchy Linux is the spare, which suits it — it has become the house machine for exactly this kind of job.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/minecraft-family/1-shared-world-by-moonlight.svg" alt="The spare laptop&#x27;s world by moonlight, with a turtle beach in the distance" loading="lazy" style="max-width:100%;height:auto"><figcaption>The spare laptop&#x27;s world by moonlight, with a turtle beach in the distance</figcaption></figure>
+            <h2 class="post-subhead">Everything around the game was the problem</h2>
+            <p>The game software was never the hard part. Everything around it was, and it arrived as a stack of small faults, each hiding the next. A tablet was knocking on the Java door when Bedrock uses a different port. The Dell had moved from one home Wi-Fi network to another and a tablet still had its old address. My Legion had two network connections at once and tablets stalled halfway through joining until the server was tied to one address. The main server only lets in named players, and at first the guest list had nobody on it. Microsoft sign-in failed several times and then simply worked, for reasons I still do not know. And one tablet read every button aloud and needed two presses for everything, which turned out to be a single accessibility setting: Text To Speech For UI.</p>
+            <p>Claude made mistakes too, and I would rather record them than pretend otherwise. Its first backup never ran, because a safety check counted itself as a running server. It opened the wrong app on a tablet. At one point it mistyped an address and briefly blamed the network. What I liked was that it said so each time, plainly, and then fixed it. That is the behaviour I want from an agent working in my house.</p>
+            <p>I also learned, the direct way, not to let two AI assistants work on the same machine at once. Tokenator, my other assistant, had independently started building its own server on the Dell while Claude was fixing the original. Two competent agents, one laptop, no shared plan. Nothing was harmed, but it is exactly the kind of collision my blackboard rules exist to prevent, and I had not applied them to the family Minecraft server.</p>
+            <h2 class="post-subhead">Making the tablets safe took longer, and mattered more</h2>
+            <p>The part that took longest was not Minecraft at all. Both tablets had been signed in as me, with my email, my files and a web browser one tap away, and that had to change before any of this was a good idea. I agreed the games first: the AI listed everything installed with how long it had been played, I decided what could stay, and it removed nothing on its own. Then we switched off what the boys do not need — email, cloud files, photos, messages, browsers and AI apps — without deleting anything, so I can bring any of it back. The home screens now show their games and a few video apps and nothing else, notifications are off apart from the clock, and each boy has his own child account in my Microsoft family group, with multiplayer allowed, video chat blocked, and player names that say nothing about who they are. The servers themselves stay at home and are not open to the internet.</p>
+            <p>Then we made the tablets feel like theirs. Each has its own theme, drawn for him that night: one a block landscape, the other a floodlit football pitch. That detail mattered more to them than anything in the server configuration, which is probably as it should be.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/minecraft-family/2-block-theme-games-page.svg" alt="One tablet&#x27;s games page, with a block landscape theme" loading="lazy" style="max-width:100%;height:auto"><figcaption>One tablet&#x27;s games page, with a block landscape theme</figcaption></figure>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/minecraft-family/3-football-theme-home-page.svg" alt="The other tablet&#x27;s home page, with a football theme" loading="lazy" style="max-width:100%;height:auto"><figcaption>The other tablet&#x27;s home page, with a football theme</figcaption></figure>
+            <h2 class="post-subhead">What I would tell another parent</h2>
+            <p>Spending comes first: use a child account, turn on purchase approval, and do not save a card on it. Allowing multiplayer allows all of it — the setting that lets a child join your home server also lets him join public ones, so that needs a conversation, not just a toggle. Switched off is not locked, either; a curious child can find these settings, and parental controls with a PIN are what actually hold. And YouTube Kids is not YouTube. The full app needs its own decision.</p>
+            <h2 class="post-subhead">Was it worth using an AI?</h2>
+            <p>Yes. No single step was hard. The difficulty was six small faults at once, each masking the next, on a night when I wanted to be a parent rather than a network engineer. The AI read the logs, tested one idea at a time and kept going. My part stayed the part that should stay with a parent: choosing the games, setting the rules, and typing the passwords myself.</p>
+            <p>Now we can all walk into the same world. That was the point.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>Paper, Geyser and Floodgate let Java and Bedrock players share one home server.</li>
+                <li>The faults were all around the game: ports, addresses, sign-ins and one accessibility setting.</li>
+                <li>Two AIs on one machine collided; the blackboard rules apply to family projects too.</li>
+                <li>Child accounts, purchase approval and a PIN matter more than the server setup.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://papermc.io/" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <a class="post-link-pill" href="https://geysermc.org/" target="_blank" rel="noopener noreferrer">Geyser &#8599;</a>
+              <a class="post-link-pill is-wiki" href="https://geysermc.org/wiki/floodgate/" target="_blank" rel="noopener noreferrer">Floodgate &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="i-built-a-switchboard-so-i-can-talk-to-my-ais-by-name.html">Older: I Built a Switchboard So I Can Talk to My AIs by Name &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
