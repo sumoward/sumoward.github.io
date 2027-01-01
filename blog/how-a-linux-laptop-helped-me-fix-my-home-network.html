@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How a Linux Laptop Helped Me Fix My Home Network — Brian Ward (sumoward)</title>
+  <meta name="description" content="I changed internet provider and ended up with two home networks and gigabit speed that was not reaching my office. An old Dell running Omarchy helped me map it, simplify it to one network, and measure 887 Mbps wired in the office.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/how-a-linux-laptop-helped-me-fix-my-home-network.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/how-a-linux-laptop-helped-me-fix-my-home-network.html">
+  <meta property="og:title" content="How a Linux Laptop Helped Me Fix My Home Network">
+  <meta property="og:description" content="I changed internet provider and ended up with two home networks and gigabit speed that was not reaching my office. An old Dell running Omarchy helped me map it, simplify it to one network, and measure 887 Mbps wired in the office.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2027-01-01T16:52:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How a Linux Laptop Helped Me Fix My Home Network">
+  <meta name="twitter:description" content="I changed internet provider and ended up with two home networks and gigabit speed that was not reaching my office. An old Dell running Omarchy helped me map it, simplify it to one network, and measure 887 Mbps wired in the office.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How a Linux Laptop Helped Me Fix My Home Network",
+  "description": "I spent part of New Year's Eve putting branch rulesets on 138 GitHub repositories: 38 strict, 100 light, one empty wiki skipped, and an honest caveat about private-repository enforcement.",
+  "datePublished": "2027-01-01T16:52:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/how-a-linux-laptop-helped-me-fix-my-home-network.html",
+  "url": "https://sumoward.github.io/blog/how-a-linux-laptop-helped-me-fix-my-home-network.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2027-01-01T16:52:00Z">2027-01-01 16:52 GMT</time>
+              <span class="project-surface">Home Network · Linux · Agents</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/how-a-linux-laptop-helped-me-fix-my-home-network.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">How a Linux Laptop Helped Me Fix My Home Network</h1>
+          <p class="post-summary">I changed internet provider and ended up with two home networks and gigabit speed that was not reaching my office. An old Dell running Omarchy helped me map it, simplify it to one network, and measure 887 Mbps wired in the office.</p>
+          <div class="post-body">
+            <p>I changed internet provider some time ago. I never went back and worked out what that change had done to the network in the house. It turned out it had left me with two problems.</p>
+            <p>The first problem was that I had two networks, not one. The second was that the full power of my gigabit connection was not reaching the office.</p>
+            <p>I wanted two things. I wanted one network across the house, and I wanted the speed I pay for in the office.</p>
+            <p>To find out what was actually going on, I used an old Dell laptop running Omarchy, a Linux setup based on Arch. From inside the house, the agent on the Dell connected to the TP-Link equipment and helped me diagnose it from the terminal.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/home-network/01-desk-setup-screens-obscured.svg" alt="The desk at the centre of it. I have obscured every screen." loading="lazy" style="max-width:100%;height:auto"><figcaption>The desk at the centre of it. I have obscured every screen.</figcaption></figure>
+            <h2>First, draw the map</h2>
+            <p>I started with a list, not a fix. What is on the network, what is it, and how is it connected?</p>
+            <p>The Dell found the provider&#x27;s router, both TP-Link boxes and about ten other devices: computers, tablets, a TV, smart displays and lights. That map gave me a short list of things to check.</p>
+            <h2>One network instead of two</h2>
+            <p>There were three boxes to reconcile: the provider&#x27;s router and two TP-Link boxes. The newer TP-Link box can work as a router or as a simple access point. I already had a router, so I switched the box to access point mode.</p>
+            <p>Now one router hands out every address, and the Wi-Fi boxes only do Wi-Fi. Everything is on the same network, so devices can find each other wherever they connect.</p>
+            <p>The physical route is simple. Fibre comes into the house to the provider router, then on to the TP-Link box. From there, a LAN cable goes into the wall, out through the garden and into the office, giving me a gigabit connection at the desk. The office also has Wi-Fi on the same network name, so I can move between house and office with continuity instead of joining a separate network.</p>
+            <h2>Finding the slow parts</h2>
+            <p>A network path is only as fast as its slowest part. The Dell helped me find two parts with a hard limit: the old access point, whose network port tops out at 100 Mbps, and the TV, whose wired port is also limited to 100 Mbps. That second one sounds bad, but 4K streaming needs roughly 15 to 25 Mbps, so it does not matter.</p>
+            <p>That is a useful lesson. Not every slow port is a problem. It depends on what I use it for.</p>
+            <p>Cables can do the same thing. One damaged wire or an old switch can quietly drop a fast connection to 100 Mbps. The quick test is to download something: if I get well over 100, the cable is fine.</p>
+            <h2>The numbers</h2>
+            <p>To put figures on it, I measured the Dell on Wi-Fi, then my main PC in the office on a wired connection, on the same day.</p>
+            <p>On Wi-Fi, the Dell downloaded at 308 to 406 Mbps on one stream and about 346 Mbps on four streams, uploaded at 102 Mbps, and showed about 2 ms delay to the router and 16 ms to the internet.</p>
+            <p>Wired in the office, my main PC downloaded at 606 to 701 Mbps on one stream, 491 to 836 Mbps on four streams and 887 Mbps on eight streams, uploaded at 105 Mbps, and showed about 1 ms delay to the router and 14 ms to the internet. No packets were lost in the delay tests on either machine.</p>
+            <p>Three things stand out. The wired office connection gets close to the full speed: the best wired office result was 887 Mbps download, from a single eight-stream run, with 105 Mbps upload. A gigabit connection tops out at about 940 in real use, so there is very little left to find.</p>
+            <p>How I test matters. The same wired PC gave anything from 491 to 887 Mbps, depending on the test. A short download on one stream finishes before the connection is up to speed. If a speed test looks low, I should run a longer one with several streams before blaming the network.</p>
+            <p>Upload is the same either way. Both machines reached just over 100 Mbps, which suggests the limit is the broadband line and not anything in the house.</p>
+            <p>This is not a strict before and after test, because these are two different computers. It does show what each kind of connection gives me today.</p>
+            <h2>The bug that was not about speed</h2>
+            <p>The same session turned up a different kind of connection problem. A family Minecraft server had moved to a new address on the network. The server was running, but anything using the old address could not find it.</p>
+            <p>The fix for that is to reserve an address in the router, so each important machine keeps the same one. That is next on my list.</p>
+            <h2>What I would tell a friend</h2>
+            <p>When I change provider, I should go back and check what the new router did to the rest of the network. I should make a list of what is on the network before changing anything. I should use one router and put every other Wi-Fi box in access point mode. I should look for old equipment with 100 Mbps ports, and check whether it matters for what I do. I should use a cable for the desk where I need the most speed. I should test more than once, with more than one stream. And I should reserve addresses for anything other devices need to find.</p>
+            <p>I now have one network, from the front of the house, through the garden, to the back office. Everything connects to it. I stream Spotify across it, control the Hue lights, and control the heating in both the office and the house. The tablets are all on it too.</p>
+            <p>An old laptop, a terminal and some patience told me more than a new router would have.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>One router hands out every address; Wi-Fi boxes only do Wi-Fi.</li>
+                <li>Best wired office result: 887 Mbps download and 105 Mbps upload.</li>
+                <li>Old 100 Mbps ports only matter if the device needs more.</li>
+                <li>Reserve addresses for anything other devices need to find.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://omarchy.org/" target="_blank" rel="noopener noreferrer">Omarchy &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="i-put-guardrails-on-138-repositories.html">Older: I Put Guardrails on 138 Repositories &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

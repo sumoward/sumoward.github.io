@@ -7,6 +7,64 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+      "id": "how-a-linux-laptop-helped-me-fix-my-home-network",
+      "timestamp": "2027-01-01 16:52 GMT",
+      "isoDate": "2027-01-01T16:52:00Z",
+      "title": "How a Linux Laptop Helped Me Fix My Home Network",
+      "tagLabel": "Home Network · Linux · Agents",
+      "categories": [
+          "workflow",
+          "shipping"
+      ],
+      "summary": "I changed internet provider and ended up with two home networks and gigabit speed that was not reaching my office. An old Dell running Omarchy helped me map it, simplify it to one network, and measure 887 Mbps wired in the office.",
+      "body": [
+          "I changed internet provider some time ago. I never went back and worked out what that change had done to the network in the house. It turned out it had left me with two problems.",
+          "The first problem was that I had two networks, not one. The second was that the full power of my gigabit connection was not reaching the office.",
+          "I wanted two things. I wanted one network across the house, and I wanted the speed I pay for in the office.",
+          "To find out what was actually going on, I used an old Dell laptop running Omarchy, a Linux setup based on Arch. From inside the house, the agent on the Dell connected to the TP-Link equipment and helped me diagnose it from the terminal.",
+          "![The desk at the centre of it. I have obscured every screen.](https://sumoward.github.io/assets/home-network/01-desk-setup-screens-obscured.svg)",
+          "## First, draw the map",
+          "I started with a list, not a fix. What is on the network, what is it, and how is it connected?",
+          "The Dell found the provider's router, both TP-Link boxes and about ten other devices: computers, tablets, a TV, smart displays and lights. That map gave me a short list of things to check.",
+          "## One network instead of two",
+          "There were three boxes to reconcile: the provider's router and two TP-Link boxes. The newer TP-Link box can work as a router or as a simple access point. I already had a router, so I switched the box to access point mode.",
+          "Now one router hands out every address, and the Wi-Fi boxes only do Wi-Fi. Everything is on the same network, so devices can find each other wherever they connect.",
+          "The physical route is simple. Fibre comes into the house to the provider router, then on to the TP-Link box. From there, a LAN cable goes into the wall, out through the garden and into the office, giving me a gigabit connection at the desk. The office also has Wi-Fi on the same network name, so I can move between house and office with continuity instead of joining a separate network.",
+          "## Finding the slow parts",
+          "A network path is only as fast as its slowest part. The Dell helped me find two parts with a hard limit: the old access point, whose network port tops out at 100 Mbps, and the TV, whose wired port is also limited to 100 Mbps. That second one sounds bad, but 4K streaming needs roughly 15 to 25 Mbps, so it does not matter.",
+          "That is a useful lesson. Not every slow port is a problem. It depends on what I use it for.",
+          "Cables can do the same thing. One damaged wire or an old switch can quietly drop a fast connection to 100 Mbps. The quick test is to download something: if I get well over 100, the cable is fine.",
+          "## The numbers",
+          "To put figures on it, I measured the Dell on Wi-Fi, then my main PC in the office on a wired connection, on the same day.",
+          "On Wi-Fi, the Dell downloaded at 308 to 406 Mbps on one stream and about 346 Mbps on four streams, uploaded at 102 Mbps, and showed about 2 ms delay to the router and 16 ms to the internet.",
+          "Wired in the office, my main PC downloaded at 606 to 701 Mbps on one stream, 491 to 836 Mbps on four streams and 887 Mbps on eight streams, uploaded at 105 Mbps, and showed about 1 ms delay to the router and 14 ms to the internet. No packets were lost in the delay tests on either machine.",
+          "Three things stand out. The wired office connection gets close to the full speed: the best wired office result was 887 Mbps download, from a single eight-stream run, with 105 Mbps upload. A gigabit connection tops out at about 940 in real use, so there is very little left to find.",
+          "How I test matters. The same wired PC gave anything from 491 to 887 Mbps, depending on the test. A short download on one stream finishes before the connection is up to speed. If a speed test looks low, I should run a longer one with several streams before blaming the network.",
+          "Upload is the same either way. Both machines reached just over 100 Mbps, which suggests the limit is the broadband line and not anything in the house.",
+          "This is not a strict before and after test, because these are two different computers. It does show what each kind of connection gives me today.",
+          "## The bug that was not about speed",
+          "The same session turned up a different kind of connection problem. A family Minecraft server had moved to a new address on the network. The server was running, but anything using the old address could not find it.",
+          "The fix for that is to reserve an address in the router, so each important machine keeps the same one. That is next on my list.",
+          "## What I would tell a friend",
+          "When I change provider, I should go back and check what the new router did to the rest of the network. I should make a list of what is on the network before changing anything. I should use one router and put every other Wi-Fi box in access point mode. I should look for old equipment with 100 Mbps ports, and check whether it matters for what I do. I should use a cable for the desk where I need the most speed. I should test more than once, with more than one stream. And I should reserve addresses for anything other devices need to find.",
+          "I now have one network, from the front of the house, through the garden, to the back office. Everything connects to it. I stream Spotify across it, control the Hue lights, and control the heating in both the office and the house. The tablets are all on it too.",
+          "An old laptop, a terminal and some patience told me more than a new router would have."
+      ],
+      "highlights": [
+          "One router hands out every address; Wi-Fi boxes only do Wi-Fi.",
+          "Best wired office result: 887 Mbps download and 105 Mbps upload.",
+          "Old 100 Mbps ports only matter if the device needs more.",
+          "Reserve addresses for anything other devices need to find."
+      ],
+      "links": [
+          {
+              "label": "Omarchy",
+              "url": "https://omarchy.org/",
+              "kind": "repo"
+          }
+      ]
+  },
+  {
     "id": "i-put-guardrails-on-138-repositories",
     "timestamp": "2027-01-01 16:28 GMT",
     "isoDate": "2027-01-01T16:28:00Z",
