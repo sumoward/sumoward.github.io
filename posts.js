@@ -7,6 +7,47 @@
 // (regenerates blog/<slug>.html pages, feed.xml, sitemap.xml, robots.txt)
 const BUILD_LOG_POSTS = [
   {
+    "id": "i-put-guardrails-on-138-repositories",
+    "timestamp": "2027-01-01 16:28 GMT",
+    "isoDate": "2027-01-01T16:28:00Z",
+    "title": "I Put Guardrails on 138 Repositories",
+    "tagLabel": "GitHub · Guardrails · Agents",
+    "categories": [
+      "workflow",
+      "shipping"
+    ],
+    "summary": "I spent part of New Year's Eve putting branch rulesets on 138 GitHub repositories: 38 strict, 100 light, one empty wiki skipped, and an honest caveat about private-repository enforcement.",
+    "body": [
+      "I spent part of New Year's Eve doing the least glamorous work in software: tidying up after myself. Not a new feature, not a launch — guardrails. By the end of it, 138 of my GitHub repositories had branch rulesets active, and I had a much clearer picture of which of my projects I actually trust myself with.",
+      "![138 Active rulesets. One private, empty wiki skipped: no branch to protect yet.](https://sumoward.github.io/assets/guardrails-138/01-ruleset-split.svg)",
+      "The split tells the story. Thirty-eight repositories got the strict treatment: my Pi Swarm, Spot Ghost Buses, the five World Clock repos, twenty Omarchy plugins, my JetBrains theme, and a handful of others I would genuinely miss. On those, you cannot delete the main branch, you cannot force-push over it, and changes come through a pull request with conversations resolved. I kept an admin bypass for myself, because I am still the person who has to fix things at midnight, but the default path is now the careful one. The other hundred repositories got the light treatment — no deletions, no force-pushes — which is the right level for blog posts, learning exercises, and the long tail of small experiments. One repository got skipped entirely: a private, empty wiki with no branch to protect yet. Even my tidying has a to-do list.",
+      "![Strict for projects I would miss. Light for the blog, learning exercises and experiments.](https://sumoward.github.io/assets/guardrails-138/02-strict-vs-light.svg)",
+      "I also finished the smaller jobs that had been nagging at me. Sponsorship links are now in place across my main projects, with a default funding file so new repositories inherit them instead of me remembering each time. My GitHub profile got its first proper refresh in a while on New Year's Day: the Multi-Region Clock is featured, the pinned repositories reflect what I am actually building, and an old egg timer made way for the JetBrains world clock. None of that is exciting. All of it is the difference between a profile that describes my work and one that describes my work from six months ago.",
+      "Here is the honest caveat, because there usually is one: rulesets on private repositories are not enforced on my current plan without a team upgrade. GitHub told me so, plainly, and I would rather repeat that warning than pretend 138 green ticks mean 138 locked doors. The public repositories — the ones other people can see, clone, and contribute to — are protected in the way I intended. The private ones have the rules written down, ready, but enforcement is a paid step I have not taken. Knowing exactly where the protection stops is worth more than a false sense of completeness.",
+      "What I take from a day like this is that maintenance is not the opposite of building; it is what makes building safe to continue. I run several AI agents against these repositories now, and agents move fast. Fast is only good if the rails are already in place before something heads for the edge. I would rather spend one quiet day putting guardrails on everything than one loud day restoring a branch I deleted by accident — or that an eager agent tidied away on my behalf.",
+      "![Change, pull request, resolve, merge. Admin bypass only, for midnight fixes.](https://sumoward.github.io/assets/guardrails-138/03-workflow.svg)",
+      "So that is my start to the year: not a resolution, a ruleset. The repositories are protected, the profile is current, the sponsorship buttons work, and the one empty wiki is still waiting for its first page. Some of that will need doing again by spring. That is fine. Tidying is not a project you finish; it is a habit you keep, and today, at least, the habit held."
+    ],
+    "highlights": [
+      "138 Active branch rulesets: 38 Strict and 100 Light.",
+      "Strict blocks deletion and force-push and requires a pull request with conversations resolved.",
+      "Private-repository rulesets are written down but enforcement needs a Team upgrade.",
+      "Fast agents need rails in place before something heads for the edge."
+    ],
+    "links": [
+      {
+        "label": "GitHub rulesets",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+        "kind": "repo"
+      },
+      {
+        "label": "My GitHub profile",
+        "url": "https://github.com/sumoward",
+        "kind": "repo"
+      }
+    ]
+  },
+  {
     "id": "i-asked-an-ai-to-sort-out-minecraft-for-my-family",
     "timestamp": "2026-12-31 23:02 GMT",
     "isoDate": "2026-12-31T23:02:00Z",

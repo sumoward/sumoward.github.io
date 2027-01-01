@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Put Guardrails on 138 Repositories — Brian Ward (sumoward)</title>
+  <meta name="description" content="I spent part of New Year&#x27;s Eve putting branch rulesets on 138 GitHub repositories: 38 strict, 100 light, one empty wiki skipped, and an honest caveat about private-repository enforcement.">
+  <meta name="author" content="Brian Ward">
+  <link rel="canonical" href="https://sumoward.github.io/blog/i-put-guardrails-on-138-repositories.html">
+  <link rel="alternate" type="application/rss+xml" title="Build Log — Brian Ward (sumoward)" href="https://sumoward.github.io/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sumoward.github.io/blog/i-put-guardrails-on-138-repositories.html">
+  <meta property="og:title" content="I Put Guardrails on 138 Repositories">
+  <meta property="og:description" content="I spent part of New Year&#x27;s Eve putting branch rulesets on 138 GitHub repositories: 38 strict, 100 light, one empty wiki skipped, and an honest caveat about private-repository enforcement.">
+  <meta property="og:site_name" content="sumoward.github.io">
+  <meta property="article:published_time" content="2027-01-01T16:28:00Z">
+  <meta property="article:author" content="Brian Ward">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="I Put Guardrails on 138 Repositories">
+  <meta name="twitter:description" content="I spent part of New Year&#x27;s Eve putting branch rulesets on 138 GitHub repositories: 38 strict, 100 light, one empty wiki skipped, and an honest caveat about private-repository enforcement.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "I Put Guardrails on 138 Repositories",
+  "description": "My boys play Minecraft on tablets and I play on a computer, and the two editions do not talk to each other. On New Year's Eve I talked Claude through fixing that, made the tablets safe for children, and learned why two AIs should not work on the same machine at once.",
+  "datePublished": "2027-01-01T16:28:00Z",
+  "author": {
+    "@type": "Person",
+    "name": "Brian Ward",
+    "url": "https://sumoward.github.io/"
+  },
+  "mainEntityOfPage": "https://sumoward.github.io/blog/i-put-guardrails-on-138-repositories.html",
+  "url": "https://sumoward.github.io/blog/i-put-guardrails-on-138-repositories.html"
+}
+  </script>
+  <script>
+    (function () {
+      var THEMES = ["classic", "weekend", "slate"];
+      function normalise(v) {
+        if (v === "light") v = "classic";
+        if (v === "dark") v = "slate";
+        return THEMES.indexOf(v) === -1 ? "classic" : v;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("sumoward-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", normalise(saved));
+      function sync() {
+        var current = document.documentElement.getAttribute("data-theme") || "classic";
+        document.querySelectorAll("[data-theme-select]").forEach(function (s) { s.value = current; });
+      }
+      document.addEventListener("DOMContentLoaded", sync);
+      document.addEventListener("change", function (event) {
+        var target = event.target;
+        if (!target || !target.matches || !target.matches("[data-theme-select]")) return;
+        var next = normalise(target.value);
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("sumoward-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=ft3-20261220">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="sumoward home">
+        <span class="brand-mark" aria-hidden="true">sw</span>
+        <span class="brand-text">
+          <strong>sumoward</strong>
+          <span class="brand-sub">/ build log</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#explorations">Explorations</a>
+        <a href="../blog.html" class="is-current" aria-current="page">Build Log</a>
+        <a href="https://github.com/sumoward/sumoward.github.io/wiki/AI-Lessons-Learned" target="_blank" rel="noopener noreferrer">AI Lessons &#8599;</a>
+        <a href="../index.html#connect">Connect</a>
+      </nav>
+      <label class="theme-picker"><span class="theme-picker-label">Edition</span><select class="theme-select" data-theme-select aria-label="Page style"><option value="classic">Classic</option><option value="weekend">Weekend</option><option value="slate">Slate</option></select></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <p class="mono"><a href="../blog.html">&#8592; All build log entries</a></p>
+        <article class="post-card">
+          <div class="post-meta-row">
+            <div class="post-meta-left">
+              <time class="post-time mono" datetime="2027-01-01T16:28:00Z">2027-01-01 16:28 GMT</time>
+              <span class="project-surface">GitHub · Guardrails · Agents</span>
+            </div>
+            <a class="post-permalink mono" href="https://sumoward.github.io/blog/i-put-guardrails-on-138-repositories.html" title="Permalink to this entry">#link</a>
+          </div>
+          <h1 class="post-title">I Put Guardrails on 138 Repositories</h1>
+          <p class="post-summary">I spent part of New Year&#x27;s Eve putting branch rulesets on 138 GitHub repositories: 38 strict, 100 light, one empty wiki skipped, and an honest caveat about private-repository enforcement.</p>
+          <div class="post-body">
+            <p>I spent part of New Year&#x27;s Eve doing the least glamorous work in software: tidying up after myself. Not a new feature, not a launch — guardrails. By the end of it, 138 of my GitHub repositories had branch rulesets active, and I had a much clearer picture of which of my projects I actually trust myself with.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/guardrails-138/01-ruleset-split.svg" alt="138 Active rulesets. One private, empty wiki skipped: no branch to protect yet." loading="lazy" style="max-width:100%;height:auto"><figcaption>138 Active rulesets. One private, empty wiki skipped: no branch to protect yet.</figcaption></figure>
+            <p>The split tells the story. Thirty-eight repositories got the strict treatment: my Pi Swarm, Spot Ghost Buses, the five World Clock repos, twenty Omarchy plugins, my JetBrains theme, and a handful of others I would genuinely miss. On those, you cannot delete the main branch, you cannot force-push over it, and changes come through a pull request with conversations resolved. I kept an admin bypass for myself, because I am still the person who has to fix things at midnight, but the default path is now the careful one. The other hundred repositories got the light treatment — no deletions, no force-pushes — which is the right level for blog posts, learning exercises, and the long tail of small experiments. One repository got skipped entirely: a private, empty wiki with no branch to protect yet. Even my tidying has a to-do list.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/guardrails-138/02-strict-vs-light.svg" alt="Strict for projects I would miss. Light for the blog, learning exercises and experiments." loading="lazy" style="max-width:100%;height:auto"><figcaption>Strict for projects I would miss. Light for the blog, learning exercises and experiments.</figcaption></figure>
+            <p>I also finished the smaller jobs that had been nagging at me. Sponsorship links are now in place across my main projects, with a default funding file so new repositories inherit them instead of me remembering each time. My GitHub profile got its first proper refresh in a while on New Year&#x27;s Day: the Multi-Region Clock is featured, the pinned repositories reflect what I am actually building, and an old egg timer made way for the JetBrains world clock. None of that is exciting. All of it is the difference between a profile that describes my work and one that describes my work from six months ago.</p>
+            <p>Here is the honest caveat, because there usually is one: rulesets on private repositories are not enforced on my current plan without a team upgrade. GitHub told me so, plainly, and I would rather repeat that warning than pretend 138 green ticks mean 138 locked doors. The public repositories — the ones other people can see, clone, and contribute to — are protected in the way I intended. The private ones have the rules written down, ready, but enforcement is a paid step I have not taken. Knowing exactly where the protection stops is worth more than a false sense of completeness.</p>
+            <p>What I take from a day like this is that maintenance is not the opposite of building; it is what makes building safe to continue. I run several AI agents against these repositories now, and agents move fast. Fast is only good if the rails are already in place before something heads for the edge. I would rather spend one quiet day putting guardrails on everything than one loud day restoring a branch I deleted by accident — or that an eager agent tidied away on my behalf.</p>
+            <figure class="post-image" style="margin:1.5rem 0"><img src="https://sumoward.github.io/assets/guardrails-138/03-workflow.svg" alt="Change, pull request, resolve, merge. Admin bypass only, for midnight fixes." loading="lazy" style="max-width:100%;height:auto"><figcaption>Change, pull request, resolve, merge. Admin bypass only, for midnight fixes.</figcaption></figure>
+            <p>So that is my start to the year: not a resolution, a ruleset. The repositories are protected, the profile is current, the sponsorship buttons work, and the one empty wiki is still waiting for its first page. Some of that will need doing again by spring. That is fine. Tidying is not a project you finish; it is a habit you keep, and today, at least, the habit held.</p>
+          </div>
+            <div class="post-highlights">
+              <p class="post-highlights-title mono">Key Takeaways &amp; Actions</p>
+              <ul>
+                <li>138 Active branch rulesets: 38 Strict and 100 Light.</li>
+                <li>Strict blocks deletion and force-push and requires a pull request with conversations resolved.</li>
+                <li>Private-repository rulesets are written down but enforcement needs a Team upgrade.</li>
+                <li>Fast agents need rails in place before something heads for the edge.</li>
+              </ul>
+            </div>
+            <div class="post-links">
+              <a class="post-link-pill" href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets" target="_blank" rel="noopener noreferrer">GitHub rulesets &#8599;</a>
+              <a class="post-link-pill" href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">My GitHub profile &#8599;</a>
+            </div>
+        </article>
+        <nav class="post-links" aria-label="More entries">
+              <a href="i-asked-an-ai-to-sort-out-minecraft-for-my-family.html">Older: I Asked an AI to Sort Out Minecraft for My Family &#8594;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Brian Ward</strong> · Dublin, Ireland · Built with curiosity, plain HTML/CSS/JS, and human + agent interplay.</p>
+      <p class="mono">
+        <a href="../index.html">Home</a> ·
+        <a href="../blog.html">Build Log</a> ·
+        <a href="https://sumoward.github.io/feed.xml">RSS</a> ·
+        <a href="https://github.com/sumoward" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
